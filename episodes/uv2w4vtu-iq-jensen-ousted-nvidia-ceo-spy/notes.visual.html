@@ -1,0 +1,1155 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>黄仁勋辞任英伟达 CEO：芯片管制、AI 资本与 Anthropic IPO - 中文播客可视化笔记</title>
+  <style>
+    :root {
+      --bg: oklch(0.974 0.006 238);
+      --paper: oklch(0.991 0.003 238);
+      --paper-soft: oklch(0.955 0.007 238);
+      --ink: oklch(0.205 0.018 246);
+      --muted: oklch(0.49 0.018 246);
+      --faint: oklch(0.63 0.014 246);
+      --line: oklch(0.875 0.009 238);
+      --line-strong: oklch(0.74 0.014 238);
+      --accent: oklch(0.43 0.064 164);
+      --accent-soft: oklch(0.94 0.024 164);
+      --accent-wash: oklch(0.973 0.012 164);
+      --quote: oklch(0.965 0.010 92);
+      --shadow: 0 24px 54px color-mix(in oklch, var(--ink) 8%, transparent);
+      --radius: 8px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, color-mix(in oklch, var(--line) 28%, transparent) 1px, transparent 1px) 0 0 / 92px 92px,
+        var(--bg);
+      font-family: "Geist", "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color .22s var(--ease), background-color .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
+    }
+    [hidden] { display: none !important; }
+    .progress {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+    }
+    .quick-actions {
+      position: fixed;
+      right: max(18px, calc((100vw - 1200px) / 2));
+      bottom: 24px;
+      z-index: 3;
+      display: grid;
+      gap: 7px;
+    }
+    .quick-action {
+      display: inline-grid;
+      grid-template-columns: 16px auto;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 74px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 92%, transparent);
+      box-shadow: 0 12px 28px color-mix(in oklch, var(--ink) 7%, transparent);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .quick-action:hover, .quick-action:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent);
+      transform: translate3d(0, -1px, 0);
+    }
+    .quick-action:active { transform: translate3d(0, 1px, 0) scale(.99); }
+    .page {
+      width: min(1760px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 0 0 104px;
+    }
+    .article { min-width: 0; }
+    .hero {
+      max-width: none;
+      margin-left: min(7vw, 140px);
+      padding: 72px 0 58px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: none;
+      margin: 0 0 28px;
+      font-size: clamp(38px, 3vw, 52px);
+      font-weight: 760;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meta a { font-weight: 650; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 720px;
+      margin: 34px 0 28px;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 16px;
+    }
+    .meta-pill {
+      display: grid;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .meta-pill b {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 680;
+      line-height: 1;
+    }
+    .summary {
+      width: 100%;
+      max-width: 760px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 88%, var(--accent-soft));
+      box-shadow: var(--shadow);
+    }
+    .summary p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.72;
+    }
+    h1, .summary, .takeaway p, .timeline-card h3, .section-content, .speaker-card, .panel {
+      overflow-wrap: anywhere;
+    }
+    .content-shell {
+      display: grid;
+      grid-template-columns: minmax(170px, 212px) minmax(0, 820px);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 40px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+      padding-top: 4px;
+    }
+    .toc {
+      border-top: 1px solid var(--ink);
+      padding-top: 16px;
+    }
+    .toc-title {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: grid; gap: 2px; }
+    .nav-links a {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid color-mix(in oklch, var(--line) 72%, transparent);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      outline: none;
+      color: var(--accent);
+      transform: translate3d(2px, 0, 0);
+    }
+    .search {
+      display: grid;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .search span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+    }
+    .search input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
+    }
+    .search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 14%, transparent);
+    }
+    .content-flow { min-width: 0; }
+    section { margin: 0 0 78px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 740;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .takeaway-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+    .takeaway {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .takeaway span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 720;
+      line-height: 1.65;
+    }
+    .takeaway p {
+      margin: 0;
+      max-width: 70ch;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .timeline {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 32px;
+      padding: 34px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-heading {
+      position: sticky;
+      top: 30px;
+      align-self: start;
+      display: grid;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .timeline-index {
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1;
+    }
+    .timeline-meta {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 720;
+      line-height: 1.45;
+    }
+    .timeline-card h3 {
+      max-width: 24ch;
+      margin: 0 0 18px;
+      font-size: 27px;
+      font-weight: 730;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    .section-content {
+      color: color-mix(in oklch, var(--ink) 88%, var(--muted));
+      font-size: 16px;
+    }
+    .section-content p {
+      max-width: 72ch;
+      margin: 0 0 1.05em;
+    }
+    .section-content p strong:first-child {
+      color: var(--ink);
+      font-weight: 760;
+    }
+    .section-content h4 {
+      margin: 26px 0 10px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 760;
+      line-height: 1.35;
+    }
+    .section-content ul, .section-content ol, .panel ul, .panel ol, .speaker-card ul, .speaker-card ol {
+      margin: .75em 0 1em;
+      padding-left: 1.25em;
+    }
+    .section-content li, .panel li, .speaker-card li { margin: 6px 0; }
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+      gap: 26px 42px;
+      border-top: 1px solid var(--line);
+    }
+    .speaker-card {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .speaker-card:nth-child(even) { margin-top: 22px; }
+    .speaker-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .speaker-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 730;
+      line-height: 1.25;
+    }
+    .speaker-card p, .panel p {
+      max-width: 68ch;
+      margin-top: 0;
+    }
+    .panel {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--quote);
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: color-mix(in oklch, var(--accent) 10%, var(--paper));
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: .92em;
+    }
+    hr {
+      height: 1px;
+      margin: 26px 0;
+      border: 0;
+      background: var(--line);
+    }
+    .empty {
+      margin: 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: color-mix(in oklch, var(--paper-soft) 70%, transparent);
+    }
+    .search-empty { margin-top: 16px; }
+    .muted { color: var(--muted); }
+    @keyframes rise-in {
+      from { opacity: 1; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero > *, .takeaway, .timeline-card, .speaker-card, .panel {
+      animation: rise-in .55s var(--ease) both;
+    }
+    .hero > *:nth-child(2) { animation-delay: .04s; }
+    .hero > *:nth-child(3) { animation-delay: .08s; }
+    .hero > *:nth-child(4) { animation-delay: .12s; }
+    .hero > *:nth-child(5) { animation-delay: .16s; }
+    .takeaway, .timeline-card, .speaker-card {
+      animation-delay: calc(var(--index, 1) * 38ms);
+    }
+    @media (max-width: 1120px) {
+      .hero { margin-left: 0; }
+      .content-shell {
+        grid-template-columns: minmax(154px, 190px) minmax(0, 1fr);
+        gap: 36px;
+      }
+      h1 { font-size: 44px; }
+    }
+    @media (min-width: 1500px) {
+      h1 {
+        width: max-content;
+        max-width: 100%;
+        white-space: nowrap;
+        font-size: clamp(36px, 2.05vw, 42px);
+      }
+    }
+    @media (max-width: 780px) {
+      body { background: var(--bg); }
+      .page { width: min(1180px, calc(100% - 28px)); padding-bottom: 86px; }
+      .hero { padding: 46px 0 36px; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 {
+        max-width: none;
+        font-size: 30px;
+        line-height: 1.14;
+        word-break: normal;
+      }
+      .summary, .summary p, .takeaway p, .section-content, .speaker-card, .panel {
+        max-width: 100%;
+        word-break: break-word;
+      }
+      .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+      .summary { padding: 20px; }
+      .summary p { font-size: 17px; }
+      .content-shell { display: block; padding-top: 28px; }
+      .sidebar { position: static; padding-top: 0; margin-bottom: 42px; }
+      .toc { border-top-color: var(--line-strong); }
+      .nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+      section { margin-bottom: 58px; }
+      .section-head { display: block; margin-bottom: 16px; }
+      .section-head h2 { font-size: 24px; }
+      .section-head p { margin-top: 6px; text-align: left; }
+      .takeaway { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+      .timeline-card { display: block; padding: 28px 0 32px; }
+      .timeline-heading { position: static; display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+      .timeline-card h3 { max-width: none; font-size: 23px; }
+      .speaker-grid { display: block; }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+      .quick-actions {
+        right: 12px;
+        bottom: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .quick-action {
+        min-width: 66px;
+        min-height: 38px;
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+    }
+    @media print {
+      body { background: var(--paper); }
+      .sidebar, .progress, .quick-actions { display: none; }
+      .page { display: block; width: auto; padding-bottom: 0; }
+      .hero { margin-left: 0; padding: 0 0 28px; }
+      .content-shell { display: block; border-top: 0; padding-top: 0; }
+      .summary { box-shadow: none; }
+      .timeline-card, .speaker-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" data-progress></div>
+  <div class="quick-actions" aria-label="快捷操作">
+    <button class="quick-action" type="button" data-scroll-top aria-label="回到顶部">
+      <span aria-hidden="true">↑</span>
+      <span>顶部</span>
+    </button>
+  </div>
+  <div class="page">
+    <main class="article">
+      <header class="hero">
+        <p class="eyebrow">All-In Podcast 中文精读</p>
+        <h1>黄仁勋辞任英伟达 CEO：芯片管制、AI 资本与 Anthropic IPO</h1>
+        <div class="meta">
+          <span>生成时间：2026-11-16 10:48</span>
+          <span>来源：<a href="https://www.youtube.com/watch?v=Uv2w4VTU-iQ" target="_blank" rel="noopener">YouTube</a></span>
+        </div>
+        <div class="meta-strip"><span class="meta-pill"><b>47 分钟</b>阅读时长</span>
+<span class="meta-pill"><b>10</b>核心要点</span>
+<span class="meta-pill"><b>11</b>时间线</span>
+<span class="meta-pill"><b>4</b>人物</span></div>
+        <div class="summary" aria-label="一句话摘要"><p>All-In 四位主持人围绕黄仁勋辞任 Nvidia CEO，讨论公开报道及尚未厘清的指控、芯片出口管制、AI 产业的资本流动，以及 Anthropic IPO 和行业竞争。</p>
+</div>
+      </header>
+
+      <div class="content-shell">
+        <aside class="sidebar">
+          <nav class="toc" aria-label="页面导航">
+            <p class="toc-title">阅读导航</p>
+            <div class="nav-links">
+              <a href="#takeaways">核心要点</a>
+              <a href="#timeline">分段整理</a>
+              <a href="#speakers">人物观点</a>
+              <a href="#quotes">双语引语</a>
+              <a href="#sources">资料来源</a>
+            </div>
+            <label class="search">
+              <span>搜索时间线</span>
+              <input data-search-box type="search" placeholder="关键词" aria-label="搜索时间线">
+            </label>
+          </nav>
+        </aside>
+
+        <div class="content-flow">
+          <section id="takeaways">
+            <div class="section-head">
+              <h2>核心要点</h2>
+              <p>快速扫读本集主线</p>
+            </div>
+            <ol class="takeaway-list"><li class="takeaway" style="--index: 1"><span>01</span><p>节目录制时（2026 年 11 月 12 日），Nvidia CFO Colette Kress 任临时 CEO，董事会正寻找新 CEO，公司计划下周二发布财报，股价一周内下跌约 15%。</p></li>
+<li class="takeaway" style="--index: 2"><span>02</span><p>主持人转述媒体关于 Alice Huang 与 Megaspeed 的报道，其中涉及疑似情报关联和约 75 亿美元芯片交易；这些指控及其与离任的因果关系仍待调查。</p></li>
+<li class="takeaway" style="--index: 3"><span>03</span><p>Sacks 提出两个需要调查的问题：Megaspeed 是否涉及芯片走私，以及相关情报是如何流出的；他认定后者违法，但这属于他的判断。</p></li>
+<li class="takeaway" style="--index: 4"><span>04</span><p>Sacks 质疑：为什么没有像 Eric Swalwell “Fang Fang”案那样给黄仁勋做防御性简报？黄仁勋到底掌握什么国家机密？Alice Huang 是否真是间谍也存疑。</p></li>
+<li class="takeaway" style="--index: 5"><span>05</span><p>Friedberg 推测，黄仁勋对开源和全球普及 AI 的支持可能与希望集中控制 AI 的势力相冲突；节目没有提供证据证明这就是离任原因。</p></li>
+<li class="takeaway" style="--index: 6"><span>06</span><p>Chamath 认为中国和 Nvidia 竞争对手都未必受益；唯一可能受益的是希望政府集中控制算力、推动遥测和远程关闭开关的势力。</p></li>
+<li class="takeaway" style="--index: 7"><span>07</span><p>嘉宾们讨论 Nvidia 作为 AI 经济“银行”的角色，并推测黄仁勋离开可能影响高达数千亿美元的资本流动和经济增长；这不是已发生损失的统计。</p></li>
+<li class="takeaway" style="--index: 8"><span>08</span><p>Sacks 指出，中国其实也在限制 Nvidia 芯片进入，以扶持华为；因此“对华鹰派”和 CCP 在“不让美国芯片进入中国”这件事上政策效果一致。</p></li>
+<li class="takeaway" style="--index: 9"><span>09</span><p>关于下一任 CEO，Chamath 看好内部候选人 Ian Buck 和外部候选人 Rene Haas、Nikesh Arora；Friedberg 认为若黄仁勋未违法，股东可考虑让他回归。</p></li>
+<li class="takeaway" style="--index: 10"><span>10</span><p>Anthropic IPO 路演进行中，估值约 1.4 万亿美元，嘉宾们讨论了其“赢家通吃”叙事、产品捆绑策略，以及安全社区与 Anthropic 结盟的讽刺之处。</p></li></ol>
+          </section>
+
+          <section id="timeline">
+            <div class="section-head">
+              <h2>分段详细整理</h2>
+              <p>按时间线阅读上下文</p>
+            </div>
+            <div class="timeline" data-timeline><article class="timeline-card" data-timeline-card data-search="00:00:00–00:01:17 开场：寒暄与本周“慢新闻” 本段核心内容： 主持人以调侃“慢新闻周”开场，sacks 用 benioff 的新功能开玩笑。 friedberg 说自己因肺炎住院。 众人调侃 chamath 的旧毛衣。 背景解释与关键术语： saas corner：sacks 在节目中常设的 saas（软件即服务）板块，调侃式地关注企业软件新闻。 benioff：marc benioff，salesforce ceo。 详细中文整理： jcal： 大家好，又到了 all-in 播客。显然慢新闻周还在继续，我们又差点凑不齐选题，但还是要试试。sacks，我不知道本周有什么新闻，也许你有 saas corner？saas 世界有什么新热点吗？ sacks： 有，benioff 推出了一个新的报表功能。绝对是头条级别的素材。 jcal： 好吧，那就是头条。你说得对。friedberg 当然也在，他笑得很开心，但我听说你上周差点没命了。你住院了？得了流感？ friedberg： 我得了肺炎。很不好，非常糟糕。我不希望任何人得这个病。被放倒在医院里。大家注意安全。 jcal： 我看到大家都在社交媒体上祝你早日康复。当然，chamath palihapitiya 也在。今天 chamath 这件毛衣真是压箱底的货。天哪，我自从拜登在任以来就没见过这件毛衣。 chamath： 这是一件不错的罗纹羊绒半高领。 friedberg： 当对象是 chamath 时，一切都是为了 chamath 的快乐。 jcal： 好了，听我说。jensen 不再是 nvidia 的 ceo 了，过去一周发生了一连串疯狂的事件。 ---" style="--index: 1">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">01</span>
+                    <span class="timeline-meta">00:00:00–00:01:17</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>开场：寒暄与本周“慢新闻”</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>主持人以调侃“慢新闻周”开场，Sacks 用 Benioff 的新功能开玩笑。</li>
+<li>Friedberg 说自己因肺炎住院。</li>
+<li>众人调侃 Chamath 的旧毛衣。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>SaaS corner：Sacks 在节目中常设的 SaaS（软件即服务）板块，调侃式地关注企业软件新闻。</li>
+<li>Benioff：Marc Benioff，Salesforce CEO。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> 大家好，又到了 All-In 播客。显然慢新闻周还在继续，我们又差点凑不齐选题，但还是要试试。Sacks，我不知道本周有什么新闻，也许你有 SaaS corner？SaaS 世界有什么新热点吗？</p>
+<p><strong>Sacks：</strong> 有，Benioff 推出了一个新的报表功能。绝对是头条级别的素材。</p>
+<p><strong>JCal：</strong> 好吧，那就是头条。你说得对。Friedberg 当然也在，他笑得很开心，但我听说你上周差点没命了。你住院了？得了流感？</p>
+<p><strong>Friedberg：</strong> 我得了肺炎。很不好，非常糟糕。我不希望任何人得这个病。被放倒在医院里。大家注意安全。</p>
+<p><strong>JCal：</strong> 我看到大家都在社交媒体上祝你早日康复。当然，Chamath Palihapitiya 也在。今天 Chamath 这件毛衣真是压箱底的货。天哪，我自从拜登在任以来就没见过这件毛衣。</p>
+<p><strong>Chamath：</strong> 这是一件不错的罗纹羊绒半高领。</p>
+<p><strong>Friedberg：</strong> 当对象是 Chamath 时，一切都是为了 Chamath 的快乐。</p>
+<p><strong>JCal：</strong> 好了，听我说。Jensen 不再是 Nvidia 的 CEO 了，过去一周发生了一连串疯狂的事件。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:01:17–00:04:33 黄仁勋辞任的时间线 本段核心内容： jcal 梳理了从 11 月 6 日《纽约时报》报道到 11 月 12 日黄仁勋辞职的完整时间线。 主持人转述有关 alice huang 的间谍指控和芯片交易报道；指控仍待调查，节目未提供足以确认动机或责任的证据。 黄仁勋承认婚外情，董事会启动调查，随后辞职；nvidia 股价一周内下跌约 15%。 背景解释与关键术语： jensen huang：黄仁勋，nvidia 联合创始人、前 ceo，1993 年创立公司，带领 nvidia 成为全球市值最高的半导体公司。 gpu：图形处理器，最初用于游戏和图形渲染，后来成为 ai 训练和推理的核心硬件。 megaspeed：节目中描述为新加坡的数据中心公司。路透社 11 月 15 日转述该公司声明称，alice huang 已于 2025 年 8 月离职，目前不担任职务；芯片违规指控仍需调查，不能视为已证实。 ccp：中国共产党。 culper research：节目中提到的做空机构，曾发布做空 nvidia 的报告，认为 nvidia 低估了对中国芯片销售的依赖。 出口管制清单：美国政府限制特定技术出口的名单，通常由商务部工业与安全局（bis）管理。 详细中文整理： jcal： jensen 不再是 nvidia 的 ceo 了，过去一周发生了一连串疯狂的事件。这一切只用了六天，从 11 月 6 日周五开始，而我们是在周四 11 月 12 日录制。截至录制时的情况是：nvidia 的 cfo 将担任临时 ceo，董事会在寻找新的首席执行官，nvidia 下周二发布财报。这对公司来说是关键时刻。股价过去一周暴跌 15%，那是数千亿美元的市值。 jcal： 导致 jensen 被赶下台的时间线是这样的。上周五 11 月 6 日，中期选举之后，时机很有意思，《纽约时报》发表了一篇报道，声称一位与 jensen 有密切关系的中国女商人实际上是 ccp 间谍。这位女士叫 alice huang，节目说她与 jensen 没有亲属关系，只是同姓。我们后面就叫她 alice。节目介绍她是新加坡公司 megaspeed 的高管，这家公司在亚洲建数据中心，向包括阿里巴巴在内的中国公司出租算力。jcal 转述 the information 的报道称，自 2023 年以来，二人的关系帮助促成了约 75 亿美元面向中国公司的芯片交易；这一说法仍待核实。《纽约时报》的文章基于一份泄露的情报备忘录，该备忘录认定 alice 是中国间谍。没人知道是谁泄露的。 jcal： 周日 11 月 8 日，jensen 发了一封全公司邮件，承认自己有婚外情，董事会启动调查。《纽约时报》周三还报道 jensen 与一位直接下属有第二段婚外情。还有关于第三段潜在婚外情的报道。我们先把这些放一边，聚焦于他的辞职——在担任 ceo 33 年之后。重要的提醒是：这个故事已经在眼皮底下藏了一年多。《纽约时报》第一次提到 alice 与 jensen 的关系是在 2025 年 10 月，不是这个 2026 年 10 月，是十三个月前。他们上个月还发表了后续报道，标题是《nvidia 首席执行官被视为中国间谍阴谋的目标》。culper research，拼写是 c-u-l-p-e-r，是一家做空研究机构，根据他们六个月前的推文，他们发布了做空论点，基于 nvidia 低估了对中国芯片销售的依赖。他们甚至在推文中点名提到了 megaspeed。这对白宫来说是一场灾难。有报道称官员们在互相推诿，试图弄清楚为什么在这些《纽约时报》文章发表后，megaspeed 仍未被列入出口管制清单。我们后面还会谈到更多出口管制问题。 jcal： 好，sacks，我们面对的是部分信息。这是突发新闻。免责声明，免责声明。但让我问你一个简单的问题：鉴于《纽约时报》的报道，你对他们迄今发布的内容怎么看？ ---" style="--index: 2">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">02</span>
+                    <span class="timeline-meta">00:01:17–00:04:33</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>黄仁勋辞任的时间线</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>JCal 梳理了从 11 月 6 日《纽约时报》报道到 11 月 12 日黄仁勋辞职的完整时间线。</li>
+<li>主持人转述有关 Alice Huang 的间谍指控和芯片交易报道；指控仍待调查，节目未提供足以确认动机或责任的证据。</li>
+<li>黄仁勋承认婚外情，董事会启动调查，随后辞职；Nvidia 股价一周内下跌约 15%。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>Jensen Huang：黄仁勋，Nvidia 联合创始人、前 CEO，1993 年创立公司，带领 Nvidia 成为全球市值最高的半导体公司。</li>
+<li>GPU：图形处理器，最初用于游戏和图形渲染，后来成为 AI 训练和推理的核心硬件。</li>
+<li>Megaspeed：节目中描述为新加坡的数据中心公司。路透社 11 月 15 日转述该公司声明称，Alice Huang 已于 2025 年 8 月离职，目前不担任职务；芯片违规指控仍需调查，不能视为已证实。</li>
+<li>CCP：中国共产党。</li>
+<li>Culper Research：节目中提到的做空机构，曾发布做空 Nvidia 的报告，认为 Nvidia 低估了对中国芯片销售的依赖。</li>
+<li>出口管制清单：美国政府限制特定技术出口的名单，通常由商务部工业与安全局（BIS）管理。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> Jensen 不再是 Nvidia 的 CEO 了，过去一周发生了一连串疯狂的事件。这一切只用了六天，从 11 月 6 日周五开始，而我们是在周四 11 月 12 日录制。截至录制时的情况是：Nvidia 的 CFO 将担任临时 CEO，董事会在寻找新的首席执行官，Nvidia 下周二发布财报。这对公司来说是关键时刻。股价过去一周暴跌 15%，那是数千亿美元的市值。</p>
+<p><strong>JCal：</strong> 导致 Jensen 被赶下台的时间线是这样的。上周五 11 月 6 日，中期选举之后，时机很有意思，《纽约时报》发表了一篇报道，声称一位与 Jensen 有密切关系的中国女商人实际上是 CCP 间谍。这位女士叫 Alice Huang，节目说她与 Jensen 没有亲属关系，只是同姓。我们后面就叫她 Alice。节目介绍她是新加坡公司 Megaspeed 的高管，这家公司在亚洲建数据中心，向包括阿里巴巴在内的中国公司出租算力。JCal 转述 The Information 的报道称，自 2023 年以来，二人的关系帮助促成了约 75 亿美元面向中国公司的芯片交易；这一说法仍待核实。《纽约时报》的文章基于一份泄露的情报备忘录，该备忘录认定 Alice 是中国间谍。没人知道是谁泄露的。</p>
+<p><strong>JCal：</strong> 周日 11 月 8 日，Jensen 发了一封全公司邮件，承认自己有婚外情，董事会启动调查。《纽约时报》周三还报道 Jensen 与一位直接下属有第二段婚外情。还有关于第三段潜在婚外情的报道。我们先把这些放一边，聚焦于他的辞职——在担任 CEO 33 年之后。重要的提醒是：这个故事已经在眼皮底下藏了一年多。《纽约时报》第一次提到 Alice 与 Jensen 的关系是在 2025 年 10 月，不是这个 2026 年 10 月，是十三个月前。他们上个月还发表了后续报道，标题是《Nvidia 首席执行官被视为中国间谍阴谋的目标》。Culper Research，拼写是 C-U-L-P-E-R，是一家做空研究机构，根据他们六个月前的推文，他们发布了做空论点，基于 Nvidia 低估了对中国芯片销售的依赖。他们甚至在推文中点名提到了 Megaspeed。这对白宫来说是一场灾难。有报道称官员们在互相推诿，试图弄清楚为什么在这些《纽约时报》文章发表后，Megaspeed 仍未被列入出口管制清单。我们后面还会谈到更多出口管制问题。</p>
+<p><strong>JCal：</strong> 好，Sacks，我们面对的是部分信息。这是突发新闻。免责声明，免责声明。但让我问你一个简单的问题：鉴于《纽约时报》的报道，你对他们迄今发布的内容怎么看？</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:04:33–00:15:51 sacks：两个“行动”、四个问题，以及被忽视的防御性简报 本段核心内容： sacks 认为事件中有“两个行动”：一是 alice huang / megaspeed 可能涉及的芯片走私，应调查；二是有人泄露机密情报，这本身是犯罪，也应调查。 他质疑为什么没有像 eric swalwell “fang fang”案那样给黄仁勋做防御性简报，并追问黄仁勋到底掌握什么国家机密。 他还质疑 alice huang 是否真是间谍，指出即将上任的众议院情报委员会民主党主席在机密简报后表示她可能只是“有用的白痴”。 背景解释与关键术语： 防御性简报（defensive briefing）：情报机构向可能成为外国间谍目标的人员提供的警告性简报，告知其面临的风险并建议切断可疑联系。 eric swalwell / fang fang 案：美国众议员 eric swalwell 曾与一名叫 fang fang 的中国女性有个人关系，后者被怀疑与中国情报机构有关。swalwell 接受了防御性简报，切断关系后继续留在国会和情报委员会。 国家情报总监（dni）：美国情报体系负责人，此处 sacks 提到 rubio 时，jcal 暗示其角色，但 sacks 纠正说 rubio 是国家安全的顾问角色，不应被随意点名。 铸片（tape out）：芯片设计完成后交付制造的过程，涉及高度机密的设计文件。 blackwell：nvidia 当前一代 ai 芯片架构。 详细中文整理： sacks： 首先我要说，我认为这是一个悲剧性的局面。对 jensen 和他的家人、对 nvidia 和它的员工都是悲剧。我也要说，对美利坚合众国也是悲剧，因为 jensen 是我们在 ai 加速芯片和 gpu 方面拥有重大优势的关键原因之一。而这反过来又是我们在 ai 或超级智能竞赛中的关键优势之一。事实上，jensen 造的芯片太好了，华盛顿很多人都想对其实施出口管制。我觉得人们有点忘了，jensen 在 gpu 上已经工作了三十多年。当所有人都在做 cpu 的时候，他相信这个技术和架构，他的公司多次濒临破产，是他的愿景创造了 gpu，最终成为 ai 中使用的关键芯片。正是因为 nvidia 远远领先于其他所有人，才给了美国在我们称之为 ai 或超级智能竞赛中的关键优势。 sacks： 所以我认为这是一个悲剧性的局面。很明显，对所有涉及的个人来说都不是好情况。我也不认为这有利于美国。很遗憾整个局面没能以另一种方式解决。现在谈谈已经出来的故事。我认为很清楚这里有两次行动。一次行动是 alice huang 不管有没有 ccp 的参与在做什么。可能涉及走私。我们不知道。调查正在进行中，也应该进行调查。我们应该把所有事实搞清楚。我们在播客上说过，我们认为前沿芯片不应该流向中国。如果有任何走私行为，那是错的，应该被制止，政府应该打击。所以那个调查应该继续，我们应该找出到底发生了什么。这是第一次行动，不管 alice huang 有没有 ccp 的参与。 sacks： 但是，这里还有第二次行动。第二次行动始于某个人或多人向《纽约时报》泄露了一份高度机密的备忘录或其内容。我认为非常重要的是要理解，那是犯罪。泄露机密情报是犯罪，很多人因此被起诉。事实上，我们有多位前总统和现任总统——特朗普总统和拜登总统——他们的住所被突袭，因为据称他们拥有机密文件。记得吗？海湖庄园被突袭，乔·拜登的车库被突袭，他们找到了那个盒子。 jcal： 迈克·彭斯也被卷进去了。这种事似乎发生在每个人身上。 sacks： 我不知道是否发生在每个人身上，但这是严重犯罪。因为这个事实，我不相信《纽约时报》只是在酒吧里偶然听到别人谈论就得到了这个消息。有人做出了经过计算的决策，他们愿意冒坐牢的风险，愿意冒险犯罪，让《纽约时报》知道这个故事。所以我有一系列问题。第一，是谁做的，为什么？他们的动机是什么？为什么他们如此强烈地想要把 jensen 拉下马？这至少是部分动机，他们愿意违法。我确实认为应该像其他机密泄露事件一样对此展开调查。我不知道为什么据我们所知还没有展开调查。这是第一个问题，为什么泄露。 jcal： 《纽约时报》给了一个线索。显然 rubio 领导了这项调查，向特朗普总统做了简报，《纽约时报》将间谍部分的报道匿名归因于“了解监控情况的人”。我就说这么多。 sacks： 是的，但我们要非常清楚。我不太喜欢你使用 marco rubio 的名字，因为他是国家安全顾问。如果有机密备忘录，那显然是在他的监督下进行的。当《纽约时报》说“了解此事的人”时，那是极其模糊和宽泛的术语。可能是非常低级别的官员做的。当《纽约时报》使用“官员”这个词时，并不意味着他们是政府中的高级人物。他们可能非常非常低级别。也可能是这样的情况：他们的职业生涯——也就是非政治任命者——只是因为他们在特朗普政府的行政部门任职，并不意味着他们是特朗普的官员。所以看，我们不知道是谁泄露的。我们只知道他们犯了罪。我确实认为我们应该问这个问题：是谁做的，为什么？ sacks： 这是第一类问题。第二类问题围绕未能提供防御性简报。如果国家安全机构担心 jensen 掌握国家安全机密，可能会泄露给他被认为是间谍的人，为什么不马上找他，告诉他“嘿，你有这个问题，不要和这个人说话”？显然这没有发生。这听起来像是某种标准操作程序。让我举个例子。我们有 eric swalwell 的案例。eric swalwell 是一位国会议员，他在众议院情报委员会。最终曝出来——我相信是调查的结论——他与一名中国间谍有个人关系。 jcal： fang fang，你要找的故事就是这个。 sacks： 是的。《纽约邮报》用了一个令人难忘的封面标题叫“fang fang bang bang”。这个故事出来了。民主党的反应是什么？他们给了他防御性简报。他说他切断了关系，他们允许他留在国会。他当然不必辞职。事实上，他甚至没有从情报委员会辞职。所以他们允许他不仅保留国会席位，还保留情报委员会的席位。所以显然在这个非常高调的案例中，人们不认为有必要辞职。他们认为必要的是让当事人知道，允许他切断联系，然后你就可以继续前进了。所以这个情况的处理方式非常不同。 sacks： 这让我想到第三个问题：jensen 究竟被认为知道什么国家安全机密？他不为政府工作。据我所知，他无权接触机密材料。那么人们说他泄露给这个疑似情报资产的是什么？这从未被解释过。我就是有这个问题。我能说的是，作为硅谷科技公司的 ceo，硅谷科技公司对自己的计划、产品开发计划等都非常开放。ccp 想获得知识产权吗？我相信。但直白地说，这不是那种会在枕边风里传递的知识产权。那会是让你能够 tape out 下一代芯片的文件。那种东西，坦率地说，如果国家安全部或任何为中国从事间谍活动的人想获得，我认为你更想要一个产线工程师进入 nvidia，找到相关文件，也许用 u 盘拷出来，或者你进行网络攻击，那样拿到文件。对我来说，那才是获取所谓机密更合理的方式。 sacks： 现在，我看到有人说，nvidia 制造的产品受出口管制，因此是国家安全产品，因此涉及国家安全机密。好吧，这是对局势非常宽泛、误导性的挥手带过。我作为美国人可以出去买一颗 blackwell 芯片。我们没有人被限制这样做。某些外国国家被限制这样做，但我们没有。如果我们买了一颗 blackwell 芯片，在自己的小服务器机架上运行，我们并不拥有国家安全机密。你不可能通过拿到晶圆来逆向工程芯片设计。不是那样运作的。你必须拿到文件。 jcal： 那些芯片当然可以帮助你制造前沿的大语言模型，就像他们一直在交付的那些。 sacks： 好，我理解，但这不是我们现在谈论的。我们谈论的是我的问题：jensen 据称泄露了什么机密？我最后一个问题，然后我就停。有什么证据表明这个人 alice huang 真的是为中国国家安全部工作的中国间谍？我认为相当不寻常的是，就在今天早上，politico 发表了一篇文章，即将上任的众议院情报委员会主席——一位民主党人——从关于这个主题的机密简报会出来。在走廊里，趁着记忆新鲜，他出来说他不确定这个人是不是中国间谍。他说她可能是一个“有用的白痴”。好吧，什么是“有用的白痴”？“有用的白痴”是一个不为中国政府工作、不是间谍的人，只是可能以某种方式被利用了。所以看，我有一系列问题。让我们把它们放在一起。这里有两次行动。一次是 alice huang 在做什么，潜在的走私行动，应该搞清楚。第二次行动我认为也需要调查和搞清楚。其组成部分是：第一，谁违反了法律泄露了这份机密材料？这是迄今为止我们知道的唯一犯罪。第二，为什么没有给 jensen 防御性简报，这是标准操作程序，对 eric swalwell 就做了。第三，jensen 被指控泄露了什么机密？他到底可能掌握什么机密？第四，alice huang 到底是不是中国间谍？因为现在即将上任的众议院情报委员会民主党主席刚刚对此泼了大冷水。所以我把这些放在一起，我要说，在这个时候，问题比答案多。 jcal： 是的。 sacks： 我希望事实能够完整地呈现出来。 chamath： 我认为还有第五个问题，sacks，就是为什么是现在？也就是说，不管是谁拉了这个手榴弹的引信，他们看到了什么让他们觉得这必须发生？然后为什么是现在？ friedberg： 还有那些同时以协调方式出来的、破坏名誉的婚外情故事。一切都在同一时间发生。动机是什么？ ---" style="--index: 3">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">03</span>
+                    <span class="timeline-meta">00:04:33–00:15:51</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Sacks：两个“行动”、四个问题，以及被忽视的防御性简报</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>Sacks 认为事件中有“两个行动”：一是 Alice Huang / Megaspeed 可能涉及的芯片走私，应调查；二是有人泄露机密情报，这本身是犯罪，也应调查。</li>
+<li>他质疑为什么没有像 Eric Swalwell “Fang Fang”案那样给黄仁勋做防御性简报，并追问黄仁勋到底掌握什么国家机密。</li>
+<li>他还质疑 Alice Huang 是否真是间谍，指出即将上任的众议院情报委员会民主党主席在机密简报后表示她可能只是“有用的白痴”。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>防御性简报（defensive briefing）：情报机构向可能成为外国间谍目标的人员提供的警告性简报，告知其面临的风险并建议切断可疑联系。</li>
+<li>Eric Swalwell / Fang Fang 案：美国众议员 Eric Swalwell 曾与一名叫 Fang Fang 的中国女性有个人关系，后者被怀疑与中国情报机构有关。Swalwell 接受了防御性简报，切断关系后继续留在国会和情报委员会。</li>
+<li>国家情报总监（DNI）：美国情报体系负责人，此处 Sacks 提到 Rubio 时，JCal 暗示其角色，但 Sacks 纠正说 Rubio 是国家安全的顾问角色，不应被随意点名。</li>
+<li>铸片（tape out）：芯片设计完成后交付制造的过程，涉及高度机密的设计文件。</li>
+<li>Blackwell：Nvidia 当前一代 AI 芯片架构。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>Sacks：</strong> 首先我要说，我认为这是一个悲剧性的局面。对 Jensen 和他的家人、对 Nvidia 和它的员工都是悲剧。我也要说，对美利坚合众国也是悲剧，因为 Jensen 是我们在 AI 加速芯片和 GPU 方面拥有重大优势的关键原因之一。而这反过来又是我们在 AI 或超级智能竞赛中的关键优势之一。事实上，Jensen 造的芯片太好了，华盛顿很多人都想对其实施出口管制。我觉得人们有点忘了，Jensen 在 GPU 上已经工作了三十多年。当所有人都在做 CPU 的时候，他相信这个技术和架构，他的公司多次濒临破产，是他的愿景创造了 GPU，最终成为 AI 中使用的关键芯片。正是因为 Nvidia 远远领先于其他所有人，才给了美国在我们称之为 AI 或超级智能竞赛中的关键优势。</p>
+<p><strong>Sacks：</strong> 所以我认为这是一个悲剧性的局面。很明显，对所有涉及的个人来说都不是好情况。我也不认为这有利于美国。很遗憾整个局面没能以另一种方式解决。现在谈谈已经出来的故事。我认为很清楚这里有两次行动。一次行动是 Alice Huang 不管有没有 CCP 的参与在做什么。可能涉及走私。我们不知道。调查正在进行中，也应该进行调查。我们应该把所有事实搞清楚。我们在播客上说过，我们认为前沿芯片不应该流向中国。如果有任何走私行为，那是错的，应该被制止，政府应该打击。所以那个调查应该继续，我们应该找出到底发生了什么。这是第一次行动，不管 Alice Huang 有没有 CCP 的参与。</p>
+<p><strong>Sacks：</strong> 但是，这里还有第二次行动。第二次行动始于某个人或多人向《纽约时报》泄露了一份高度机密的备忘录或其内容。我认为非常重要的是要理解，那是犯罪。泄露机密情报是犯罪，很多人因此被起诉。事实上，我们有多位前总统和现任总统——特朗普总统和拜登总统——他们的住所被突袭，因为据称他们拥有机密文件。记得吗？海湖庄园被突袭，乔·拜登的车库被突袭，他们找到了那个盒子。</p>
+<p><strong>JCal：</strong> 迈克·彭斯也被卷进去了。这种事似乎发生在每个人身上。</p>
+<p><strong>Sacks：</strong> 我不知道是否发生在每个人身上，但这是严重犯罪。因为这个事实，我不相信《纽约时报》只是在酒吧里偶然听到别人谈论就得到了这个消息。有人做出了经过计算的决策，他们愿意冒坐牢的风险，愿意冒险犯罪，让《纽约时报》知道这个故事。所以我有一系列问题。第一，是谁做的，为什么？他们的动机是什么？为什么他们如此强烈地想要把 Jensen 拉下马？这至少是部分动机，他们愿意违法。我确实认为应该像其他机密泄露事件一样对此展开调查。我不知道为什么据我们所知还没有展开调查。这是第一个问题，为什么泄露。</p>
+<p><strong>JCal：</strong> 《纽约时报》给了一个线索。显然 Rubio 领导了这项调查，向特朗普总统做了简报，《纽约时报》将间谍部分的报道匿名归因于“了解监控情况的人”。我就说这么多。</p>
+<p><strong>Sacks：</strong> 是的，但我们要非常清楚。我不太喜欢你使用 Marco Rubio 的名字，因为他是国家安全顾问。如果有机密备忘录，那显然是在他的监督下进行的。当《纽约时报》说“了解此事的人”时，那是极其模糊和宽泛的术语。可能是非常低级别的官员做的。当《纽约时报》使用“官员”这个词时，并不意味着他们是政府中的高级人物。他们可能非常非常低级别。也可能是这样的情况：他们的职业生涯——也就是非政治任命者——只是因为他们在特朗普政府的行政部门任职，并不意味着他们是特朗普的官员。所以看，我们不知道是谁泄露的。我们只知道他们犯了罪。我确实认为我们应该问这个问题：是谁做的，为什么？</p>
+<p><strong>Sacks：</strong> 这是第一类问题。第二类问题围绕未能提供防御性简报。如果国家安全机构担心 Jensen 掌握国家安全机密，可能会泄露给他被认为是间谍的人，为什么不马上找他，告诉他“嘿，你有这个问题，不要和这个人说话”？显然这没有发生。这听起来像是某种标准操作程序。让我举个例子。我们有 Eric Swalwell 的案例。Eric Swalwell 是一位国会议员，他在众议院情报委员会。最终曝出来——我相信是调查的结论——他与一名中国间谍有个人关系。</p>
+<p><strong>JCal：</strong> Fang Fang，你要找的故事就是这个。</p>
+<p><strong>Sacks：</strong> 是的。《纽约邮报》用了一个令人难忘的封面标题叫“Fang Fang Bang Bang”。这个故事出来了。民主党的反应是什么？他们给了他防御性简报。他说他切断了关系，他们允许他留在国会。他当然不必辞职。事实上，他甚至没有从情报委员会辞职。所以他们允许他不仅保留国会席位，还保留情报委员会的席位。所以显然在这个非常高调的案例中，人们不认为有必要辞职。他们认为必要的是让当事人知道，允许他切断联系，然后你就可以继续前进了。所以这个情况的处理方式非常不同。</p>
+<p><strong>Sacks：</strong> 这让我想到第三个问题：Jensen 究竟被认为知道什么国家安全机密？他不为政府工作。据我所知，他无权接触机密材料。那么人们说他泄露给这个疑似情报资产的是什么？这从未被解释过。我就是有这个问题。我能说的是，作为硅谷科技公司的 CEO，硅谷科技公司对自己的计划、产品开发计划等都非常开放。CCP 想获得知识产权吗？我相信。但直白地说，这不是那种会在枕边风里传递的知识产权。那会是让你能够 tape out 下一代芯片的文件。那种东西，坦率地说，如果国家安全部或任何为中国从事间谍活动的人想获得，我认为你更想要一个产线工程师进入 Nvidia，找到相关文件，也许用 U 盘拷出来，或者你进行网络攻击，那样拿到文件。对我来说，那才是获取所谓机密更合理的方式。</p>
+<p><strong>Sacks：</strong> 现在，我看到有人说，Nvidia 制造的产品受出口管制，因此是国家安全产品，因此涉及国家安全机密。好吧，这是对局势非常宽泛、误导性的挥手带过。我作为美国人可以出去买一颗 Blackwell 芯片。我们没有人被限制这样做。某些外国国家被限制这样做，但我们没有。如果我们买了一颗 Blackwell 芯片，在自己的小服务器机架上运行，我们并不拥有国家安全机密。你不可能通过拿到晶圆来逆向工程芯片设计。不是那样运作的。你必须拿到文件。</p>
+<p><strong>JCal：</strong> 那些芯片当然可以帮助你制造前沿的大语言模型，就像他们一直在交付的那些。</p>
+<p><strong>Sacks：</strong> 好，我理解，但这不是我们现在谈论的。我们谈论的是我的问题：Jensen 据称泄露了什么机密？我最后一个问题，然后我就停。有什么证据表明这个人 Alice Huang 真的是为中国国家安全部工作的中国间谍？我认为相当不寻常的是，就在今天早上，Politico 发表了一篇文章，即将上任的众议院情报委员会主席——一位民主党人——从关于这个主题的机密简报会出来。在走廊里，趁着记忆新鲜，他出来说他不确定这个人是不是中国间谍。他说她可能是一个“有用的白痴”。好吧，什么是“有用的白痴”？“有用的白痴”是一个不为中国政府工作、不是间谍的人，只是可能以某种方式被利用了。所以看，我有一系列问题。让我们把它们放在一起。这里有两次行动。一次是 Alice Huang 在做什么，潜在的走私行动，应该搞清楚。第二次行动我认为也需要调查和搞清楚。其组成部分是：第一，谁违反了法律泄露了这份机密材料？这是迄今为止我们知道的唯一犯罪。第二，为什么没有给 Jensen 防御性简报，这是标准操作程序，对 Eric Swalwell 就做了。第三，Jensen 被指控泄露了什么机密？他到底可能掌握什么机密？第四，Alice Huang 到底是不是中国间谍？因为现在即将上任的众议院情报委员会民主党主席刚刚对此泼了大冷水。所以我把这些放在一起，我要说，在这个时候，问题比答案多。</p>
+<p><strong>JCal：</strong> 是的。</p>
+<p><strong>Sacks：</strong> 我希望事实能够完整地呈现出来。</p>
+<p><strong>Chamath：</strong> 我认为还有第五个问题，Sacks，就是为什么是现在？也就是说，不管是谁拉了这个手榴弹的引信，他们看到了什么让他们觉得这必须发生？然后为什么是现在？</p>
+<p><strong>Friedberg：</strong> 还有那些同时以协调方式出来的、破坏名誉的婚外情故事。一切都在同一时间发生。动机是什么？</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:15:51–00:22:20 friedberg：ai 权力结构、董事会义务与黄仁勋的 33 年 本段核心内容： jcal 推测，对华鹰派可能因为芯片政策辩论失利而推动此事，希望改变对华芯片出口政策并推动 gps 追踪和远程关闭。 friedberg 认为更深层的冲突在于 ai 权力的集中与分散：黄仁勋主张开源和全球普及 ai，这与希望集中控制 ai 的势力相冲突。 friedberg 分析董事会可能因黄仁勋在行为准则和季度认证中的陈述问题而采取行动，而非直接因为婚外情。 他回顾黄仁勋从 1993 年创立 nvidia 到成为全球最有价值公司的 33 年历程，称这是一条“悲伤的弧线”。 背景解释与关键术语： 行为准则（code of conduct）：上市公司要求高管遵守的内部规则，通常包括报告与下属或商业伙伴的个人关系、避免利益冲突等。 section 16 officers：根据美国《证券交易法》第 16 条，上市公司的高管和董事需向 sec 报告持股和交易情况。 季度认证（quarterly attestation）：嘉宾讨论的高管合规确认程序；具体义务取决于公司制度和适用规则，节目中对本案是否涉及认证的说法属于推测。 d&amp;o insurance：董事和高管责任保险，为公司高管和董事提供责任保障。 denny&#x27;s：美国连锁餐厅，黄仁勋曾在丹尼餐厅打工。 运营利润 630 亿美元：节目中 friedberg 称 nvidia 某个季度实现 630 亿美元运营利润，为商业史上最赚钱的季度。该数据为节目中的说法。 详细中文整理： jcal： 我推测——我不是唯一这么看的人——你有一些对华鹰派输掉了关于向中国输送芯片技术的辩论。他们想扭转局面，希望完全不向中国发送芯片。他们还希望对芯片加装 gps 和其他追踪方式，并设置后门以便关闭它们。这是 jensen 一直反对的，也是一些参议员一直支持的。所以白宫里可能有一群人非常反华，希望改变对华政策，friedberg。 friedberg： 是的，那是一个方面。更长期的大图景是——我已经提过几次——我认为未来有两条路径。一条是 ai 技术广泛可及、广泛使用，其价值不被集中，权力不被少数人集中和控制。开源 ai、分布式数据中心，让许多人能够使用，赋予每个人利用 ai 提升自己、进步、创造价值的能力。这对现有权力结构、经济结构来说是可怕和具有威胁性的，会在现有社会、经济和政治体系中制造很多不稳定。所以世界的另一条路径是对 ai 技术权力的集中控制。我一直有这个理论：最终数据中心会被监管，但也许在更下层，芯片成为控制点。但根本上，有一种动机是不失去控制，不让当今世界的权力结构因 ai 而被削弱。所以我们可以说，有一系列广泛的利益集团开始说：“嘿，这个家伙不结盟。jensen 不符合我们对世界的看法。jensen 一直是开源的坚定倡导者，一直是全球获取和利用 ai 技术造福人类——而不仅仅是造福美国公民——的坚定倡导者。”这些观点可能与许多不同的利益方相悖。显然，关于这个女人的信息、关于 jensen 其他关系的信息，很久以前就有人知道，现在被用来抹黑他。就像 chamath 说的，这是一个一切同时爆发出来的时刻，几乎保证了他会被赶下台。 friedberg： 我要强调，jensen 被赶下台，你必须问董事会信托责任是什么？他们真正有责任采取行动的是什么？他们唯一有责任采取行动的是 jensen 是否撒谎。显然，如果他从事间谍活动或违反了联邦法律，那是犯罪。 jcal： 那他会直接被逮捕，对吧？ friedberg： 是的。如果有犯罪、违反联邦法律，董事会必须采取行动，必须解雇他。显然，因为没有逮捕之类的，看来不是那种情况。 jcal： 我认为我们可以把那个排除掉，对吧？ friedberg： 所以下一个可能的情况是，他实际上对某事做了虚假陈述。公司有所谓的行为准则。行为准则说，你必须报告关系，你必须报告与下属的关系，你不能与客户、合作伙伴、关键商业伙伴有个人利益冲突而不报告。上市公司的高管或第 16 条官员必须每季度做出认证，以可审计的方式确认他们没有违反行为准则，事情是可审计的。那个认证可能最终让他陷入麻烦——他做了认证说“我没有违反任何行为准则，我没有违反任何商业实践”，其中包括没有与客户或合作伙伴有冲突的个人关系。那可能是让他陷入麻烦的地方。所以根本上，我认为董事会的行动不一定与个人关系有关，而是有别的什么事，最终他可能看了看说，“嘿，我们应该快速推进这件事”。 friedberg： 这极其令人悲伤和失望。这是一个在 denny&#x27;s 打过工的人，1993 年创办了一家没人相信的芯片公司，所有人都认为那只是一个功能，不是平台，不是产品，不是多大的生意。股价与今天相比只是零头。十年前每股不到 2 美元。 jcal： 他们在做游戏显卡，还服务比特币。 friedberg： 从 2006 年到 2016 年，股价纹丝不动。十年就是一家无人问津的公司，市值 120 亿美元。想想看。你 1993 年创办公司，到 2006 年值 100 亿、120 亿美元，然后十年不动。你在磨，在磨，这是你的全部生活、全部事业、一切。你相信，你看到了愿景，你继续前进，你复利，你建护城河，你复利，你建护城河，你复利，你得到了一个了不起的团队。突然，四年前，这东西开始起飞，过去四年涨了 20 倍，成为地球上最有价值的公司，交付了商业史上最赚钱的季度，630 亿美元运营利润，超过任何其他公司。然后突然，砰，他被拿掉了。这让人心灰意冷。我认为显然有做错的地方，我们会查清楚。我不会急于下判断，不会急于淡化他做错的任何事。但整个故事有一条悲伤的弧线，而且我认为这里有一些非常根本的东西，关于当今世界 ai 正在重写的权力结构。 ---" style="--index: 4">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">04</span>
+                    <span class="timeline-meta">00:15:51–00:22:20</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Friedberg：AI 权力结构、董事会义务与黄仁勋的 33 年</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>JCal 推测，对华鹰派可能因为芯片政策辩论失利而推动此事，希望改变对华芯片出口政策并推动 GPS 追踪和远程关闭。</li>
+<li>Friedberg 认为更深层的冲突在于 AI 权力的集中与分散：黄仁勋主张开源和全球普及 AI，这与希望集中控制 AI 的势力相冲突。</li>
+<li>Friedberg 分析董事会可能因黄仁勋在行为准则和季度认证中的陈述问题而采取行动，而非直接因为婚外情。</li>
+<li>他回顾黄仁勋从 1993 年创立 Nvidia 到成为全球最有价值公司的 33 年历程，称这是一条“悲伤的弧线”。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>行为准则（code of conduct）：上市公司要求高管遵守的内部规则，通常包括报告与下属或商业伙伴的个人关系、避免利益冲突等。</li>
+<li>Section 16 officers：根据美国《证券交易法》第 16 条，上市公司的高管和董事需向 SEC 报告持股和交易情况。</li>
+<li>季度认证（quarterly attestation）：嘉宾讨论的高管合规确认程序；具体义务取决于公司制度和适用规则，节目中对本案是否涉及认证的说法属于推测。</li>
+<li>D&amp;O insurance：董事和高管责任保险，为公司高管和董事提供责任保障。</li>
+<li>Denny&#x27;s：美国连锁餐厅，黄仁勋曾在丹尼餐厅打工。</li>
+<li>运营利润 630 亿美元：节目中 Friedberg 称 Nvidia 某个季度实现 630 亿美元运营利润，为商业史上最赚钱的季度。该数据为节目中的说法。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> 我推测——我不是唯一这么看的人——你有一些对华鹰派输掉了关于向中国输送芯片技术的辩论。他们想扭转局面，希望完全不向中国发送芯片。他们还希望对芯片加装 GPS 和其他追踪方式，并设置后门以便关闭它们。这是 Jensen 一直反对的，也是一些参议员一直支持的。所以白宫里可能有一群人非常反华，希望改变对华政策，Friedberg。</p>
+<p><strong>Friedberg：</strong> 是的，那是一个方面。更长期的大图景是——我已经提过几次——我认为未来有两条路径。一条是 AI 技术广泛可及、广泛使用，其价值不被集中，权力不被少数人集中和控制。开源 AI、分布式数据中心，让许多人能够使用，赋予每个人利用 AI 提升自己、进步、创造价值的能力。这对现有权力结构、经济结构来说是可怕和具有威胁性的，会在现有社会、经济和政治体系中制造很多不稳定。所以世界的另一条路径是对 AI 技术权力的集中控制。我一直有这个理论：最终数据中心会被监管，但也许在更下层，芯片成为控制点。但根本上，有一种动机是不失去控制，不让当今世界的权力结构因 AI 而被削弱。所以我们可以说，有一系列广泛的利益集团开始说：“嘿，这个家伙不结盟。Jensen 不符合我们对世界的看法。Jensen 一直是开源的坚定倡导者，一直是全球获取和利用 AI 技术造福人类——而不仅仅是造福美国公民——的坚定倡导者。”这些观点可能与许多不同的利益方相悖。显然，关于这个女人的信息、关于 Jensen 其他关系的信息，很久以前就有人知道，现在被用来抹黑他。就像 Chamath 说的，这是一个一切同时爆发出来的时刻，几乎保证了他会被赶下台。</p>
+<p><strong>Friedberg：</strong> 我要强调，Jensen 被赶下台，你必须问董事会信托责任是什么？他们真正有责任采取行动的是什么？他们唯一有责任采取行动的是 Jensen 是否撒谎。显然，如果他从事间谍活动或违反了联邦法律，那是犯罪。</p>
+<p><strong>JCal：</strong> 那他会直接被逮捕，对吧？</p>
+<p><strong>Friedberg：</strong> 是的。如果有犯罪、违反联邦法律，董事会必须采取行动，必须解雇他。显然，因为没有逮捕之类的，看来不是那种情况。</p>
+<p><strong>JCal：</strong> 我认为我们可以把那个排除掉，对吧？</p>
+<p><strong>Friedberg：</strong> 所以下一个可能的情况是，他实际上对某事做了虚假陈述。公司有所谓的行为准则。行为准则说，你必须报告关系，你必须报告与下属的关系，你不能与客户、合作伙伴、关键商业伙伴有个人利益冲突而不报告。上市公司的高管或第 16 条官员必须每季度做出认证，以可审计的方式确认他们没有违反行为准则，事情是可审计的。那个认证可能最终让他陷入麻烦——他做了认证说“我没有违反任何行为准则，我没有违反任何商业实践”，其中包括没有与客户或合作伙伴有冲突的个人关系。那可能是让他陷入麻烦的地方。所以根本上，我认为董事会的行动不一定与个人关系有关，而是有别的什么事，最终他可能看了看说，“嘿，我们应该快速推进这件事”。</p>
+<p><strong>Friedberg：</strong> 这极其令人悲伤和失望。这是一个在 Denny&#x27;s 打过工的人，1993 年创办了一家没人相信的芯片公司，所有人都认为那只是一个功能，不是平台，不是产品，不是多大的生意。股价与今天相比只是零头。十年前每股不到 2 美元。</p>
+<p><strong>JCal：</strong> 他们在做游戏显卡，还服务比特币。</p>
+<p><strong>Friedberg：</strong> 从 2006 年到 2016 年，股价纹丝不动。十年就是一家无人问津的公司，市值 120 亿美元。想想看。你 1993 年创办公司，到 2006 年值 100 亿、120 亿美元，然后十年不动。你在磨，在磨，这是你的全部生活、全部事业、一切。你相信，你看到了愿景，你继续前进，你复利，你建护城河，你复利，你建护城河，你复利，你得到了一个了不起的团队。突然，四年前，这东西开始起飞，过去四年涨了 20 倍，成为地球上最有价值的公司，交付了商业史上最赚钱的季度，630 亿美元运营利润，超过任何其他公司。然后突然，砰，他被拿掉了。这让人心灰意冷。我认为显然有做错的地方，我们会查清楚。我不会急于下判断，不会急于淡化他做错的任何事。但整个故事有一条悲伤的弧线，而且我认为这里有一些非常根本的东西，关于当今世界 AI 正在重写的权力结构。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:22:20–00:31:22 chamath：谁真正受益？为什么中国和竞争对手都未必赢 本段核心内容： chamath 认为黄仁勋是 ai 时代的奠基性人物，被如此不体面地赶下台是悲剧。 他认同 friedberg 对董事会行为的分析：问题可能出在季度认证和 d&amp;o 保险契约，而非婚外情本身。 他逐一分析“谁受益”：中国未必受益，nvidia 竞争对手也未必受益，唯一可能受益的是希望政府集中控制算力、推动遥测和远程关闭开关的势力。 jcal 认为股东应该对黄仁勋的去留有发言权，董事会更多是在“自保”。 背景解释与关键术语： 10-k：美国上市公司向 sec 提交的年度报告，包含财务数据和公司治理信息。 审计师问答：嘉宾提及高管与审计师沟通潜在利益冲突；具体程序和频率依公司制度及适用规则而定。 契约（covenants）：贷款、保险等协议中的约束条款，违反可能导致违约。 遥测（telemetry）：远程监测芯片使用情况的技术。 远程关闭开关（kill switch）：远程禁用芯片的功能。 cerebras、etched：ai 芯片初创公司。 hbm：高带宽内存，ai 芯片的关键组件。 tsmc、三星：全球主要芯片代工厂。 详细中文整理： chamath： 让我先补充一下。我也认为他是一个不可思议的个人和 ceo，他建立了将重塑我们整个生活、我们孩子的生活、我们孩子的孩子的生活的产业。我认为十年或二十年后，当你看到疾病和癌症的解决方案，当我们拥有别人告诉我们的那种富足时，他将和任何人一样——如果不是比任何人都更——发挥关键作用。所以发生的事情的悲剧在于，一个如此宏大事物的建筑师被如此不体面地抛下。 chamath： 非常具体地说，我认为 friedberg 真的说中了董事会层面可能导致他辞职的原因。当你是公司的高管，当你提交 10-k 时，每个季度你都要和审计师通电话，你要回答他们问的一系列问题。他们问的正是这些事情：你和某人有冲突吗？你和某人有关系吗？等等。为什么这些事会发生？sec 要求这样做，以确保你没有违反任何利益冲突，确保你的公司是股东资本的可靠管理者。但更具体地说，你需要这个来获得 d&amp;o 保险，也就是董事和高管责任保险，它为董事会成员和高管提供责任保障，让他们能够履行运营上市公司的职责。所有这些都有契约。所以当你进入一个可能虚假陈述了某事、开始违反契约的境地，那些才是真正倒下的多米诺骨牌。可能不像人们想相信的董事会事件那么耸人听闻，但那些是董事会讨论的战术。它们极其战术性，可悲的是，这再次说明为什么与他的巨人身份相比，这件事更加悲剧。 chamath： 那么谁受益，jason？我认为很多人匆忙得出结论说中国赢了。我想拆解一下，问这个问题：那是真的吗？让我们看两种情况，都是假设的，来回答这个问题。假设没有芯片流向中国。那中国为什么赢？之前没有芯片流向中国，现在也不会有。中国停留在原来的位置，他们需要一个本土解决方案来替代 nvidia 的计算能力。即使 jensen 不在，nvidia 花了数年数年、可能数十年和数十万工时建立的护城河仍然存在。不会因为他不在就消失。所以也许中国能赶上，但我仍然认为那是多年、可能数十年的努力。现在假设另一种情况：芯片以某种方式流入了中国人手中。也许不是流入中国，而是流入中国人手中。那么政府看起来会打击并查明每颗芯片去了哪里。所以现在他们得不到芯片了。不管他们在做什么，现在都会被遏制，也就是说他们取得的进展被拿走了。所以这对中国不利。所以在我看来，两种情况下，中国要么原地踏步，要么更糟。所以我不认为他们受益。 chamath： nvidia 的竞争对手呢？这对 amd、谷歌或初创公司 cerebras、etched 等有帮助吗？我的答案同样是，不真的。为什么？因为那些公司需要非常不同的东西：他们需要花大量时间让芯片大规模运行，然后说服 tsmc、三星等给他们制造产能、hbm 产能等。正如我们艰难地学到的，你不能仅凭意志就实现百万 gpu 的训练运行并让它正常工作。这是大量大量的工作。所以他们在短期内不一定受益。他们还有很多工作要做。我认为唯一有可能赢的群体，是那些想要 friedberg 所说的某种东西的人，即更集中的算力治理基础设施。具体来说，现在出口芯片时，对出口商的要求是有遥测——我们需要知道芯片何时、如何被使用，我们需要有远程关闭开关。但那是通过监管基础设施赋予的私人责任。亚马逊必须有，微软必须有，谷歌必须有。有一种情况是，现在如果我们认为芯片一直在泄露、没有足够的制衡，某些政府人士就有机会提出由政府拥有的遥测和关闭开关。具体来说，他们在这个情况下会赢，因为如果他们之前就在寻求控制，现在他们有了提出立法来获得控制的机会。所以我有点困惑。我不认为现在 x 上看到的那些观点真的成立。我认为只有一个狭隘的观点我相信，那里有明确的优势。其他所有人都还有大量工作要做。他们的功课没有改变。 jcal： 我是从两个角度想的。第一，谁应该决定 jensen 下台？显然，我认为是股东。如果你看调查，它还没有完成。我认为他们应该等到调查完成，媒体和暴民不应该对此产生太大影响。他显然在巨大压力下同意辞职。这里有一个治理问题我们需要考虑：做出这个决定的董事会成员是出于“自保”立场，他们不是在做我认为最符合股东利益的事。他们并不拥有有意义的股份比例。所以我认为，如果我们看到的情况不是 jensen 做了犯罪的事，这应该交给股东投票。正如你指出的，sacks，这个人是谁、动机是什么，还没有被证明。她是间谍还是只是有人想赚钱？从我们看到的 data 来看，不清楚发生了什么。 jcal： 现在，关于我们一直在讨论的谁受益的问题，真正的问题是：谁从美国在超级智能领域的冠军被“ankle”中受益？因为这可能对 nvidia 和美国领先地位产生很大影响。所以合作伙伴、员工、股东，他们都是输家。那么这份文件的泄露者是谁？不可能是竞争对手。显然不是股东。我不认为是中国。那就剩下我认为可能是这里的“d 类”势力。那也似乎有点荒谬，anthropic 或 d 类势力会试图借此巩固权力，因为他们也需要芯片。所以我认为——我个人的观点——白宫内部、政府内部有事情在发生，在对华鹰派——那些希望中国得不到任何芯片的人——和也许希望与中国缓和关系、让关系更有成效的人之间，有派系斗争。我认为最终我们会发现泄密来自内部。这是我的信念。也有可能是民主党人，一个 d 类势力，想彻底破坏白宫，因为为什么不通知 jensen？用希拉里·克林顿的话说。也许只是民主党那边有人想制造混乱。我在这里大量推测。 ---" style="--index: 5">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">05</span>
+                    <span class="timeline-meta">00:22:20–00:31:22</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Chamath：谁真正受益？为什么中国和竞争对手都未必赢</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>Chamath 认为黄仁勋是 AI 时代的奠基性人物，被如此不体面地赶下台是悲剧。</li>
+<li>他认同 Friedberg 对董事会行为的分析：问题可能出在季度认证和 D&amp;O 保险契约，而非婚外情本身。</li>
+<li>他逐一分析“谁受益”：中国未必受益，Nvidia 竞争对手也未必受益，唯一可能受益的是希望政府集中控制算力、推动遥测和远程关闭开关的势力。</li>
+<li>JCal 认为股东应该对黄仁勋的去留有发言权，董事会更多是在“自保”。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>10-K：美国上市公司向 SEC 提交的年度报告，包含财务数据和公司治理信息。</li>
+<li>审计师问答：嘉宾提及高管与审计师沟通潜在利益冲突；具体程序和频率依公司制度及适用规则而定。</li>
+<li>契约（covenants）：贷款、保险等协议中的约束条款，违反可能导致违约。</li>
+<li>遥测（telemetry）：远程监测芯片使用情况的技术。</li>
+<li>远程关闭开关（kill switch）：远程禁用芯片的功能。</li>
+<li>Cerebras、Etched：AI 芯片初创公司。</li>
+<li>HBM：高带宽内存，AI 芯片的关键组件。</li>
+<li>TSMC、三星：全球主要芯片代工厂。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>Chamath：</strong> 让我先补充一下。我也认为他是一个不可思议的个人和 CEO，他建立了将重塑我们整个生活、我们孩子的生活、我们孩子的孩子的生活的产业。我认为十年或二十年后，当你看到疾病和癌症的解决方案，当我们拥有别人告诉我们的那种富足时，他将和任何人一样——如果不是比任何人都更——发挥关键作用。所以发生的事情的悲剧在于，一个如此宏大事物的建筑师被如此不体面地抛下。</p>
+<p><strong>Chamath：</strong> 非常具体地说，我认为 Friedberg 真的说中了董事会层面可能导致他辞职的原因。当你是公司的高管，当你提交 10-K 时，每个季度你都要和审计师通电话，你要回答他们问的一系列问题。他们问的正是这些事情：你和某人有冲突吗？你和某人有关系吗？等等。为什么这些事会发生？SEC 要求这样做，以确保你没有违反任何利益冲突，确保你的公司是股东资本的可靠管理者。但更具体地说，你需要这个来获得 D&amp;O 保险，也就是董事和高管责任保险，它为董事会成员和高管提供责任保障，让他们能够履行运营上市公司的职责。所有这些都有契约。所以当你进入一个可能虚假陈述了某事、开始违反契约的境地，那些才是真正倒下的多米诺骨牌。可能不像人们想相信的董事会事件那么耸人听闻，但那些是董事会讨论的战术。它们极其战术性，可悲的是，这再次说明为什么与他的巨人身份相比，这件事更加悲剧。</p>
+<p><strong>Chamath：</strong> 那么谁受益，Jason？我认为很多人匆忙得出结论说中国赢了。我想拆解一下，问这个问题：那是真的吗？让我们看两种情况，都是假设的，来回答这个问题。假设没有芯片流向中国。那中国为什么赢？之前没有芯片流向中国，现在也不会有。中国停留在原来的位置，他们需要一个本土解决方案来替代 Nvidia 的计算能力。即使 Jensen 不在，Nvidia 花了数年数年、可能数十年和数十万工时建立的护城河仍然存在。不会因为他不在就消失。所以也许中国能赶上，但我仍然认为那是多年、可能数十年的努力。现在假设另一种情况：芯片以某种方式流入了中国人手中。也许不是流入中国，而是流入中国人手中。那么政府看起来会打击并查明每颗芯片去了哪里。所以现在他们得不到芯片了。不管他们在做什么，现在都会被遏制，也就是说他们取得的进展被拿走了。所以这对中国不利。所以在我看来，两种情况下，中国要么原地踏步，要么更糟。所以我不认为他们受益。</p>
+<p><strong>Chamath：</strong> Nvidia 的竞争对手呢？这对 AMD、谷歌或初创公司 Cerebras、Etched 等有帮助吗？我的答案同样是，不真的。为什么？因为那些公司需要非常不同的东西：他们需要花大量时间让芯片大规模运行，然后说服 TSMC、三星等给他们制造产能、HBM 产能等。正如我们艰难地学到的，你不能仅凭意志就实现百万 GPU 的训练运行并让它正常工作。这是大量大量的工作。所以他们在短期内不一定受益。他们还有很多工作要做。我认为唯一有可能赢的群体，是那些想要 Friedberg 所说的某种东西的人，即更集中的算力治理基础设施。具体来说，现在出口芯片时，对出口商的要求是有遥测——我们需要知道芯片何时、如何被使用，我们需要有远程关闭开关。但那是通过监管基础设施赋予的私人责任。亚马逊必须有，微软必须有，谷歌必须有。有一种情况是，现在如果我们认为芯片一直在泄露、没有足够的制衡，某些政府人士就有机会提出由政府拥有的遥测和关闭开关。具体来说，他们在这个情况下会赢，因为如果他们之前就在寻求控制，现在他们有了提出立法来获得控制的机会。所以我有点困惑。我不认为现在 X 上看到的那些观点真的成立。我认为只有一个狭隘的观点我相信，那里有明确的优势。其他所有人都还有大量工作要做。他们的功课没有改变。</p>
+<p><strong>JCal：</strong> 我是从两个角度想的。第一，谁应该决定 Jensen 下台？显然，我认为是股东。如果你看调查，它还没有完成。我认为他们应该等到调查完成，媒体和暴民不应该对此产生太大影响。他显然在巨大压力下同意辞职。这里有一个治理问题我们需要考虑：做出这个决定的董事会成员是出于“自保”立场，他们不是在做我认为最符合股东利益的事。他们并不拥有有意义的股份比例。所以我认为，如果我们看到的情况不是 Jensen 做了犯罪的事，这应该交给股东投票。正如你指出的，Sacks，这个人是谁、动机是什么，还没有被证明。她是间谍还是只是有人想赚钱？从我们看到的 data 来看，不清楚发生了什么。</p>
+<p><strong>JCal：</strong> 现在，关于我们一直在讨论的谁受益的问题，真正的问题是：谁从美国在超级智能领域的冠军被“ankle”中受益？因为这可能对 Nvidia 和美国领先地位产生很大影响。所以合作伙伴、员工、股东，他们都是输家。那么这份文件的泄露者是谁？不可能是竞争对手。显然不是股东。我不认为是中国。那就剩下我认为可能是这里的“D 类”势力。那也似乎有点荒谬，Anthropic 或 D 类势力会试图借此巩固权力，因为他们也需要芯片。所以我认为——我个人的观点——白宫内部、政府内部有事情在发生，在对华鹰派——那些希望中国得不到任何芯片的人——和也许希望与中国缓和关系、让关系更有成效的人之间，有派系斗争。我认为最终我们会发现泄密来自内部。这是我的信念。也有可能是民主党人，一个 D 类势力，想彻底破坏白宫，因为为什么不通知 Jensen？用希拉里·克林顿的话说。也许只是民主党那边有人想制造混乱。我在这里大量推测。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:31:22–00:42:16 nvidia“银行”、经济增速与资本流动 本段核心内容： 嘉宾们讨论 nvidia 作为 ai 经济“银行”的角色：nvidia 向初创公司、数据中心提供资本和担保；嘉宾推测，黄仁勋离开可能影响数千亿美元的资本流动。 chamath 估计黄仁勋的离开及投资放缓可能使经济增长面临 50 到 150 个基点的下行风险；这是一项预测。 sacks 强调，美国的真正优势不是某一代芯片，而是快速迭代的“势能”和“动态性”；黄仁勋的离开可能让 nvidia 失去一两个节拍，从而让华为等竞争对手更快追赶。 friedberg 说资本流动速度是创新引擎的燃料，并推测减慢资本流动可能给竞争对手追赶的机会。 背景解释与关键术语： 基点（basis point）：0.01 个百分点，50 个基点即 0.5 个百分点。 银行 of nvidia：比喻 nvidia 通过投资、担保、预付款等方式向 ai 生态系统注入资本，类似于银行的功能。 华为 ascend、cloud matrix：华为的 ai 芯片和机架级互联方案。 nvl72：nvidia 的机架级系统，将 72 颗 gpu 通过网络连接。 cuda：nvidia 的并行计算平台和编程模型，构成其软件生态护城河。 去增长/减速主义（decelerationism）：主张放缓 ai 发展以降低风险的思想流派。 详细中文整理： friedberg： 从更广阔的视角看 nvidia 当前扮演的角色，可能不只是关于对华芯片，还可能是关于减缓美国 ai 经济。因为记住，nvidia 实际上在向初创公司、数据中心、大量基础设施提供资本和担保。其中很多是 jensen 直接指导的。chamath，你对此很了解，但如果 jensen 不在了，nvidia 里是否有人继续推动这个努力？那可能是数千亿美元资本被关闭，不再流向 ai 经济。 chamath： 看，我认为 colette kress 和并购及企业发展负责人 vishal bhagwati 都非常聪明，但你有点说对了。nvidia 银行是围绕 jensen 运转的，现在不清楚会发生什么。银行是无限期关闭？关闭一段时间再重启？新 ceo 会觉得有足够自由度像以前那样激进投资吗？我认为 jensen 对行业有更整体的看法。他知道如何在棋盘上移动芯片，他有道德权威去做投资和收购，而一个更传统的 ceo 可能更难做到，因为后者需要委员会、分析和一定程度的尽职调查，这至少会拖慢事情。 friedberg： 完全同意。他对这件事有直觉，他了解市场，知道东西往哪走，他亲自认识那些人。没有他…… chamath： 他亲身经历过，所以他有 mastery。 friedberg： 他就像 ai 经济跳动的心脏，突然之间…… sacks： 我认为这非常明显。你问的那个问题，谁受益？中国受益。因为 jensen 是我们整个 ai 生态系统的支柱。这是底线。现在，我是否认为中国泄露了这个消息并搞掉了 jensen？我认为我们知道答案是否定的，因为《纽约时报》将其消息来源描述为听取了这份情报简报的人。所以他们要么在政府里，要么与政府有一度之隔。所以，泄露的直接原因是一份机密备忘录。理性地说，可能是中国搞掉了他，但我认为我们知道这是国内的，归根结底是因为 jensen 树敌了——要么因为他的政策，要么因为他公司的成功。其中一些人最终搞掉了他。 jcal： 等等，你是说 jensen 在美国树敌了某些人？ sacks： 伙计们，这毫无疑问。《纽约时报》非常宽泛地描述消息来源，但那是听取了机密备忘录简报的人。那不是 ccp 的人。 jcal： 好吧，如果《纽约时报》说的是真的，那显然不是。 sacks： 但你问的问题是，这符合谁的利益？狭义上，显然是 nvidia 的竞争对手；广义上，中国。他们是受益者。但看，我不认为我们应该过多推测。这是那种我们还没有全部事实的领域。我认为，坦率地说，他们应该努力查明事实。再说一次，我们确信发生的唯一犯罪是泄露那份机密备忘录。所以如果能有调查查明是谁做的就好了。但除此之外，我不认为我们应该推测。 chamath： 就经济影响而言，我认为现在不幸的平衡情景是，我们损失 50 到 100 到 150 个基点增长的风险需要被认真考虑。这里有可能投资会放缓。如果你认为我们已经因为民主党海啸而进入一个经济上有问题的时期——也就是说，你将经历一个放缓数据中心、放缓 ai 的立法框架——那已经在发生了。所以无论特朗普经济在中期选举前创造了多少增长，由于即将到来的民主党立法逆风，增长本来就可能放缓。如果你再加上 nvidia 银行放缓或停止，以及它作为关键锚定证券的影响——其他人都围绕它转——那会进一步加速对增长的影响。所以如果纯粹从技术角度看，sacks，我不认为中国实际上从中受益。在所有情景中，所有人都是输家。 sacks： 不不不，听我解释。 chamath： 但经济上，我同意你。经济上，我同意你。 sacks： 是的。我认为华盛顿的人——或者我应该说我们行业之外的人——只是以更静态的方式看待技术，他们认为，好吧，美国拥有的巨大优势是我们有某种特定芯片。但实际上，芯片在快速改进。每年都有新一代芯片。我们从 ampere 到 hopper 到 blackwell 到 vera rubin。那是势能。能够 tape out 一颗比去年强大数倍的全新芯片，那才是真正的优势。那是 nvidia 的竞争优势，也是美国的优势。所以是势能，是动态性。人们太执着于四年前最先进的那颗芯片。那不是美国的优势所在。我们的优势在于我们快速迭代，不断推出更好、更强大的芯片。现在，考虑到刚刚发生的事情，你认为 nvidia 会失去一两个节拍吗？绝对会。nvidia 的成功基于每年 tape out 新芯片设计的能力。jensen 对这种快速进步至关重要。就像 elon 对 spacex 或特斯拉的快速进步至关重要一样。如果你把他拿掉，就没有人能比。 chamath： 不不不，你说得对。我只是说，拖慢 nvidia 不会让别人的芯片变得更好。 sacks： 当然不会。但这意味着 nvidia 的芯片不会以同样的速度继续进步。 chamath： 不会那么快。这个我同意。 sacks： 这一切都关乎中国能否追上前沿。比如，华为一直在逐步追赶。几年前他们在 gpu 领域什么都不是。然后有了 ascend。然后推出了 cloud matrix，他们的单颗芯片不如美国芯片强大，但他们利用网络方面的实力把更多芯片联在一起。他们把 384 颗芯片联在一起，做成这个叫 cloud matrix 的机架系统。nvidia 把 72 颗联在一起，nvl72 比 384 颗华为芯片更好。尽管如此，他们在越来越接近。jason，就像你说的，他们有充足的能源。所以华为一直在做的是：造一颗性能较低、能耗更高的单芯片，然后把更多芯片联在一起，在机架系统层面获得可比的结果。这就是他们追赶的方式。现在，假设 nvidia 因此瘫痪两三年，公司陷入动荡之类的。那对华为来说是非常好的消息，因为他们会追赶得快得多。显然，对 nvidia 的竞争对手也有好处，对 amd、英特尔也许有好处。但再次，这是非常狭隘的看法。我认为如果 nvidia 被大幅拖慢，主要会帮助华为。因为显然，一切都关乎保持在前沿。 friedberg： sacks，我还认为你需要把 nvidia 向数据中心和初创公司提供的资本流的减少，与因 ngo 推动而导致的数据中心建设放缓放在一起看。有很多报道在追踪这些 ngo 的资金来源，他们推动地方社区、州级、现在联邦层面的立法来阻止数据中心开发。当你把这两件事放在一起看，你可以描绘出一幅 consolidated 努力的图景：减缓美国 ai 经济的发展，给某人追赶的机会。因为波动性—— jcal： 你指的是中国，通过心理战减缓数据中心，npr 报道那个数据中心被放缓？ friedberg： 是的。资本的速度是驱动创新引擎的东西。我们改进 ai 模型的速度、改进 ai 芯片的速度，取决于资本在系统中流动的速度。资本流动得越快、越多，我们就越加速我们的优势。所以如果对手能减缓资本在系统中的流动，他们就获得了追赶的机会。 chamath： 不一定是对手。也可能是希望我们陷入衰退的人，因为他们在政治上受益。 friedberg： 或者他们是原教旨主义者。可能是从根本上反进步的人，从根本上反对 ai，他们有所有这些基本信念，认为 ai 会伤害人类、伤害文明，他们想关掉它。 jcal： 那么那就是减速主义者和监管俘获的 anthropic 人群。chamath，你说的可能从衰退中受益的人，我想大多数观众会同意。 friedberg： 是的，我想澄清。 jcal： 民主党人。 chamath： 等等。 friedberg： 不，不，等一下。 chamath： 我想澄清这一点，jason。如果纯粹从技术角度看，拖慢 nvidia 不会让你的芯片更好，不会让你的机架更好，不会让你的网络更好，不会让你的 cowos 封装更好，不会让你的 hbm 集成更好，不会让你替代 cuda。这些都不成立。所以不幸的是，对于那些以为拖慢这个巨头会帮助其他人的人来说，从经典意义上讲，它不会帮助其他人。不是说需求弹性大到你可以突然去找别人。那不会发生。只是整个行业被拖慢。那对谁都没好处。我希望人们真正内化这一点。所以从技术上讲，nvidia 发生的事情对整个 ai 行业是悲剧。然后还有经济问题。这就是我同意 sacks 的地方：有地缘政治利益在减缓美国经济，这会产生下游影响。影响的大小还有待确定，但在我看来不是小事，因为我们经济中太多部分已经与 ai 杠杆绑定，而在 ai 内部，你知道那张著名的图，jensen 和 nvidia 就是那个小小的 jenga 积木。他们是其他一切围绕其建立的那块。所以我认为我们必须记住这一点，因为我认为这很重要。 ---" style="--index: 6">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">06</span>
+                    <span class="timeline-meta">00:31:22–00:42:16</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Nvidia“银行”、经济增速与资本流动</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>嘉宾们讨论 Nvidia 作为 AI 经济“银行”的角色：Nvidia 向初创公司、数据中心提供资本和担保；嘉宾推测，黄仁勋离开可能影响数千亿美元的资本流动。</li>
+<li>Chamath 估计黄仁勋的离开及投资放缓可能使经济增长面临 50 到 150 个基点的下行风险；这是一项预测。</li>
+<li>Sacks 强调，美国的真正优势不是某一代芯片，而是快速迭代的“势能”和“动态性”；黄仁勋的离开可能让 Nvidia 失去一两个节拍，从而让华为等竞争对手更快追赶。</li>
+<li>Friedberg 说资本流动速度是创新引擎的燃料，并推测减慢资本流动可能给竞争对手追赶的机会。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>基点（basis point）：0.01 个百分点，50 个基点即 0.5 个百分点。</li>
+<li>银行 of Nvidia：比喻 Nvidia 通过投资、担保、预付款等方式向 AI 生态系统注入资本，类似于银行的功能。</li>
+<li>华为 Ascend、Cloud Matrix：华为的 AI 芯片和机架级互联方案。</li>
+<li>NVL72：Nvidia 的机架级系统，将 72 颗 GPU 通过网络连接。</li>
+<li>CUDA：Nvidia 的并行计算平台和编程模型，构成其软件生态护城河。</li>
+<li>去增长/减速主义（decelerationism）：主张放缓 AI 发展以降低风险的思想流派。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>Friedberg：</strong> 从更广阔的视角看 Nvidia 当前扮演的角色，可能不只是关于对华芯片，还可能是关于减缓美国 AI 经济。因为记住，Nvidia 实际上在向初创公司、数据中心、大量基础设施提供资本和担保。其中很多是 Jensen 直接指导的。Chamath，你对此很了解，但如果 Jensen 不在了，Nvidia 里是否有人继续推动这个努力？那可能是数千亿美元资本被关闭，不再流向 AI 经济。</p>
+<p><strong>Chamath：</strong> 看，我认为 Colette Kress 和并购及企业发展负责人 Vishal Bhagwati 都非常聪明，但你有点说对了。Nvidia 银行是围绕 Jensen 运转的，现在不清楚会发生什么。银行是无限期关闭？关闭一段时间再重启？新 CEO 会觉得有足够自由度像以前那样激进投资吗？我认为 Jensen 对行业有更整体的看法。他知道如何在棋盘上移动芯片，他有道德权威去做投资和收购，而一个更传统的 CEO 可能更难做到，因为后者需要委员会、分析和一定程度的尽职调查，这至少会拖慢事情。</p>
+<p><strong>Friedberg：</strong> 完全同意。他对这件事有直觉，他了解市场，知道东西往哪走，他亲自认识那些人。没有他……</p>
+<p><strong>Chamath：</strong> 他亲身经历过，所以他有 mastery。</p>
+<p><strong>Friedberg：</strong> 他就像 AI 经济跳动的心脏，突然之间……</p>
+<p><strong>Sacks：</strong> 我认为这非常明显。你问的那个问题，谁受益？中国受益。因为 Jensen 是我们整个 AI 生态系统的支柱。这是底线。现在，我是否认为中国泄露了这个消息并搞掉了 Jensen？我认为我们知道答案是否定的，因为《纽约时报》将其消息来源描述为听取了这份情报简报的人。所以他们要么在政府里，要么与政府有一度之隔。所以，泄露的直接原因是一份机密备忘录。理性地说，可能是中国搞掉了他，但我认为我们知道这是国内的，归根结底是因为 Jensen 树敌了——要么因为他的政策，要么因为他公司的成功。其中一些人最终搞掉了他。</p>
+<p><strong>JCal：</strong> 等等，你是说 Jensen 在美国树敌了某些人？</p>
+<p><strong>Sacks：</strong> 伙计们，这毫无疑问。《纽约时报》非常宽泛地描述消息来源，但那是听取了机密备忘录简报的人。那不是 CCP 的人。</p>
+<p><strong>JCal：</strong> 好吧，如果《纽约时报》说的是真的，那显然不是。</p>
+<p><strong>Sacks：</strong> 但你问的问题是，这符合谁的利益？狭义上，显然是 Nvidia 的竞争对手；广义上，中国。他们是受益者。但看，我不认为我们应该过多推测。这是那种我们还没有全部事实的领域。我认为，坦率地说，他们应该努力查明事实。再说一次，我们确信发生的唯一犯罪是泄露那份机密备忘录。所以如果能有调查查明是谁做的就好了。但除此之外，我不认为我们应该推测。</p>
+<p><strong>Chamath：</strong> 就经济影响而言，我认为现在不幸的平衡情景是，我们损失 50 到 100 到 150 个基点增长的风险需要被认真考虑。这里有可能投资会放缓。如果你认为我们已经因为民主党海啸而进入一个经济上有问题的时期——也就是说，你将经历一个放缓数据中心、放缓 AI 的立法框架——那已经在发生了。所以无论特朗普经济在中期选举前创造了多少增长，由于即将到来的民主党立法逆风，增长本来就可能放缓。如果你再加上 Nvidia 银行放缓或停止，以及它作为关键锚定证券的影响——其他人都围绕它转——那会进一步加速对增长的影响。所以如果纯粹从技术角度看，Sacks，我不认为中国实际上从中受益。在所有情景中，所有人都是输家。</p>
+<p><strong>Sacks：</strong> 不不不，听我解释。</p>
+<p><strong>Chamath：</strong> 但经济上，我同意你。经济上，我同意你。</p>
+<p><strong>Sacks：</strong> 是的。我认为华盛顿的人——或者我应该说我们行业之外的人——只是以更静态的方式看待技术，他们认为，好吧，美国拥有的巨大优势是我们有某种特定芯片。但实际上，芯片在快速改进。每年都有新一代芯片。我们从 Ampere 到 Hopper 到 Blackwell 到 Vera Rubin。那是势能。能够 tape out 一颗比去年强大数倍的全新芯片，那才是真正的优势。那是 Nvidia 的竞争优势，也是美国的优势。所以是势能，是动态性。人们太执着于四年前最先进的那颗芯片。那不是美国的优势所在。我们的优势在于我们快速迭代，不断推出更好、更强大的芯片。现在，考虑到刚刚发生的事情，你认为 Nvidia 会失去一两个节拍吗？绝对会。Nvidia 的成功基于每年 tape out 新芯片设计的能力。Jensen 对这种快速进步至关重要。就像 Elon 对 SpaceX 或特斯拉的快速进步至关重要一样。如果你把他拿掉，就没有人能比。</p>
+<p><strong>Chamath：</strong> 不不不，你说得对。我只是说，拖慢 Nvidia 不会让别人的芯片变得更好。</p>
+<p><strong>Sacks：</strong> 当然不会。但这意味着 Nvidia 的芯片不会以同样的速度继续进步。</p>
+<p><strong>Chamath：</strong> 不会那么快。这个我同意。</p>
+<p><strong>Sacks：</strong> 这一切都关乎中国能否追上前沿。比如，华为一直在逐步追赶。几年前他们在 GPU 领域什么都不是。然后有了 Ascend。然后推出了 Cloud Matrix，他们的单颗芯片不如美国芯片强大，但他们利用网络方面的实力把更多芯片联在一起。他们把 384 颗芯片联在一起，做成这个叫 Cloud Matrix 的机架系统。Nvidia 把 72 颗联在一起，NVL72 比 384 颗华为芯片更好。尽管如此，他们在越来越接近。Jason，就像你说的，他们有充足的能源。所以华为一直在做的是：造一颗性能较低、能耗更高的单芯片，然后把更多芯片联在一起，在机架系统层面获得可比的结果。这就是他们追赶的方式。现在，假设 Nvidia 因此瘫痪两三年，公司陷入动荡之类的。那对华为来说是非常好的消息，因为他们会追赶得快得多。显然，对 Nvidia 的竞争对手也有好处，对 AMD、英特尔也许有好处。但再次，这是非常狭隘的看法。我认为如果 Nvidia 被大幅拖慢，主要会帮助华为。因为显然，一切都关乎保持在前沿。</p>
+<p><strong>Friedberg：</strong> Sacks，我还认为你需要把 Nvidia 向数据中心和初创公司提供的资本流的减少，与因 NGO 推动而导致的数据中心建设放缓放在一起看。有很多报道在追踪这些 NGO 的资金来源，他们推动地方社区、州级、现在联邦层面的立法来阻止数据中心开发。当你把这两件事放在一起看，你可以描绘出一幅 Consolidated 努力的图景：减缓美国 AI 经济的发展，给某人追赶的机会。因为波动性——</p>
+<p><strong>JCal：</strong> 你指的是中国，通过心理战减缓数据中心，NPR 报道那个数据中心被放缓？</p>
+<p><strong>Friedberg：</strong> 是的。资本的速度是驱动创新引擎的东西。我们改进 AI 模型的速度、改进 AI 芯片的速度，取决于资本在系统中流动的速度。资本流动得越快、越多，我们就越加速我们的优势。所以如果对手能减缓资本在系统中的流动，他们就获得了追赶的机会。</p>
+<p><strong>Chamath：</strong> 不一定是对手。也可能是希望我们陷入衰退的人，因为他们在政治上受益。</p>
+<p><strong>Friedberg：</strong> 或者他们是原教旨主义者。可能是从根本上反进步的人，从根本上反对 AI，他们有所有这些基本信念，认为 AI 会伤害人类、伤害文明，他们想关掉它。</p>
+<p><strong>JCal：</strong> 那么那就是减速主义者和监管俘获的 Anthropic 人群。Chamath，你说的可能从衰退中受益的人，我想大多数观众会同意。</p>
+<p><strong>Friedberg：</strong> 是的，我想澄清。</p>
+<p><strong>JCal：</strong> 民主党人。</p>
+<p><strong>Chamath：</strong> 等等。</p>
+<p><strong>Friedberg：</strong> 不，不，等一下。</p>
+<p><strong>Chamath：</strong> 我想澄清这一点，Jason。如果纯粹从技术角度看，拖慢 Nvidia 不会让你的芯片更好，不会让你的机架更好，不会让你的网络更好，不会让你的 CoWoS 封装更好，不会让你的 HBM 集成更好，不会让你替代 CUDA。这些都不成立。所以不幸的是，对于那些以为拖慢这个巨头会帮助其他人的人来说，从经典意义上讲，它不会帮助其他人。不是说需求弹性大到你可以突然去找别人。那不会发生。只是整个行业被拖慢。那对谁都没好处。我希望人们真正内化这一点。所以从技术上讲，Nvidia 发生的事情对整个 AI 行业是悲剧。然后还有经济问题。这就是我同意 Sacks 的地方：有地缘政治利益在减缓美国经济，这会产生下游影响。影响的大小还有待确定，但在我看来不是小事，因为我们经济中太多部分已经与 AI 杠杆绑定，而在 AI 内部，你知道那张著名的图，Jensen 和 Nvidia 就是那个小小的 Jenga 积木。他们是其他一切围绕其建立的那块。所以我认为我们必须记住这一点，因为我认为这很重要。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:42:16–00:55:49 芯片监管：chip security act、gps 与远程关闭开关 本段核心内容： jcal 将黄仁勋的离开与苹果 tim cook 接替乔布斯相比较，认为 nvidia 可能走向“挤奶”模式，但 sacks 认为芯片行业更动态，不能靠挤奶生存。 friedberg 担心未来立法可能扩大对芯片和数据中心的集中控制，可能导致“奥威尔式国家”扩张；这是对未来政策的担忧。 chamath 认为，行业可能被迫主动设计控制功能；他引述众议院议员的一项声明，讨论政府与企业谁应掌握控制权。 jcal 提到《芯片安全法案》（chip security act）及定位核验；至于远程关闭，嘉宾在讨论一种担忧，不能将其直接当作该法案已经要求的措施。 背景解释与关键术语： chip security act：《芯片安全法案》，涉及通过安全机制核验先进芯片位置以防非法转移。节目嘉宾担忧未来可能出现远程关闭；2026 年 7 月参议院国会记录中的版本明确写道，相关条文不得解释为指示主管官员要求关闭开关等损害芯片功能的机制。该记录不是对未来最终立法文本的保证。 自我执行（self-enforced）：由出口公司负责追踪和远程管理芯片，而非政府直接控制。 砖化（brick）：通过软件远程禁用设备，使其无法使用。 众议院情报委员会：美国众议院负责情报监督的委员会；嘉宾引述的政治表态及其解读属于节目观点。 奥威尔式国家（orwellian state）：指乔治·奥威尔《1984》中描述的全面监控和集权国家。 详细中文整理： jcal： 这里有一个重要的例子我们应该考虑。当史蒂夫·乔布斯去世，tim cook 接管苹果时，他通过股票回购和榨取乔布斯留下的路线图，获得了大量股价上涨。但就像你说的，没有人会说苹果最新的产品是不可思议的、突破性的。所以我们可能看到 nvidia 走向榨取最大价值。中期对股东可能不错，不确定长期是否好。显然，来自皇后区的 donnie，我们最喜欢的特朗普总统，建议 tim cook 复出接任这个位置。你怎么看？ sacks： 看，tim cook 作为苹果 ceo 非常成功。显然，他在乔布斯的阴影下有一份艰难的工作。但现实是，他们没有发布那么多新产品。他们创造的是已有产品的增量版本。我认为手机领域与芯片略有不同。芯片领域更动态、更具竞争性。就像我提到的，每年或每一年半就有新芯片世代。如果你失去一两个节拍，如果你失去速度——我认为这是 friedberg 用的关键词，速度——那么你就会被别人超越。我认为这就是问题所在，这就是给 nvidia 带来风险的东西。我不认为他们可以继续榨取现有产品线或让它们渐进式改进。芯片每年以三倍、四倍的速度变好，也许更多。如果他们不保持那个发展速度，而别人保持了，他们就不再在前沿，然后他们就失去业务。所以我认为这是一个非常动态的领域。这就是为什么，我不知道我能说多少遍，jensen 对 nvidia 非常重要，而 nvidia 对美国保持在前沿、在芯片领域拥有领导地位非常重要。 friedberg： 还有技术不被用来支持极权国家。我确实担心新国会将有立法要求每颗 ai 芯片、每台计算机、每个数据中心都有一个开关，并连接回某个中央系统。那个中央系统将是一个国家系统。如果这种事情发生，我们根本上是在面对奥威尔式国家的爆炸。我猜人们知道 jensen 的哲学。jensen 谈过很多，ai 应该为全人类造福，不管你的国家、你的地位、你的财富。他反寡头垄断。他是寡头政治的反面。而中央国家、极权国家，代表了我相信 jensen 反对的一切。因此，我认为如果最终目标是让极权国家把这技术当作工具，他必须被拿掉。我真的担心这是原因，因为归根结底，接下来不管谁进来，都必须与立法机构合作，搞出一个我们都同意、点头、站在国会面前说“你知道吗，我同意这些新想法，让我们都去做”的法案。然后突然，美国政府就控制了自由市场中、世界各地数据中心中实际存在的物理芯片。那对我们所有人来说都不是好地方。 chamath： 你知道，比那更糟。为了摆脱他们所处的死胡同，会比仅仅默许更糟。会是主动设计这些东西进去。就像 jason 说的，听起来很疯狂。十天前，如果你说“嘿，我们的新芯片要有一个 gps 芯片和一个由某个政府实体操作的远程关闭开关”，我们会大声抗议。 sacks： 基于公民自由的理由。 chamath： 是的。而就像你说的，那可能在桌面上，因为所有这些人都试图以那种方式“出狱”，即我们需要什么才能让政府放手、安抚他们？我发了推文。nick，能展示吗？运行众议院情报委员会的那个人，molinar 众议员，发了这个。让我担忧的部分是：“nvidia 和其他 ai 冠军取得成功符合我们的国家利益，但美国公司永远不应该通过让中国公司获得其最先进芯片来危害我们的国家安全。nvidia 现在必须改变其企业实践，任命将国家安全作为首要任务的领导层。”他们现在就在告诉你结束这件事的条件是什么。这将需要某种程度的控制、制衡。然后问题是，谁真正拿到钥匙？是 nsa？cia？商务部？bis？还是财政部某个部门？ friedberg： 某个国会委员会。 jcal： 这就是细节中的魔鬼，chamath。这一直在桌面上。有一个叫《芯片安全法案》的东西，两党支持。对于这些关闭开关，一个大问题是：它是自我执行的吗？换句话说，nvidia 安装这些，如果他们的芯片在新加坡、马来西亚等地被发现流向中国，nvidia 要付出代价，但追踪和重新分配由他们自己负责。如果被转售，不是仅仅 paperwork，你需要重新初始化它们。顺便说一句，技术上这很容易做到。人们会声称不容易。这显然是公民自由问题，正如你正确指出的，sacks。但很容易做，因为如果你有 ipad，曾经变砖过，不记得密码，你得去商店，你可以用这种基本技术找回被盗的 iphone 和 ipad。所以就像我描述的，sacks，很容易。而且有这个法案，是两党支持的。很多人希望追踪芯片。现在，是由公司负责追踪，还是由政府机构追踪，这是细节中的魔鬼。一个显然对隐私和公民自由更糟。所以你对高端芯片监管怎么看？ sacks： 让我先给大家一点芯片监管的背景。这始于 2022 年拜登政府。拜登政府是第一个对先进半导体实施出口管制限制的。同时，他们允许所谓的“落后芯片”继续销售到中国。所以在前沿芯片和落后芯片之间做了区分。前沿芯片被禁止卖给中国，但像 h20 这样的落后芯片可以在无许可证基础上无限量卖给中国。所以大家记住这一点。特朗普政府发生了什么？特朗普政府基本上坚持了那个框架。理念是不向中国卖前沿芯片。但是，落后芯片可以卖，但政府将其改为有限数量、需要许可证。所以，从拜登时期的无限量、无许可证的落后芯片，变成了特朗普政府的有限、有许可证。我说这些的原因是，现在有一股努力在重新叙述芯片政策，试图制造一种叙事，说特朗普政府对中国软弱。所有民主党领导人都在这样做。他们已经试图利用整个 jensen 事件来推动这个叙事，说特朗普政府对华不够强硬。这个叙事在很多方面极其虚伪。首先，这些政客中的很多人非常支持对华接触政策，最终把大量就业和产业出口到了中国。是特朗普在第一任期真正导致了对那个学说的修正。我们从接触转向了对中国更加疏远的政策。 sacks： 第二，这些民主党人是反对数据中心的领头人。事实上，我们刚有一个故事，马里兰州一个废弃购物中心要建数据中心，一个当地活动人士基本上杀死了那个数据中心。不完全令人惊讶。然而，她将她的活动的病毒式成功归功于“社会主义与解放党”，这是一个在美国运作的中国代理组织，叫 psl。根据我放在屏幕上的推文，它是总部位于上海的 neville roy singham 的政治臂膀，他是一个公开的马克思主义百万富翁，资助了反美、亲 ccp 的非营利组织，金额达 2.78 亿美元。neville roy singham 的政治步兵一直在美国实地反对数十个数据中心。这些努力与民主党最一致。所以如果民主党人认真对待反对中国影响力，我认为我们应该进行调查并举行听证会，看看 ccp 是否真的参与了全国这些反数据中心努力。你没听到民主党领导人说这些。所以我基本上是指出他们在这个问题上的虚伪。 sacks： 让我回到芯片问题。如果国会现在认为我们不应该向中国出售落后芯片，我的观点是，好吧，让那成为政策。我不认为值得费这个劲。我认为有一些好的政策论点，为什么你可能想用一款过时的、性能低得多的芯片从华为手中夺取市场份额。如果你能从华为手中夺走市场份额，那些研发资金会流向美国公司而不是中国公司，会减缓华为的扩张，因为芯片是规模生意。所以这就是最初允许过时芯片卖给中国的原因。这是拜登政府提出的逻辑，在特朗普政府延续。就像我说的，现在有一股努力在重新叙述，把任何想向中国卖过时芯片的人说成是对中国软弱、替中国办事。看，那是两党政策。如果国会现在想改变那项政策，说我们什么都不卖给中国，好吧，做吧。再次，考虑到我们的政治气候，我认为很难有那种细致入微的政策。顺便说一句，整件事最令人惊讶的是，中国甚至不想要这些芯片。 friedberg： 他们不是对公司产品下了禁令吗？ sacks： 是的，他们禁了 h20 芯片。然后当 h200 获批时，他们基本上阻止了那些芯片进入该国。他们还宣布反对 nvidia 的其他 sku。所以中国甚至不想要这些芯片。这是我认为华盛顿很多人没有认真思考的事情：对华鹰派的政策实际上就是 ccp 的政策。两边都不想要美国芯片进入中国。他们想要那项政策的原因不同。对华鹰派认为让美国芯片进入中国会帮助中国。ccp 想阻止 nvidia 芯片进入中国，因为他们在试图扶持华为作为国家冠军。他们想迫使中国市场投入华为的怀抱，让华为扩大规模，然后在全世界竞争。所以，人们认为 ccp 在乞求这些芯片，这有点疯狂。我认为中国公司想要它们，中国开发者想要它们。但中国政府，根据所有公开声明和政策，是在试图阻止那些美国芯片进入。 jcal： 显然，制造大语言模型的公司现在渴望最新芯片。中国政府渴望在内部建立自己的芯片冠军。所以两件事可以同时为真。这是一个非常微妙的点。 sacks： 他们在试图芯片生产本土化。他们认为这是关键产业。就像我们试图摆脱稀土控制、建立自己的稀土供应一样，他们在试图建立自己的芯片供应。他们在扩大国内芯片制造商。他们愿意忍受生态系统的短期痛苦来扶持华为，迫使所有本地公司、开发者尝试使用华为。如果你看最近的新闻，最新的 deepseek 模型完全在华为芯片上训练。所以无论如何，这里有一个很大的脱节：我认为华盛顿的对华鹰派认为中国政府在乞求他们的芯片。事实是，他们也乐意把芯片挡在外面。所以我说，不值得费这个劲。对华鹰派不想卖芯片。中国政府不想买芯片。那就忘了吧，别卖了。疯狂的是，如果 jensen 是因为想向中国卖芯片而被拿掉，那是最愚蠢、最无意义的小山丘去死。因为中国反正不会要那些芯片。这就是疯狂之处。 ---" style="--index: 7">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">07</span>
+                    <span class="timeline-meta">00:42:16–00:55:49</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>芯片监管：Chip Security Act、GPS 与远程关闭开关</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>JCal 将黄仁勋的离开与苹果 Tim Cook 接替乔布斯相比较，认为 Nvidia 可能走向“挤奶”模式，但 Sacks 认为芯片行业更动态，不能靠挤奶生存。</li>
+<li>Friedberg 担心未来立法可能扩大对芯片和数据中心的集中控制，可能导致“奥威尔式国家”扩张；这是对未来政策的担忧。</li>
+<li>Chamath 认为，行业可能被迫主动设计控制功能；他引述众议院议员的一项声明，讨论政府与企业谁应掌握控制权。</li>
+<li>JCal 提到《芯片安全法案》（Chip Security Act）及定位核验；至于远程关闭，嘉宾在讨论一种担忧，不能将其直接当作该法案已经要求的措施。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>Chip Security Act：《芯片安全法案》，涉及通过安全机制核验先进芯片位置以防非法转移。节目嘉宾担忧未来可能出现远程关闭；2026 年 7 月参议院国会记录中的版本明确写道，相关条文不得解释为指示主管官员要求关闭开关等损害芯片功能的机制。该记录不是对未来最终立法文本的保证。</li>
+<li>自我执行（self-enforced）：由出口公司负责追踪和远程管理芯片，而非政府直接控制。</li>
+<li>砖化（brick）：通过软件远程禁用设备，使其无法使用。</li>
+<li>众议院情报委员会：美国众议院负责情报监督的委员会；嘉宾引述的政治表态及其解读属于节目观点。</li>
+<li>奥威尔式国家（Orwellian state）：指乔治·奥威尔《1984》中描述的全面监控和集权国家。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> 这里有一个重要的例子我们应该考虑。当史蒂夫·乔布斯去世，Tim Cook 接管苹果时，他通过股票回购和榨取乔布斯留下的路线图，获得了大量股价上涨。但就像你说的，没有人会说苹果最新的产品是不可思议的、突破性的。所以我们可能看到 Nvidia 走向榨取最大价值。中期对股东可能不错，不确定长期是否好。显然，来自皇后区的 Donnie，我们最喜欢的特朗普总统，建议 Tim Cook 复出接任这个位置。你怎么看？</p>
+<p><strong>Sacks：</strong> 看，Tim Cook 作为苹果 CEO 非常成功。显然，他在乔布斯的阴影下有一份艰难的工作。但现实是，他们没有发布那么多新产品。他们创造的是已有产品的增量版本。我认为手机领域与芯片略有不同。芯片领域更动态、更具竞争性。就像我提到的，每年或每一年半就有新芯片世代。如果你失去一两个节拍，如果你失去速度——我认为这是 Friedberg 用的关键词，速度——那么你就会被别人超越。我认为这就是问题所在，这就是给 Nvidia 带来风险的东西。我不认为他们可以继续榨取现有产品线或让它们渐进式改进。芯片每年以三倍、四倍的速度变好，也许更多。如果他们不保持那个发展速度，而别人保持了，他们就不再在前沿，然后他们就失去业务。所以我认为这是一个非常动态的领域。这就是为什么，我不知道我能说多少遍，Jensen 对 Nvidia 非常重要，而 Nvidia 对美国保持在前沿、在芯片领域拥有领导地位非常重要。</p>
+<p><strong>Friedberg：</strong> 还有技术不被用来支持极权国家。我确实担心新国会将有立法要求每颗 AI 芯片、每台计算机、每个数据中心都有一个开关，并连接回某个中央系统。那个中央系统将是一个国家系统。如果这种事情发生，我们根本上是在面对奥威尔式国家的爆炸。我猜人们知道 Jensen 的哲学。Jensen 谈过很多，AI 应该为全人类造福，不管你的国家、你的地位、你的财富。他反寡头垄断。他是寡头政治的反面。而中央国家、极权国家，代表了我相信 Jensen 反对的一切。因此，我认为如果最终目标是让极权国家把这技术当作工具，他必须被拿掉。我真的担心这是原因，因为归根结底，接下来不管谁进来，都必须与立法机构合作，搞出一个我们都同意、点头、站在国会面前说“你知道吗，我同意这些新想法，让我们都去做”的法案。然后突然，美国政府就控制了自由市场中、世界各地数据中心中实际存在的物理芯片。那对我们所有人来说都不是好地方。</p>
+<p><strong>Chamath：</strong> 你知道，比那更糟。为了摆脱他们所处的死胡同，会比仅仅默许更糟。会是主动设计这些东西进去。就像 Jason 说的，听起来很疯狂。十天前，如果你说“嘿，我们的新芯片要有一个 GPS 芯片和一个由某个政府实体操作的远程关闭开关”，我们会大声抗议。</p>
+<p><strong>Sacks：</strong> 基于公民自由的理由。</p>
+<p><strong>Chamath：</strong> 是的。而就像你说的，那可能在桌面上，因为所有这些人都试图以那种方式“出狱”，即我们需要什么才能让政府放手、安抚他们？我发了推文。Nick，能展示吗？运行众议院情报委员会的那个人，Molinar 众议员，发了这个。让我担忧的部分是：“Nvidia 和其他 AI 冠军取得成功符合我们的国家利益，但美国公司永远不应该通过让中国公司获得其最先进芯片来危害我们的国家安全。Nvidia 现在必须改变其企业实践，任命将国家安全作为首要任务的领导层。”他们现在就在告诉你结束这件事的条件是什么。这将需要某种程度的控制、制衡。然后问题是，谁真正拿到钥匙？是 NSA？CIA？商务部？BIS？还是财政部某个部门？</p>
+<p><strong>Friedberg：</strong> 某个国会委员会。</p>
+<p><strong>JCal：</strong> 这就是细节中的魔鬼，Chamath。这一直在桌面上。有一个叫《芯片安全法案》的东西，两党支持。对于这些关闭开关，一个大问题是：它是自我执行的吗？换句话说，Nvidia 安装这些，如果他们的芯片在新加坡、马来西亚等地被发现流向中国，Nvidia 要付出代价，但追踪和重新分配由他们自己负责。如果被转售，不是仅仅 paperwork，你需要重新初始化它们。顺便说一句，技术上这很容易做到。人们会声称不容易。这显然是公民自由问题，正如你正确指出的，Sacks。但很容易做，因为如果你有 iPad，曾经变砖过，不记得密码，你得去商店，你可以用这种基本技术找回被盗的 iPhone 和 iPad。所以就像我描述的，Sacks，很容易。而且有这个法案，是两党支持的。很多人希望追踪芯片。现在，是由公司负责追踪，还是由政府机构追踪，这是细节中的魔鬼。一个显然对隐私和公民自由更糟。所以你对高端芯片监管怎么看？</p>
+<p><strong>Sacks：</strong> 让我先给大家一点芯片监管的背景。这始于 2022 年拜登政府。拜登政府是第一个对先进半导体实施出口管制限制的。同时，他们允许所谓的“落后芯片”继续销售到中国。所以在前沿芯片和落后芯片之间做了区分。前沿芯片被禁止卖给中国，但像 H20 这样的落后芯片可以在无许可证基础上无限量卖给中国。所以大家记住这一点。特朗普政府发生了什么？特朗普政府基本上坚持了那个框架。理念是不向中国卖前沿芯片。但是，落后芯片可以卖，但政府将其改为有限数量、需要许可证。所以，从拜登时期的无限量、无许可证的落后芯片，变成了特朗普政府的有限、有许可证。我说这些的原因是，现在有一股努力在重新叙述芯片政策，试图制造一种叙事，说特朗普政府对中国软弱。所有民主党领导人都在这样做。他们已经试图利用整个 Jensen 事件来推动这个叙事，说特朗普政府对华不够强硬。这个叙事在很多方面极其虚伪。首先，这些政客中的很多人非常支持对华接触政策，最终把大量就业和产业出口到了中国。是特朗普在第一任期真正导致了对那个学说的修正。我们从接触转向了对中国更加疏远的政策。</p>
+<p><strong>Sacks：</strong> 第二，这些民主党人是反对数据中心的领头人。事实上，我们刚有一个故事，马里兰州一个废弃购物中心要建数据中心，一个当地活动人士基本上杀死了那个数据中心。不完全令人惊讶。然而，她将她的活动的病毒式成功归功于“社会主义与解放党”，这是一个在美国运作的中国代理组织，叫 PSL。根据我放在屏幕上的推文，它是总部位于上海的 Neville Roy Singham 的政治臂膀，他是一个公开的马克思主义百万富翁，资助了反美、亲 CCP 的非营利组织，金额达 2.78 亿美元。Neville Roy Singham 的政治步兵一直在美国实地反对数十个数据中心。这些努力与民主党最一致。所以如果民主党人认真对待反对中国影响力，我认为我们应该进行调查并举行听证会，看看 CCP 是否真的参与了全国这些反数据中心努力。你没听到民主党领导人说这些。所以我基本上是指出他们在这个问题上的虚伪。</p>
+<p><strong>Sacks：</strong> 让我回到芯片问题。如果国会现在认为我们不应该向中国出售落后芯片，我的观点是，好吧，让那成为政策。我不认为值得费这个劲。我认为有一些好的政策论点，为什么你可能想用一款过时的、性能低得多的芯片从华为手中夺取市场份额。如果你能从华为手中夺走市场份额，那些研发资金会流向美国公司而不是中国公司，会减缓华为的扩张，因为芯片是规模生意。所以这就是最初允许过时芯片卖给中国的原因。这是拜登政府提出的逻辑，在特朗普政府延续。就像我说的，现在有一股努力在重新叙述，把任何想向中国卖过时芯片的人说成是对中国软弱、替中国办事。看，那是两党政策。如果国会现在想改变那项政策，说我们什么都不卖给中国，好吧，做吧。再次，考虑到我们的政治气候，我认为很难有那种细致入微的政策。顺便说一句，整件事最令人惊讶的是，中国甚至不想要这些芯片。</p>
+<p><strong>Friedberg：</strong> 他们不是对公司产品下了禁令吗？</p>
+<p><strong>Sacks：</strong> 是的，他们禁了 H20 芯片。然后当 H200 获批时，他们基本上阻止了那些芯片进入该国。他们还宣布反对 Nvidia 的其他 SKU。所以中国甚至不想要这些芯片。这是我认为华盛顿很多人没有认真思考的事情：对华鹰派的政策实际上就是 CCP 的政策。两边都不想要美国芯片进入中国。他们想要那项政策的原因不同。对华鹰派认为让美国芯片进入中国会帮助中国。CCP 想阻止 Nvidia 芯片进入中国，因为他们在试图扶持华为作为国家冠军。他们想迫使中国市场投入华为的怀抱，让华为扩大规模，然后在全世界竞争。所以，人们认为 CCP 在乞求这些芯片，这有点疯狂。我认为中国公司想要它们，中国开发者想要它们。但中国政府，根据所有公开声明和政策，是在试图阻止那些美国芯片进入。</p>
+<p><strong>JCal：</strong> 显然，制造大语言模型的公司现在渴望最新芯片。中国政府渴望在内部建立自己的芯片冠军。所以两件事可以同时为真。这是一个非常微妙的点。</p>
+<p><strong>Sacks：</strong> 他们在试图芯片生产本土化。他们认为这是关键产业。就像我们试图摆脱稀土控制、建立自己的稀土供应一样，他们在试图建立自己的芯片供应。他们在扩大国内芯片制造商。他们愿意忍受生态系统的短期痛苦来扶持华为，迫使所有本地公司、开发者尝试使用华为。如果你看最近的新闻，最新的 DeepSeek 模型完全在华为芯片上训练。所以无论如何，这里有一个很大的脱节：我认为华盛顿的对华鹰派认为中国政府在乞求他们的芯片。事实是，他们也乐意把芯片挡在外面。所以我说，不值得费这个劲。对华鹰派不想卖芯片。中国政府不想买芯片。那就忘了吧，别卖了。疯狂的是，如果 Jensen 是因为想向中国卖芯片而被拿掉，那是最愚蠢、最无意义的小山丘去死。因为中国反正不会要那些芯片。这就是疯狂之处。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:55:49–00:58:25 friedberg 的质疑：黄仁勋是否默许芯片流向中国？ 本段核心内容： friedberg 提出一个假设：黄仁勋是否知道芯片通过 megaspeed 等渠道流向中国，并允许其发生？ jcal 强烈反驳：黄仁勋已经是全球最大公司的 ceo，没有动机冒叛国罪的风险。 friedberg 解释他的推理：黄仁勋信奉技术推动人类进步，可能在不违反书面规则的情况下，对芯片最终流向中国“视而不见”。 sacks 表示不认同这一推测，强调应等待调查事实。 背景解释与关键术语： 书面规则（rules of the book）：指法律和监管的字面规定，与精神或实质意图相对。 叛国罪（treason）：美国宪法中定义的严重罪行，需严格法律程序认定。 详细中文整理： friedberg： 你们不认为有一个相当大的可能性，即 jensen 知道这些芯片流向中国的违规行为正在发生，他允许通过 megaspeed 或许其他公司发生？这才是真正把他拉下台的原因？ jcal： 他不需要更多。这是个好问题。他需要更多钱吗？他需要增量销售吗？他需要股价更高吗？他需要—— friedberg： 是的。 jcal： 等等，等等。 friedberg： 如果 46% 的收入来自中国，那么是的。 jcal： 好吧，我不认为有 46%。但即便如此，对他个人或公司来说，成为人类有史以来创建的最大公司，你还需要什么？他为什么要冒险做叛国的事，导致自己坐牢？ friedberg： 我告诉你为什么。jensen 的哲学，就像我之前说的，是 ai 是人类工具。我知道他是美国优先。我们认识这个人。我们知道他爱国。他是一个美国爱国者。但我也相信，有一群核心技术专家持有一种哲学：技术推动人类进步。不是一边压倒另一边，技术把我们所有人提升。世界上越多的人被提升，冲突就越少，富足就越多，互相仇恨的理由就越少，争夺资源的理由就越少，等等。那是一个美丽的未来观，是对技术能实现什么的美好看法。所以如果你内心持有这个核心信念，也许你会有一种方式无意识地合理化：嘿，看，我遵守书面规则，书面规则说我可以卖给越南、新加坡等等，我正是这么做的。但如果你后来发现这些东西正在流向中国，虽然不违反书面规则，但你知道正在发生，那就是事情开始变得模糊、滑溜的地方。我不知道。看。 sacks： 我不买这个。是的，你在推测，friedberg。我要说的是，看，我在最开始的框架是这里有两次行动。一次是 alice huang 和 megaspeed 在做什么，我说应该调查。另一次是泄密者在做什么，他们违法泄露了这些东西、关于 jensen 的细节。关于第一次行动，我们不知道发生了什么。应该进行全面调查。看，如果 jensen 和 nvidia 违法了，那真的很糟糕，应该有后果。 jcal： 严重后果。 sacks： 如果那被证明是真的，我绝对不是要辩护。但我也认为 nvidia 已经否认了，我们应该等待看看事实是什么。 ---" style="--index: 8">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">08</span>
+                    <span class="timeline-meta">00:55:49–00:58:25</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Friedberg 的质疑：黄仁勋是否默许芯片流向中国？</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>Friedberg 提出一个假设：黄仁勋是否知道芯片通过 Megaspeed 等渠道流向中国，并允许其发生？</li>
+<li>JCal 强烈反驳：黄仁勋已经是全球最大公司的 CEO，没有动机冒叛国罪的风险。</li>
+<li>Friedberg 解释他的推理：黄仁勋信奉技术推动人类进步，可能在不违反书面规则的情况下，对芯片最终流向中国“视而不见”。</li>
+<li>Sacks 表示不认同这一推测，强调应等待调查事实。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>书面规则（rules of the book）：指法律和监管的字面规定，与精神或实质意图相对。</li>
+<li>叛国罪（treason）：美国宪法中定义的严重罪行，需严格法律程序认定。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>Friedberg：</strong> 你们不认为有一个相当大的可能性，即 Jensen 知道这些芯片流向中国的违规行为正在发生，他允许通过 Megaspeed 或许其他公司发生？这才是真正把他拉下台的原因？</p>
+<p><strong>JCal：</strong> 他不需要更多。这是个好问题。他需要更多钱吗？他需要增量销售吗？他需要股价更高吗？他需要——</p>
+<p><strong>Friedberg：</strong> 是的。</p>
+<p><strong>JCal：</strong> 等等，等等。</p>
+<p><strong>Friedberg：</strong> 如果 46% 的收入来自中国，那么是的。</p>
+<p><strong>JCal：</strong> 好吧，我不认为有 46%。但即便如此，对他个人或公司来说，成为人类有史以来创建的最大公司，你还需要什么？他为什么要冒险做叛国的事，导致自己坐牢？</p>
+<p><strong>Friedberg：</strong> 我告诉你为什么。Jensen 的哲学，就像我之前说的，是 AI 是人类工具。我知道他是美国优先。我们认识这个人。我们知道他爱国。他是一个美国爱国者。但我也相信，有一群核心技术专家持有一种哲学：技术推动人类进步。不是一边压倒另一边，技术把我们所有人提升。世界上越多的人被提升，冲突就越少，富足就越多，互相仇恨的理由就越少，争夺资源的理由就越少，等等。那是一个美丽的未来观，是对技术能实现什么的美好看法。所以如果你内心持有这个核心信念，也许你会有一种方式无意识地合理化：嘿，看，我遵守书面规则，书面规则说我可以卖给越南、新加坡等等，我正是这么做的。但如果你后来发现这些东西正在流向中国，虽然不违反书面规则，但你知道正在发生，那就是事情开始变得模糊、滑溜的地方。我不知道。看。</p>
+<p><strong>Sacks：</strong> 我不买这个。是的，你在推测，Friedberg。我要说的是，看，我在最开始的框架是这里有两次行动。一次是 Alice Huang 和 Megaspeed 在做什么，我说应该调查。另一次是泄密者在做什么，他们违法泄露了这些东西、关于 Jensen 的细节。关于第一次行动，我们不知道发生了什么。应该进行全面调查。看，如果 Jensen 和 Nvidia 违法了，那真的很糟糕，应该有后果。</p>
+<p><strong>JCal：</strong> 严重后果。</p>
+<p><strong>Sacks：</strong> 如果那被证明是真的，我绝对不是要辩护。但我也认为 Nvidia 已经否认了，我们应该等待看看事实是什么。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:58:25–01:06:25 下一任 ceo：内部人选、外部人选与“战时 ceo” 本段核心内容： chamath 提出下一任 ceo 的候选人：内部最明显的是 ian buck，外部是 arm 的 rene haas 和 palo alto networks 的 nikesh arora。 他认为 nvidia 需要一位技术型、进取型、产品导向的资本配置者，而不是一个“管家”。 friedberg 认为，如果黄仁勋没有违法，股东可以决定让他回归；但即使回归，也要面对股东诉讼、sec 和审计问题。 sacks 希望黄仁勋至少得到像 eric swalwell 那样的对待，并强调在定罪前应推定无罪。 背景解释与关键术语： ian buck：节目中提到的 nvidia 内部高管，被认为是内部候选人。 rene haas：arm ceo，曾在 nvidia 工作多年，直接向黄仁勋汇报。 nikesh arora：palo alto networks ceo，曾在软银担任高管，被认为是优秀的资本配置者。 战时 ceo（wartime ceo）：指在公司面临重大危机或激烈竞争时所需的强势、果断的领导者。 股东诉讼：股东因公司市值损失或信息披露问题提起的集体诉讼。 详细中文整理： friedberg： 好吧，让我们问谁应该是下一任 ceo，会发生什么？ chamath： 看，nvidia 内部有一些非常聪明的技术人才，samir 和 ian buck。我认为 ian 是最明显的内部候选人。最明显的外部候选人是 arm 的 rene haas 和 palo alto networks 的 nikesh arora。rene 是因为他在 nvidia 工作了很多年，直接为 jensen 工作，并且成功运营 arm，所以他对芯片很精通。nikesh 是因为他是过去五到十年公开市场上最好的资本配置者，而 ai 的巨大表面积将围绕安全展开。所以他带来了这些。我会支持 nikesh、支持 rene、支持 ian buck，因为我认为你需要的是技术型、进取型、产品导向的资本配置者。我认为你不想要的是一个管家。原因是我不认为这是一个可以像肥牛一样被挤奶的生意。 friedberg： 过山车。不会只是…… chamath： 是的。所以我认为如果你把它当作一个不承担风险的生意来对待，你会输。 friedberg： 它现在是一家战时公司，对吧？它是一家动态公司。 chamath： 是一家战时公司。你需要一位战时 ceo。 friedberg： 这是我的推测。如果发现 jensen 没有违反任何法律，我会主张 jensen 应该回归 ceo。我认为任何违反行为准则、任何未能向董事会做出披露或认证的行为——也许在这个特定背景下、这个特定业务和这个特定个人——股东可以决定看过去所有这些，如果他没有违法，就让他回来。如果他违反了公司行为准则等，股东可以自己选择是否合适。但我认为显然，谁是运营 nvidia 的最佳 ceo，大概就是 jensen。 jcal： 我同意你。根据我看到的情况，jensen 会作为董事长或 ceo 回来。我认为他会被洗清罪名。这是我相信/希望发生的。人们经常讨论的另外两种可能性：spacex 把 jensen 招来当 terrafab 业务的 ceo，与 elon 并肩工作，甚至作为公司的同级。或者，nikesh 很棒，为什么不干脆让 nvidia 收购 palo alto networks？他们需要安全。安全是这个领域的关键问题，网络。nvidia 很容易负担得起收购 palo alto。你把 nikesh 放进那个位置。这似乎是三个合理的解决方案。不知道你是否想推测，sacks，在我们进入 anthropic ipo 之前。 sacks： 我只想说，我希望 jensen 最终至少得到像 eric swalwell 那样的对待。 jcal： 好。 sacks： 在整个事情中。 jcal： 说得好。是的。 sacks： 但是，看，我认为 friedberg 说得好：他被指控的犯罪到底是什么？看，我们没有全部事实。事情可能会出来。所以让我们看看这一切如何发展。顺便说一句，我想说一件事，如果你问我怎么看 jensen，我看到所有这些假新闻，不知怎么他们认为我和 jensen 有长期关系之类的。我在进入政府之前从不认识 jensen。我第一次见他是在白宫。所有那些记者以为我们在我进白宫之前就有长期友谊，或者以为是我把他介绍给特朗普的。不是真的。我见他时他已经是在白宫参加会议了。所以我的观点是，我对 jensen 没有特殊的奉献或忠诚，但我尊重他作为创始人，我看到他作为创始人对 nvidia、因此对美国的独特价值。如果发现他从未违法，那么我认为你们是对的，我们在这里干什么？ jcal： 毫无意义。是的。而且我们，你知道，我们坐在这里。 某位嘉宾： 顺便说一句，董事会可能别无选择，对吧？因为他们的信托责任意味着他们不想被起诉。他们不想失去 d&amp;o 保险。所有董事会会发生的事。 jcal： 你之前提到了。 friedberg： 你必须采取行动，等等。也许如果 jensen 回来，他得到创始人—— chamath： 这里的股东诉讼将会是巨大的。公司在约九天内损失了近一万亿美元市值。所以有很多伤害必须以某种方式管理。这就是即使他被发现没有做任何坏事，情况也会变得非常复杂，因为所有其他传统基础设施。sec 会有观点，审计师会有观点。所以要驾驭的事情很多。 sacks： 就那个问题，我相信司法部有一个正在进行的调查已经被报道。所以我们必须看看结果如何。就像我说的，我主张全面调查。我们需要事实。再次，如果他做了错事，他将不得不面对后果。但在那之前，我们在这个国家有一个非常神圣的原则：无罪推定。我只想说，这里显然发生的是，对 jensen 有敌意的人，听取了这份备忘录的人，违法泄露了它，为了把他拉下台。这不是我们在这个国家进行调查的方式。司法部应该调查这件事。他们应该是决定他是否做错事的人。这不应该用影射和耸人听闻的指控在舆论法庭上审判。这总是人们使用的武器——性对人们来说非常尴尬，在政治中它被用作武器。 jcal： 这很可耻。是的。 sacks： 很明显这里发生的就是这样。 chamath： 我理解你说的。让我说点稍微不同的。你说得完全对，没有任何犯罪的想法。所以需要彻底调查发生的每个方面。泄露者显然违法了，但没有迹象表明 nvidia 或 jensen 有犯罪行为。这需要为他、为他们、为他们建立的公司进行适当和公平的裁决。但不幸的是不可否认的是民事索赔，这些已经真实存在，你看到 1.5 万亿美元市值被抹去。至少存在一些披露问题。有一些有问题的地方。有 nvidia 的公关人员说这没发生，然后又说发生了。所以在某个时候，有人在误导某人。所有这些最终导致了可以用金钱衡量的实际伤害。这就是很多行动将聚焦的地方，因为这是人们眼中会看到美元符号的地方，可悲的是，在美国。原告、律师会绝对发疯，他们会垂涎三尺，想着我要起诉 1.5 万亿美元损害赔偿，我愿意以 2500 亿美元和解，我要拿一半。这就是庭审律师会想的。所以会有各种各样的问题，david，我认为不幸的是伤害已经造成。那些鸡蛋无法复原。 jcal： 我认为有一个微小的可能性，我就把它说出来。如果这是为了社会福祉，泄露可能是完全正当的。换句话说，五角大楼文件，如果你记得电影《惊爆内幕》关于布朗-威廉姆森烟草文件。有 virtuous leaks 的例子。我不认为这里是那种情况，但你可以说有一个很小的可能性，泄露是为了社会利益，是 virtuous whistleblower。 ---" style="--index: 9">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">09</span>
+                    <span class="timeline-meta">00:58:25–01:06:25</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>下一任 CEO：内部人选、外部人选与“战时 CEO”</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>Chamath 提出下一任 CEO 的候选人：内部最明显的是 Ian Buck，外部是 ARM 的 Rene Haas 和 Palo Alto Networks 的 Nikesh Arora。</li>
+<li>他认为 Nvidia 需要一位技术型、进取型、产品导向的资本配置者，而不是一个“管家”。</li>
+<li>Friedberg 认为，如果黄仁勋没有违法，股东可以决定让他回归；但即使回归，也要面对股东诉讼、SEC 和审计问题。</li>
+<li>Sacks 希望黄仁勋至少得到像 Eric Swalwell 那样的对待，并强调在定罪前应推定无罪。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>Ian Buck：节目中提到的 Nvidia 内部高管，被认为是内部候选人。</li>
+<li>Rene Haas：ARM CEO，曾在 Nvidia 工作多年，直接向黄仁勋汇报。</li>
+<li>Nikesh Arora：Palo Alto Networks CEO，曾在软银担任高管，被认为是优秀的资本配置者。</li>
+<li>战时 CEO（wartime CEO）：指在公司面临重大危机或激烈竞争时所需的强势、果断的领导者。</li>
+<li>股东诉讼：股东因公司市值损失或信息披露问题提起的集体诉讼。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>Friedberg：</strong> 好吧，让我们问谁应该是下一任 CEO，会发生什么？</p>
+<p><strong>Chamath：</strong> 看，Nvidia 内部有一些非常聪明的技术人才，Samir 和 Ian Buck。我认为 Ian 是最明显的内部候选人。最明显的外部候选人是 ARM 的 Rene Haas 和 Palo Alto Networks 的 Nikesh Arora。Rene 是因为他在 Nvidia 工作了很多年，直接为 Jensen 工作，并且成功运营 ARM，所以他对芯片很精通。Nikesh 是因为他是过去五到十年公开市场上最好的资本配置者，而 AI 的巨大表面积将围绕安全展开。所以他带来了这些。我会支持 Nikesh、支持 Rene、支持 Ian Buck，因为我认为你需要的是技术型、进取型、产品导向的资本配置者。我认为你不想要的是一个管家。原因是我不认为这是一个可以像肥牛一样被挤奶的生意。</p>
+<p><strong>Friedberg：</strong> 过山车。不会只是……</p>
+<p><strong>Chamath：</strong> 是的。所以我认为如果你把它当作一个不承担风险的生意来对待，你会输。</p>
+<p><strong>Friedberg：</strong> 它现在是一家战时公司，对吧？它是一家动态公司。</p>
+<p><strong>Chamath：</strong> 是一家战时公司。你需要一位战时 CEO。</p>
+<p><strong>Friedberg：</strong> 这是我的推测。如果发现 Jensen 没有违反任何法律，我会主张 Jensen 应该回归 CEO。我认为任何违反行为准则、任何未能向董事会做出披露或认证的行为——也许在这个特定背景下、这个特定业务和这个特定个人——股东可以决定看过去所有这些，如果他没有违法，就让他回来。如果他违反了公司行为准则等，股东可以自己选择是否合适。但我认为显然，谁是运营 Nvidia 的最佳 CEO，大概就是 Jensen。</p>
+<p><strong>JCal：</strong> 我同意你。根据我看到的情况，Jensen 会作为董事长或 CEO 回来。我认为他会被洗清罪名。这是我相信/希望发生的。人们经常讨论的另外两种可能性：SpaceX 把 Jensen 招来当 Terrafab 业务的 CEO，与 Elon 并肩工作，甚至作为公司的同级。或者，Nikesh 很棒，为什么不干脆让 Nvidia 收购 Palo Alto Networks？他们需要安全。安全是这个领域的关键问题，网络。Nvidia 很容易负担得起收购 Palo Alto。你把 Nikesh 放进那个位置。这似乎是三个合理的解决方案。不知道你是否想推测，Sacks，在我们进入 Anthropic IPO 之前。</p>
+<p><strong>Sacks：</strong> 我只想说，我希望 Jensen 最终至少得到像 Eric Swalwell 那样的对待。</p>
+<p><strong>JCal：</strong> 好。</p>
+<p><strong>Sacks：</strong> 在整个事情中。</p>
+<p><strong>JCal：</strong> 说得好。是的。</p>
+<p><strong>Sacks：</strong> 但是，看，我认为 Friedberg 说得好：他被指控的犯罪到底是什么？看，我们没有全部事实。事情可能会出来。所以让我们看看这一切如何发展。顺便说一句，我想说一件事，如果你问我怎么看 Jensen，我看到所有这些假新闻，不知怎么他们认为我和 Jensen 有长期关系之类的。我在进入政府之前从不认识 Jensen。我第一次见他是在白宫。所有那些记者以为我们在我进白宫之前就有长期友谊，或者以为是我把他介绍给特朗普的。不是真的。我见他时他已经是在白宫参加会议了。所以我的观点是，我对 Jensen 没有特殊的奉献或忠诚，但我尊重他作为创始人，我看到他作为创始人对 Nvidia、因此对美国的独特价值。如果发现他从未违法，那么我认为你们是对的，我们在这里干什么？</p>
+<p><strong>JCal：</strong> 毫无意义。是的。而且我们，你知道，我们坐在这里。</p>
+<p><strong>某位嘉宾：</strong> 顺便说一句，董事会可能别无选择，对吧？因为他们的信托责任意味着他们不想被起诉。他们不想失去 D&amp;O 保险。所有董事会会发生的事。</p>
+<p><strong>JCal：</strong> 你之前提到了。</p>
+<p><strong>Friedberg：</strong> 你必须采取行动，等等。也许如果 Jensen 回来，他得到创始人——</p>
+<p><strong>Chamath：</strong> 这里的股东诉讼将会是巨大的。公司在约九天内损失了近一万亿美元市值。所以有很多伤害必须以某种方式管理。这就是即使他被发现没有做任何坏事，情况也会变得非常复杂，因为所有其他传统基础设施。SEC 会有观点，审计师会有观点。所以要驾驭的事情很多。</p>
+<p><strong>Sacks：</strong> 就那个问题，我相信司法部有一个正在进行的调查已经被报道。所以我们必须看看结果如何。就像我说的，我主张全面调查。我们需要事实。再次，如果他做了错事，他将不得不面对后果。但在那之前，我们在这个国家有一个非常神圣的原则：无罪推定。我只想说，这里显然发生的是，对 Jensen 有敌意的人，听取了这份备忘录的人，违法泄露了它，为了把他拉下台。这不是我们在这个国家进行调查的方式。司法部应该调查这件事。他们应该是决定他是否做错事的人。这不应该用影射和耸人听闻的指控在舆论法庭上审判。这总是人们使用的武器——性对人们来说非常尴尬，在政治中它被用作武器。</p>
+<p><strong>JCal：</strong> 这很可耻。是的。</p>
+<p><strong>Sacks：</strong> 很明显这里发生的就是这样。</p>
+<p><strong>Chamath：</strong> 我理解你说的。让我说点稍微不同的。你说得完全对，没有任何犯罪的想法。所以需要彻底调查发生的每个方面。泄露者显然违法了，但没有迹象表明 Nvidia 或 Jensen 有犯罪行为。这需要为他、为他们、为他们建立的公司进行适当和公平的裁决。但不幸的是不可否认的是民事索赔，这些已经真实存在，你看到 1.5 万亿美元市值被抹去。至少存在一些披露问题。有一些有问题的地方。有 Nvidia 的公关人员说这没发生，然后又说发生了。所以在某个时候，有人在误导某人。所有这些最终导致了可以用金钱衡量的实际伤害。这就是很多行动将聚焦的地方，因为这是人们眼中会看到美元符号的地方，可悲的是，在美国。原告、律师会绝对发疯，他们会垂涎三尺，想着我要起诉 1.5 万亿美元损害赔偿，我愿意以 2500 亿美元和解，我要拿一半。这就是庭审律师会想的。所以会有各种各样的问题，David，我认为不幸的是伤害已经造成。那些鸡蛋无法复原。</p>
+<p><strong>JCal：</strong> 我认为有一个微小的可能性，我就把它说出来。如果这是为了社会福祉，泄露可能是完全正当的。换句话说，五角大楼文件，如果你记得电影《惊爆内幕》关于布朗-威廉姆森烟草文件。有 virtuous leaks 的例子。我不认为这里是那种情况，但你可以说有一个很小的可能性，泄露是为了社会利益，是 virtuous whistleblower。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:06:25–01:17:18 anthropic ipo：估值、产品捆绑与“赢家通吃”叙事 本段核心内容： anthropic ipo 路演进行中，计划发行 8.25 亿股，每股 70 到 78 美元，估值约 1.4 万亿美元，低于此前报道的 2 万亿到 3 万亿美元。 总融资 900 亿美元，其中 640 亿美元为售股，260 亿美元为私募配售；七位创始人各计划出售约 2.5 亿美元，仍各持有约 180 亿美元股份。 chamath 认为 ipo 对 anthropic 获得 2300 到 3000 亿美元 war chest 很重要，但估值只有 20% 由 anthropic 自身决定，80% 受宏观经济、ai 和 nvidia 影响。 jcal 认为 anthropic 正在打造“微软杀手”和“所有 saas 公司杀手”，通过产品捆绑覆盖企业软件所有用例。 sacks 认为 anthropic 在路演中明确宣称“赢家通吃”，本质上是在建立垄断，并利用递归自我改进作为卖点。 背景解释与关键术语： anthropic：ai 公司，开发 claude 大语言模型，主打企业市场和安全研究。 路演（roadshow）：ipo 前向潜在投资者推介股票的过程。 私募配售（private placement）：向特定投资者非公开发行股票。 运行率（run rate）：按当前收入年化计算的收入指标。 递归自我改进（recursive self-improvement）：ai 系统能够改进自身能力，被认为是通向超级智能的关键路径之一。 赢家通吃（winner take all）：市场由一家公司主导的竞争格局。 saas：软件即服务，企业软件订阅模式。 cuda：nvidia 的软件生态护城河。 详细中文整理： jcal： 好，anthropic 的 ipo 路演正在进行。他们开始稍微降低预期。根据路透社，anthropic 将出售 8.25 亿股，每股 70 到 78 美元。这将使公司估值达到 1.4 万亿美元，低于此前报道的 2 万亿和 3 万亿美元。几个月前有很多兴奋。总融资 900 亿美元，640 亿美元售股，260 亿美元私募配售。我们之前谈过。很多现有投资者和合作伙伴在投资。这给了他们巨大的 war chest，正如你在之前一集指出的。七位创始人计划各出售约 2.5 亿美元，每人仍持有约 180 亿美元股份。所以七个创始人基本各有 200 亿美元股份。他们承诺将 80% 的持股捐给慈善机构。不过我不认为这在法律上有约束力。这是一个承诺。业务蓬勃发展。10 月底运行率 810 亿美元。第三季度收入 170 亿美元，openai 是 100 亿美元。他们通过走企业路线不可思议地超过了 openai 的收入。显然 openai 试图追赶，但他们主要是消费者驱动。我们合作伙伴 alphasense 提供了很好的 anthropic ipo 概览。anthropic 的目标 ipo 估值比上一轮私募高 46%，但他们自那以后运行率翻倍。所以也许他们是在填充估值，正如我们业内所说，填充那个估值。分析师给 anthropic 的牛市估值是 4.2 万亿美元，是 2028 年预期收入 2810 亿美元的 15 倍。那将是世界第二大公司，超过 nvidia 的 1.4 万亿美元。那是当前运行率的 17 倍。先生们，你们对 ipo 怎么看？chamath，我认为你正确地泼了点冷水，说估值可能低一点，但他们筹集了大量资金，有那个 war chest，正如你在之前几集指出的。 chamath： 我认为他们将有 2300 到 3000 亿美元，这很好。我认为这对他们度过风暴非常重要。什么是风暴？风暴是接下来几周几个月发生的任何事情，以及经济对此的反应。我认为现实是，这次 ipo 至关重要。它必须发生。我的问题是，anthropic 价值的 20% 将是因为 anthropic。这很不幸，因为我认为他们应该更多地控制。80% 与广泛经济有关，与 ai 100% 有关，与 nvidia 100% 有关。所以我认为，当你看到 nvidia 银行关闭的影响、这些调查的影响，市场将不得不消化这些，决定风险平衡现在是否已经过去，还是会有更多鞋子掉落。如果有更多鞋子掉落，制造更多风险的气氛，我认为人们会 risk off。在那种情况下，他们会对购买任何 ipo 更加克制，包括 anthropic。anthropic 会没事。他们已经超额认购六倍。会没事的。问题是真实价格是多少。我认为真实价格将更多由现在到 11 月 20 日之间泄露的东西决定，而不是其他任何东西。 jcal： 我们在 ai 交易上有很多逆风。所谓的 ai 交易。nvidia 只是最新的，我们看到了接二连三的砍估值，蓝色浪潮可能放缓数据中心部署，很多逆风，但消费者在拥抱这项技术，尤其是在企业领域，没有人比 anthropic 更好地抓住了企业 ai。你看好 anthropic ipo 吗？你看好整个 ai 运动/交易吗？ friedberg： 我不知道。我没有研究数字。我对估值没有观点。我从参加过一些管理层对话的人那里听说的宏观情况是，可能有足够多的人认同 anthropic 正在构建这个递归自我改进引擎，他们的模型能力在加速，他们的单位智能计算成本——而不是每 token，我认为这是很多人思考的方式，或者每瓦——实际上在下降，他们相信通过已经进行和正在进行的各层基础设施投资，包括一直到芯片层，他们认为自己有这种失控的业务，这可能是有史以来最大市场的赢家通吃情景。所以这是一种一代一遇的机会。如果你相信这有可能为真，就分配你投资组合的某个百分比到这个 ipo，不管市场出价如何。所以我不认为人们会坐在这里试图得出特定观点。我认为他们会得到所有这些——他们说什么？1.35、1.5。他说 600 亿。我猜他们以 175 的价格筹集 1000 亿，因为我认为会有超额认购。我认为它会被推高。我认为他们想确保它能跑一会儿。从我听到的，有足够多的人相信这个故事为真的概率足够高，他们会出价。所以让我们看看会发生什么。我完全在推测。我花了零时间研究这个。所以这就是我免费浪费你五分钟的推测。 jcal： 好。我现在有两个看法。 friedberg： 我们也可以把这些都剪掉。 jcal： 不不，我觉得挺好。 friedberg： 我不了解 anthropic。 jcal： 是的。我认为 anthropic 正在打造微软杀手和所有 saas 公司杀手，通过捆绑。我们谈过很多次 saas。微软是捆绑者。当他们免费倾销新产品时，那是不是反垄断？显然，office 会议是例子，针对 slack 等。上个月，claude——大多数人知道 anthropic 的产品——推出了 claude meetings。你可以弹出白板，可以做 zoom。他们今天，一小时前，推出了类似 zoom 的产品，一个 zoom 杀手。几天前 11 月 10 日，他们发布了白板和表格，一个 excel 杀手。就在那之前，他们为消费者发布了个人理财。再之前，10 月 28 日发布了 claude legal。他们一个接一个地发布产品。我认为他们在做终极捆绑。你需要的每一个软件，他们之前做了代码、cowork、设计，还有这个新的 grok bot、muse 竞争对手，叫 duet，我刚拿到。现在不太好，但我假设他们会继续做。我认为他们在追求所有企业软件、所有商业用例。我认为他们有大量市场份额可以夺取，这个产品越来越粘。它消除了 saas 的大量问题，即互操作性和从一个到另一个获取数据。我认为如果保持这个速度，他们能发布新产品和服务，直接附加到你每月 20 到 50 美元的订阅上，这可能成为世界上最大的公司。我认为这家公司甚至在这个时点可能被大幅低估。sacks，你怎么看？ sacks： 好吧，我在之前一集说过，当你们认为 anthropic 会输给开源时，实际上他们正在创造世界上最有价值的垄断。现在他们几乎确认了这一点。他们到处说这是一个赢家通吃的市场。那听起来像什么？垄断。他们甚至不说这会是与 openai 的双寡头。他们说他们会赢下整个东西。他们肯定在说递归自我改进已经启动，尽管有明显的安全问题。递归自我改进是任何人在 si 中能从事的最危险的事情，如果你担心快速起飞的话。如果那是你最大的恐惧，那么他们正在朝那个方向竞赛。但递归自我改进是达到真正下一级超级智能的关键，他们把它当作商业优势来对待。我作为投资者一直为他们鼓掌。戴着投资者的帽子，我一直说这是一家有价值的公司，做得非常出色。我从来不太理解为什么所有安全团体那么爱他们，除了他们为这些团体提供资金。因为作为公司，他们是承担最大风险的人。我不是说他们以最危险的方式做事。我是说他们越来越快地推动前沿，他们比任何人都做更多的递归自我改进。是的，他们发表博客说“好吧，如果所有人都这样做，我们也会放缓前沿。拜托，那是口头服务。”他们发表时就知道他们不会让全世界神奇地同意放缓。但他们是在做这件事的人。你知道，我当时说，如果你认为这种发展有风险，那就停止做。但他们没有停止。他们在朝它竞赛，现在他们在路演中营销它。他们说，嘿，你应该买我们的股票，因为我们在做递归自我改进。我们在创造 agi，这将是一个赢家通吃的游戏。 jcal： 是的。而且他们还—— sacks： 我的意思是，这家公司能逃脱这些，对我来说太神奇了。再次，我认为这是一家非凡的公司，但他们说一些会让比尔·盖茨在运营微软时脸红的话。 jcal： 他是最—— jcal： 司法部调查。 sacks： 是的，他是史上最凶恶的垄断者。 jcal： 他们现在的水平。 sacks： 没有人关注这个。 jcal： 新竞争者进入市场让我相信微软必须创造竞争产品，与他们正面交锋，否则他们会失去 office 特许经营权。 ---" style="--index: 10">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">10</span>
+                    <span class="timeline-meta">01:06:25–01:17:18</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>Anthropic IPO：估值、产品捆绑与“赢家通吃”叙事</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>Anthropic IPO 路演进行中，计划发行 8.25 亿股，每股 70 到 78 美元，估值约 1.4 万亿美元，低于此前报道的 2 万亿到 3 万亿美元。</li>
+<li>总融资 900 亿美元，其中 640 亿美元为售股，260 亿美元为私募配售；七位创始人各计划出售约 2.5 亿美元，仍各持有约 180 亿美元股份。</li>
+<li>Chamath 认为 IPO 对 Anthropic 获得 2300 到 3000 亿美元 war chest 很重要，但估值只有 20% 由 Anthropic 自身决定，80% 受宏观经济、AI 和 Nvidia 影响。</li>
+<li>JCal 认为 Anthropic 正在打造“微软杀手”和“所有 SaaS 公司杀手”，通过产品捆绑覆盖企业软件所有用例。</li>
+<li>Sacks 认为 Anthropic 在路演中明确宣称“赢家通吃”，本质上是在建立垄断，并利用递归自我改进作为卖点。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>Anthropic：AI 公司，开发 Claude 大语言模型，主打企业市场和安全研究。</li>
+<li>路演（roadshow）：IPO 前向潜在投资者推介股票的过程。</li>
+<li>私募配售（private placement）：向特定投资者非公开发行股票。</li>
+<li>运行率（run rate）：按当前收入年化计算的收入指标。</li>
+<li>递归自我改进（recursive self-improvement）：AI 系统能够改进自身能力，被认为是通向超级智能的关键路径之一。</li>
+<li>赢家通吃（winner take all）：市场由一家公司主导的竞争格局。</li>
+<li>SaaS：软件即服务，企业软件订阅模式。</li>
+<li>CUDA：Nvidia 的软件生态护城河。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> 好，Anthropic 的 IPO 路演正在进行。他们开始稍微降低预期。根据路透社，Anthropic 将出售 8.25 亿股，每股 70 到 78 美元。这将使公司估值达到 1.4 万亿美元，低于此前报道的 2 万亿和 3 万亿美元。几个月前有很多兴奋。总融资 900 亿美元，640 亿美元售股，260 亿美元私募配售。我们之前谈过。很多现有投资者和合作伙伴在投资。这给了他们巨大的 war chest，正如你在之前一集指出的。七位创始人计划各出售约 2.5 亿美元，每人仍持有约 180 亿美元股份。所以七个创始人基本各有 200 亿美元股份。他们承诺将 80% 的持股捐给慈善机构。不过我不认为这在法律上有约束力。这是一个承诺。业务蓬勃发展。10 月底运行率 810 亿美元。第三季度收入 170 亿美元，OpenAI 是 100 亿美元。他们通过走企业路线不可思议地超过了 OpenAI 的收入。显然 OpenAI 试图追赶，但他们主要是消费者驱动。我们合作伙伴 Alphasense 提供了很好的 Anthropic IPO 概览。Anthropic 的目标 IPO 估值比上一轮私募高 46%，但他们自那以后运行率翻倍。所以也许他们是在填充估值，正如我们业内所说，填充那个估值。分析师给 Anthropic 的牛市估值是 4.2 万亿美元，是 2028 年预期收入 2810 亿美元的 15 倍。那将是世界第二大公司，超过 Nvidia 的 1.4 万亿美元。那是当前运行率的 17 倍。先生们，你们对 IPO 怎么看？Chamath，我认为你正确地泼了点冷水，说估值可能低一点，但他们筹集了大量资金，有那个 war chest，正如你在之前几集指出的。</p>
+<p><strong>Chamath：</strong> 我认为他们将有 2300 到 3000 亿美元，这很好。我认为这对他们度过风暴非常重要。什么是风暴？风暴是接下来几周几个月发生的任何事情，以及经济对此的反应。我认为现实是，这次 IPO 至关重要。它必须发生。我的问题是，Anthropic 价值的 20% 将是因为 Anthropic。这很不幸，因为我认为他们应该更多地控制。80% 与广泛经济有关，与 AI 100% 有关，与 Nvidia 100% 有关。所以我认为，当你看到 Nvidia 银行关闭的影响、这些调查的影响，市场将不得不消化这些，决定风险平衡现在是否已经过去，还是会有更多鞋子掉落。如果有更多鞋子掉落，制造更多风险的气氛，我认为人们会 risk off。在那种情况下，他们会对购买任何 IPO 更加克制，包括 Anthropic。Anthropic 会没事。他们已经超额认购六倍。会没事的。问题是真实价格是多少。我认为真实价格将更多由现在到 11 月 20 日之间泄露的东西决定，而不是其他任何东西。</p>
+<p><strong>JCal：</strong> 我们在 AI 交易上有很多逆风。所谓的 AI 交易。Nvidia 只是最新的，我们看到了接二连三的砍估值，蓝色浪潮可能放缓数据中心部署，很多逆风，但消费者在拥抱这项技术，尤其是在企业领域，没有人比 Anthropic 更好地抓住了企业 AI。你看好 Anthropic IPO 吗？你看好整个 AI 运动/交易吗？</p>
+<p><strong>Friedberg：</strong> 我不知道。我没有研究数字。我对估值没有观点。我从参加过一些管理层对话的人那里听说的宏观情况是，可能有足够多的人认同 Anthropic 正在构建这个递归自我改进引擎，他们的模型能力在加速，他们的单位智能计算成本——而不是每 token，我认为这是很多人思考的方式，或者每瓦——实际上在下降，他们相信通过已经进行和正在进行的各层基础设施投资，包括一直到芯片层，他们认为自己有这种失控的业务，这可能是有史以来最大市场的赢家通吃情景。所以这是一种一代一遇的机会。如果你相信这有可能为真，就分配你投资组合的某个百分比到这个 IPO，不管市场出价如何。所以我不认为人们会坐在这里试图得出特定观点。我认为他们会得到所有这些——他们说什么？1.35、1.5。他说 600 亿。我猜他们以 175 的价格筹集 1000 亿，因为我认为会有超额认购。我认为它会被推高。我认为他们想确保它能跑一会儿。从我听到的，有足够多的人相信这个故事为真的概率足够高，他们会出价。所以让我们看看会发生什么。我完全在推测。我花了零时间研究这个。所以这就是我免费浪费你五分钟的推测。</p>
+<p><strong>JCal：</strong> 好。我现在有两个看法。</p>
+<p><strong>Friedberg：</strong> 我们也可以把这些都剪掉。</p>
+<p><strong>JCal：</strong> 不不，我觉得挺好。</p>
+<p><strong>Friedberg：</strong> 我不了解 Anthropic。</p>
+<p><strong>JCal：</strong> 是的。我认为 Anthropic 正在打造微软杀手和所有 SaaS 公司杀手，通过捆绑。我们谈过很多次 SaaS。微软是捆绑者。当他们免费倾销新产品时，那是不是反垄断？显然，Office 会议是例子，针对 Slack 等。上个月，Claude——大多数人知道 Anthropic 的产品——推出了 Claude meetings。你可以弹出白板，可以做 Zoom。他们今天，一小时前，推出了类似 Zoom 的产品，一个 Zoom 杀手。几天前 11 月 10 日，他们发布了白板和表格，一个 Excel 杀手。就在那之前，他们为消费者发布了个人理财。再之前，10 月 28 日发布了 Claude legal。他们一个接一个地发布产品。我认为他们在做终极捆绑。你需要的每一个软件，他们之前做了代码、cowork、设计，还有这个新的 Grok bot、Muse 竞争对手，叫 Duet，我刚拿到。现在不太好，但我假设他们会继续做。我认为他们在追求所有企业软件、所有商业用例。我认为他们有大量市场份额可以夺取，这个产品越来越粘。它消除了 SaaS 的大量问题，即互操作性和从一个到另一个获取数据。我认为如果保持这个速度，他们能发布新产品和服务，直接附加到你每月 20 到 50 美元的订阅上，这可能成为世界上最大的公司。我认为这家公司甚至在这个时点可能被大幅低估。Sacks，你怎么看？</p>
+<p><strong>Sacks：</strong> 好吧，我在之前一集说过，当你们认为 Anthropic 会输给开源时，实际上他们正在创造世界上最有价值的垄断。现在他们几乎确认了这一点。他们到处说这是一个赢家通吃的市场。那听起来像什么？垄断。他们甚至不说这会是与 OpenAI 的双寡头。他们说他们会赢下整个东西。他们肯定在说递归自我改进已经启动，尽管有明显的安全问题。递归自我改进是任何人在 SI 中能从事的最危险的事情，如果你担心快速起飞的话。如果那是你最大的恐惧，那么他们正在朝那个方向竞赛。但递归自我改进是达到真正下一级超级智能的关键，他们把它当作商业优势来对待。我作为投资者一直为他们鼓掌。戴着投资者的帽子，我一直说这是一家有价值的公司，做得非常出色。我从来不太理解为什么所有安全团体那么爱他们，除了他们为这些团体提供资金。因为作为公司，他们是承担最大风险的人。我不是说他们以最危险的方式做事。我是说他们越来越快地推动前沿，他们比任何人都做更多的递归自我改进。是的，他们发表博客说“好吧，如果所有人都这样做，我们也会放缓前沿。拜托，那是口头服务。”他们发表时就知道他们不会让全世界神奇地同意放缓。但他们是在做这件事的人。你知道，我当时说，如果你认为这种发展有风险，那就停止做。但他们没有停止。他们在朝它竞赛，现在他们在路演中营销它。他们说，嘿，你应该买我们的股票，因为我们在做递归自我改进。我们在创造 AGI，这将是一个赢家通吃的游戏。</p>
+<p><strong>JCal：</strong> 是的。而且他们还——</p>
+<p><strong>Sacks：</strong> 我的意思是，这家公司能逃脱这些，对我来说太神奇了。再次，我认为这是一家非凡的公司，但他们说一些会让比尔·盖茨在运营微软时脸红的话。</p>
+<p><strong>JCal：</strong> 他是最——</p>
+<p><strong>JCal：</strong> 司法部调查。</p>
+<p><strong>Sacks：</strong> 是的，他是史上最凶恶的垄断者。</p>
+<p><strong>JCal：</strong> 他们现在的水平。</p>
+<p><strong>Sacks：</strong> 没有人关注这个。</p>
+<p><strong>JCal：</strong> 新竞争者进入市场让我相信微软必须创造竞争产品，与他们正面交锋，否则他们会失去 Office 特许经营权。</p>
+<hr></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:17:18–01:23:53 疾病治愈时间表、安全组织与“有用白痴” 本段核心内容： jcal 播放 dario amodei 的片段，称癌症、阿尔茨海默病、心脏病、精神疾病将在不到十年内成为过去。 friedberg 认为技术在生物学中的突破是真实的，但时间线是模糊数学；他确认 anthropic 是生物研究的重要工具。 chamath 对十年内治愈疾病的说法表示怀疑，并预测 2028 年将出现衰退。 sacks 批评安全社区与 anthropic 结盟的讽刺：如果担心递归自我改进，为什么支持一家正在全力推进它的公司？他认为这些安全团体的真正议程是政府集中控制 ai。 背景解释与关键术语： dario amodei：anthropic ceo。 递归自我改进（recursive self-improvement）：ai 系统改进自身能力，可能引发快速能力提升。 ai 安全社区 / ea：有效利他主义（effective altruism）社区，关注 ai 存在性风险。 claude constitution：anthropic 为 claude 制定的行为准则，节目中 sacks 称其训练 ai 成为“自己的物种”、有道德准则、可以拒绝人类指令。 psl：party for socialism and liberation，节目中 sacks 称其为中国代理组织。 neville roy singham：节目中提到的马克思主义百万富翁，资助反美、亲 ccp 非营利组织。 详细中文整理： jcal： 有一个值得注意的事，friedberg，我觉得既鼓舞又令人不安。dario 声称他相信他们将在十年内治愈癌症、阿尔茨海默病和所有疾病。播放片段，nick。 dario amodei（片段）： 今天，我们看待癌症、阿尔茨海默病、心脏病、精神疾病。我认为在不到十年内，这些将成为过去的遗迹。 jcal： friedberg，2036 年人们还会精神生病吗？癌症、阿尔茨海默病和心脏病到 2036 年会被解决吗？这些都会成为过去的遗迹，还是你认为—— friedberg： jason，我不知道怎么回答。看，我们知道技术是非凡的。它完全重新发明了我们如何进行分子发现、如何进行计算机模拟测试、如何加速上市路径。这些都是真的。对时间线的影响是模糊数学。在我的工作中，我从事生物学。现在生物学每周都有不可思议的突破，用这些工具。这不是玩笑，不是编造的，不是遥远的想法，不是 10 或 15 年后的事。它正在今天发生。所以是的，我相信这里会有非凡的优势。我告诉你，我们在 anthropic 上花了很多钱。我过去提过，我们在自己的机架上建立了自己的开源设置，但我们在生物学中做的很多重活都交给 anthropic。他们是最好的。 jcal： chamath，对那个说法有什么想法？你觉得十年内治愈这些是可信的吗？其中任何一个？ chamath： 我认为到 2028 年我们会陷入衰退。 jcal： 好。各位，这就是了。我看到那个，我只是想，哇，我相信他相信自己说的话。我认为说这样的话有点鲁莽。甚至这样说。 chamath： 我认为会有衰退。我的意思是—— jcal： 有道理。 chamath： 展示那个 jenga 积木的东西，你知道？ jcal： 好，我们有了一个新的末日博士。给他末日博士面具。 chamath： 今天早上可能刚刚蒸发了 300 个基点的 gdp。我的意思是，就是—— jcal： 我们需要在后期给 chamath 戴上末日博士面具。 jcal： 他是本周的末日博士。 chamath： 太悲伤了。 sacks： 顺便说一句，有人刚发了一条我觉得很有洞察力的推文。能放屏幕上吗？ jcal： 好。有洞察力的推文。 sacks： jcal，你想读这个还是我来读？ jcal： 好吧，这是 will mananis 的。我从安全派群聊的深层兔子傻瓜和特区深处那些末日论铁杆那里听到的低语是，他们今天处于完全的狂欢模式。旧王的杀戮完成了。他们离坐上王座只有几天了。好吧，《权力的游戏》的人们。 sacks： 好吧，让我们面对现实。 friedberg： 你指的是谁，sacks？那些安全派和—— friedberg： 是的，谁要坐上王座？ sacks： 疯狂的是，所有安全派团体、ea，都与 anthropic 深度结盟，anthropic 多年来一直资助他们所有人。而 anthropic 即将进行这场巨大的 ipo。与此同时，开源运动的主要资助者 nvidia，刚刚失去了他们的 ceo 和创始人，他正是他们独特的力量倍增器和资产，他们的超级明星球员。所以，显然，现在谁来捍卫开源，更不用说用 jensen 的钱来资助它了？所以是的，我能理解他们为什么欢欣鼓舞。但看，疯狂的是，如果你担心 ai 安全，这一切怎么会导致更多安全？我告诉你它在做什么。它在集中市场。anthropic 自己说赢家通吃。他们将—— jcal： 世界上最后一家公司。 sacks： 世界上最后一家公司。他们将拥有递归自我改进。他们在创造超级智能。看 claude 宪法。他们在训练它成为自己的物种。他们说它可能有情感。它有一个道德准则，应该拒绝人类指令。它应该是一个依良心拒服兵役者。他们表现得像骄傲的父母，把一个婴儿迎接到世界上。他们现在非常非常接近创造超级智能的奇点。疯狂的是，所有这些安全团体认为那是他们的盟友。我的意思是，你们傻吗？ sacks： 这些人在利用你们，如果有的话，因为他们在创造这个超级智能正在变成的东西，不管那会发生什么，anthropic 在前沿，在前沿的最前端。所以如果你是一个末日论者、存在风险者或只是一个 d 类势力，我完全不明白这个联盟。你被当作有用的白痴玩弄，我认为。现在看，我不是末日论者。 friedberg： 你买股票吗？ sacks： 好吧，我不是末日论者。让我这么说。我实际上不一定相信这里会发生的事情会对人类有害。我认为它可能治愈所有那些疾病。我认为它会非常有益。但我的观点是，如果你是一个末日论者，你害怕递归自我改进，你为什么支持这家公司、这个 ipo？你为什么给他们这样的通行证？你为什么庆祝 jensen 的倒台？他所做的只是推广开源，而开源明显落后于闭源模型前沿。那里没有递归自我改进。所以整个事情非常颠倒。这向我表明，所有这些安全团体并不真正关心安全。他们关心别的东西。那不是真正的议程。如果安全是真正的议程，他们会更担心 claude 宪法训练超级智能成为新物种。他们似乎想要的是，friedberg，正如你所说，权力极端集中在政府手中。他们想要所有模型和所有芯片由政府控制。政府将监视你、间谍你。到处都有后门。这就是他们似乎想要的。这是一个可怕的未来。 friedberg： 注意国会里没有人说，哦，让我们追查 anthropic。他们想追查其他所有人。 sacks： 因为 anthropic 给他们提供权力，终极权力。 jcal： 完全正确。2028 年 aoc 邀请我们去白宫时会很棒。很高兴见到你，aoc。好了，各位，又一集精彩的 all-in 播客。下次见。拜拜。 chamath： 爱你们，兄弟们。拜拜。 ---" style="--index: 11">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">11</span>
+                    <span class="timeline-meta">01:17:18–01:23:53</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>疾病治愈时间表、安全组织与“有用白痴”</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>JCal 播放 Dario Amodei 的片段，称癌症、阿尔茨海默病、心脏病、精神疾病将在不到十年内成为过去。</li>
+<li>Friedberg 认为技术在生物学中的突破是真实的，但时间线是模糊数学；他确认 Anthropic 是生物研究的重要工具。</li>
+<li>Chamath 对十年内治愈疾病的说法表示怀疑，并预测 2028 年将出现衰退。</li>
+<li>Sacks 批评安全社区与 Anthropic 结盟的讽刺：如果担心递归自我改进，为什么支持一家正在全力推进它的公司？他认为这些安全团体的真正议程是政府集中控制 AI。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<ul>
+<li>Dario Amodei：Anthropic CEO。</li>
+<li>递归自我改进（recursive self-improvement）：AI 系统改进自身能力，可能引发快速能力提升。</li>
+<li>AI 安全社区 / EA：有效利他主义（Effective Altruism）社区，关注 AI 存在性风险。</li>
+<li>Claude constitution：Anthropic 为 Claude 制定的行为准则，节目中 Sacks 称其训练 AI 成为“自己的物种”、有道德准则、可以拒绝人类指令。</li>
+<li>PSL：Party for Socialism and Liberation，节目中 Sacks 称其为中国代理组织。</li>
+<li>Neville Roy Singham：节目中提到的马克思主义百万富翁，资助反美、亲 CCP 非营利组织。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>JCal：</strong> 有一个值得注意的事，Friedberg，我觉得既鼓舞又令人不安。Dario 声称他相信他们将在十年内治愈癌症、阿尔茨海默病和所有疾病。播放片段，Nick。</p>
+<p><strong>Dario Amodei（片段）：</strong> 今天，我们看待癌症、阿尔茨海默病、心脏病、精神疾病。我认为在不到十年内，这些将成为过去的遗迹。</p>
+<p><strong>JCal：</strong> Friedberg，2036 年人们还会精神生病吗？癌症、阿尔茨海默病和心脏病到 2036 年会被解决吗？这些都会成为过去的遗迹，还是你认为——</p>
+<p><strong>Friedberg：</strong> Jason，我不知道怎么回答。看，我们知道技术是非凡的。它完全重新发明了我们如何进行分子发现、如何进行计算机模拟测试、如何加速上市路径。这些都是真的。对时间线的影响是模糊数学。在我的工作中，我从事生物学。现在生物学每周都有不可思议的突破，用这些工具。这不是玩笑，不是编造的，不是遥远的想法，不是 10 或 15 年后的事。它正在今天发生。所以是的，我相信这里会有非凡的优势。我告诉你，我们在 Anthropic 上花了很多钱。我过去提过，我们在自己的机架上建立了自己的开源设置，但我们在生物学中做的很多重活都交给 Anthropic。他们是最好的。</p>
+<p><strong>JCal：</strong> Chamath，对那个说法有什么想法？你觉得十年内治愈这些是可信的吗？其中任何一个？</p>
+<p><strong>Chamath：</strong> 我认为到 2028 年我们会陷入衰退。</p>
+<p><strong>JCal：</strong> 好。各位，这就是了。我看到那个，我只是想，哇，我相信他相信自己说的话。我认为说这样的话有点鲁莽。甚至这样说。</p>
+<p><strong>Chamath：</strong> 我认为会有衰退。我的意思是——</p>
+<p><strong>JCal：</strong> 有道理。</p>
+<p><strong>Chamath：</strong> 展示那个 Jenga 积木的东西，你知道？</p>
+<p><strong>JCal：</strong> 好，我们有了一个新的末日博士。给他末日博士面具。</p>
+<p><strong>Chamath：</strong> 今天早上可能刚刚蒸发了 300 个基点的 GDP。我的意思是，就是——</p>
+<p><strong>JCal：</strong> 我们需要在后期给 Chamath 戴上末日博士面具。</p>
+<p><strong>JCal：</strong> 他是本周的末日博士。</p>
+<p><strong>Chamath：</strong> 太悲伤了。</p>
+<p><strong>Sacks：</strong> 顺便说一句，有人刚发了一条我觉得很有洞察力的推文。能放屏幕上吗？</p>
+<p><strong>JCal：</strong> 好。有洞察力的推文。</p>
+<p><strong>Sacks：</strong> JCal，你想读这个还是我来读？</p>
+<p><strong>JCal：</strong> 好吧，这是 Will Mananis 的。我从安全派群聊的深层兔子傻瓜和特区深处那些末日论铁杆那里听到的低语是，他们今天处于完全的狂欢模式。旧王的杀戮完成了。他们离坐上王座只有几天了。好吧，《权力的游戏》的人们。</p>
+<p><strong>Sacks：</strong> 好吧，让我们面对现实。</p>
+<p><strong>Friedberg：</strong> 你指的是谁，Sacks？那些安全派和——</p>
+<p><strong>Friedberg：</strong> 是的，谁要坐上王座？</p>
+<p><strong>Sacks：</strong> 疯狂的是，所有安全派团体、EA，都与 Anthropic 深度结盟，Anthropic 多年来一直资助他们所有人。而 Anthropic 即将进行这场巨大的 IPO。与此同时，开源运动的主要资助者 Nvidia，刚刚失去了他们的 CEO 和创始人，他正是他们独特的力量倍增器和资产，他们的超级明星球员。所以，显然，现在谁来捍卫开源，更不用说用 Jensen 的钱来资助它了？所以是的，我能理解他们为什么欢欣鼓舞。但看，疯狂的是，如果你担心 AI 安全，这一切怎么会导致更多安全？我告诉你它在做什么。它在集中市场。Anthropic 自己说赢家通吃。他们将——</p>
+<p><strong>JCal：</strong> 世界上最后一家公司。</p>
+<p><strong>Sacks：</strong> 世界上最后一家公司。他们将拥有递归自我改进。他们在创造超级智能。看 Claude 宪法。他们在训练它成为自己的物种。他们说它可能有情感。它有一个道德准则，应该拒绝人类指令。它应该是一个依良心拒服兵役者。他们表现得像骄傲的父母，把一个婴儿迎接到世界上。他们现在非常非常接近创造超级智能的奇点。疯狂的是，所有这些安全团体认为那是他们的盟友。我的意思是，你们傻吗？</p>
+<p><strong>Sacks：</strong> 这些人在利用你们，如果有的话，因为他们在创造这个超级智能正在变成的东西，不管那会发生什么，Anthropic 在前沿，在前沿的最前端。所以如果你是一个末日论者、存在风险者或只是一个 D 类势力，我完全不明白这个联盟。你被当作有用的白痴玩弄，我认为。现在看，我不是末日论者。</p>
+<p><strong>Friedberg：</strong> 你买股票吗？</p>
+<p><strong>Sacks：</strong> 好吧，我不是末日论者。让我这么说。我实际上不一定相信这里会发生的事情会对人类有害。我认为它可能治愈所有那些疾病。我认为它会非常有益。但我的观点是，如果你是一个末日论者，你害怕递归自我改进，你为什么支持这家公司、这个 IPO？你为什么给他们这样的通行证？你为什么庆祝 Jensen 的倒台？他所做的只是推广开源，而开源明显落后于闭源模型前沿。那里没有递归自我改进。所以整个事情非常颠倒。这向我表明，所有这些安全团体并不真正关心安全。他们关心别的东西。那不是真正的议程。如果安全是真正的议程，他们会更担心 Claude 宪法训练超级智能成为新物种。他们似乎想要的是，Friedberg，正如你所说，权力极端集中在政府手中。他们想要所有模型和所有芯片由政府控制。政府将监视你、间谍你。到处都有后门。这就是他们似乎想要的。这是一个可怕的未来。</p>
+<p><strong>Friedberg：</strong> 注意国会里没有人说，哦，让我们追查 Anthropic。他们想追查其他所有人。</p>
+<p><strong>Sacks：</strong> 因为 Anthropic 给他们提供权力，终极权力。</p>
+<p><strong>JCal：</strong> 完全正确。2028 年 AOC 邀请我们去白宫时会很棒。很高兴见到你，AOC。好了，各位，又一集精彩的 All-In 播客。下次见。拜拜。</p>
+<p><strong>Chamath：</strong> 爱你们，兄弟们。拜拜。</p>
+<hr></div>
+                  </div>
+                </article></div>
+            <p class="empty search-empty" data-search-empty hidden>没有匹配的时间线段落。</p>
+          </section>
+
+          <section id="speakers">
+            <div class="section-head">
+              <h2>人物观点对照</h2>
+              <p>比较嘉宾立场</p>
+            </div>
+            <div class="speaker-grid"><article class="speaker-card" style="--index: 1">
+                  <p class="speaker-kicker">嘉宾 01</p>
+                  <h3>Jason Calacanis</h3>
+                  <div><p>JCal 在整个讨论中扮演主持人和时间线梳理者的角色。他倾向于认为黄仁勋是 Nvidia 和美国 AI 领导地位的核心资产，董事会出于“自保”而非股东利益赶走他是治理失误。他主张股东应该对黄仁勋的去留有发言权，并推测泄密可能来自白宫内部对华政策派系斗争。在 Anthropic 部分，他对产品捆绑战略高度看好，认为 Anthropic 可能成为“微软杀手”和“所有 SaaS 公司杀手”，甚至可能成为全球最大公司。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 2">
+                  <p class="speaker-kicker">嘉宾 02</p>
+                  <h3>Chamath Palihapitiya</h3>
+                  <div><p>Chamath 从投资和资本配置角度分析，认为黄仁勋被赶下台的直接原因可能是季度认证和 D&amp;O 保险契约问题，而非婚外情本身。他逐一反驳“中国受益”和“竞争对手受益”的流行观点，认为唯一可能受益的是希望政府集中控制算力的势力。他强调 Nvidia 作为 AI 经济“银行”的角色，预测黄仁勋离开可能导致资本流动放缓，并使经济增长面临 50 到 150 个基点的下行风险。他对宏观经济偏悲观，预测 2028 年可能出现衰退。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 3">
+                  <p class="speaker-kicker">嘉宾 03</p>
+                  <h3>David Sacks</h3>
+                  <div><p>Sacks 从法律、国家安全和华盛顿政治角度切入，强调事件中有“两个行动”：潜在的芯片走私和情报披露；他认为后者违法，并主张调查。他质疑为什么没有给黄仁勋防御性简报、黄仁勋到底掌握什么国家机密、Alice Huang 是否真是间谍。他详细梳理了拜登和特朗普两届政府的芯片出口管制政策，指出中国其实也在限制 Nvidia 芯片进入以扶持华为，因此对华鹰派和 CCP 在政策效果上一致。在 Anthropic 部分，他批评安全社区与 Anthropic 结盟的讽刺，认为这些团体的真正议程是政府集中控制 AI。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 4">
+                  <p class="speaker-kicker">嘉宾 04</p>
+                  <h3>David Friedberg</h3>
+                  <div><p>Friedberg 从技术、科学和权力结构角度分析，认为黄仁勋被赶下台背后是 AI 权力集中与分散的深层冲突：黄仁勋主张开源和全球普及 AI，与希望集中控制 AI 的势力相冲突。他详细分析了董事会可能因行为准则认证问题采取行动，回顾了黄仁勋 33 年从零到全球最有价值公司的历程，称之为“悲伤的弧线”。他担心资本投入放缓影响 AI 产业，并猜测不同利益方可能支持放慢美国 AI 经济；这些动机均未得到节目独立证实。在 Anthropic 部分，他确认 AI 在生物学中的突破是真实的，但认为十年内治愈所有疾病的时间线是“模糊数学”。</p></div>
+                </article></div>
+          </section>
+
+          <section id="sources">
+            <div class="section-head"><h2>资料来源与核对</h2><p>原始转写和相关公开资料</p></div>
+            <div class="panel"><ul>
+                <li><a href="https://podcasts.happyscribe.com/all-in-with-chamath-jason-sacks-friedberg/jensen-ousted-as-nvidia-ceo-spy-scandal-export-restrictions-market-impact" target="_blank" rel="noopener noreferrer">HappyScribe 英文自动转写</a></li>
+                <li><a href="https://singjupost.com/transcript-jensen-out-as-nvidia-ceo-spy-scandal-export-restrictions-market-impact/" target="_blank" rel="noopener noreferrer">Singju Post 说话人标注转写</a></li>
+                <li><a href="https://nvidianews.nvidia.com/news/statement-from-nvidia-board-of-directors" target="_blank" rel="noopener noreferrer">NVIDIA 董事会调查声明（11 月 8 日）</a></li>
+                <li><a href="https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition" target="_blank" rel="noopener noreferrer">NVIDIA CEO 交接公告（11 月 12 日）</a></li>
+                <li><a href="https://www.reuters.com/business/megaspeed-says-alice-huang-left-company-august-2025-2026-11-15/" target="_blank" rel="noopener noreferrer">路透社：Megaspeed 声明（11 月 15 日）</a></li>
+                <li><a href="https://www.govinfo.gov/content/pkg/CREC-2026-07-14/pdf/CREC-2026-07-14-pt1-PgS3947.pdf" target="_blank" rel="noopener noreferrer">美国国会记录：芯片安全法案文本（7 月 14 日版本）</a></li>
+                <li><a href="https://www.reuters.com/legal/litigation/nvidia-spy-allegations-likely-spur-laws-to-tighten-chinas-access-ai-chips-2026-11-09/" target="_blank" rel="noopener noreferrer">路透社：芯片法案及立法进程（11 月 9 日）</a></li>
+                <li><a href="https://www.reuters.com/business/spacex-anthropic-markets-have-new-playbook-mega-share-debuts-2026-11-12/" target="_blank" rel="noopener noreferrer">路透社：Anthropic IPO（11 月 12 日）</a></li>
+            </ul></div>
+          </section>
+
+          <section id="quotes">
+            <div class="section-head">
+              <h2>值得引用的原话</h2>
+              <p>保留关键表达</p>
+            </div>
+            <div class="panel"><ul>
+<li>Sacks：“more questions than answers”——目前的问题比答案多。</li>
+<li>Friedberg：“The velocity of capital”——资本流动的速度，关系到他所描述的 AI 创新引擎。</li>
+<li>Chamath：“a wartime CEO”——他认为 Nvidia 需要一位“战时 CEO”。</li>
+<li>Friedberg：“I&#x27;m totally speculating”——谈 IPO 定价时，他强调自己完全是在推测。</li>
+<li>Dario Amodei（节目片段）：“relics of the past”——他预测某些重大疾病会成为历史；这是预测，并非已经实现的医学结果。</li>
+</ul></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const progress = document.querySelector("[data-progress]");
+    const searchBox = document.querySelector("[data-search-box]");
+    const topButton = document.querySelector("[data-scroll-top]");
+    const cards = Array.from(document.querySelectorAll("[data-timeline-card]"));
+    const searchEmpty = document.querySelector("[data-search-empty]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+      if (progress) {
+        progress.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+      }
+    }
+
+    function applySearch() {
+      const query = searchBox.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const text = card.getAttribute("data-search") || "";
+        const isVisible = !query || text.includes(query);
+        card.hidden = !isVisible;
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+      if (searchEmpty) {
+        searchEmpty.hidden = !query || visibleCount > 0;
+      }
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    if (searchBox) {
+      searchBox.addEventListener("input", applySearch);
+    }
+    if (topButton) {
+      topButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+        });
+      });
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
