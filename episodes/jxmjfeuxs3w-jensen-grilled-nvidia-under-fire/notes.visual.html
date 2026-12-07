@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All-In 第 299 期｜巴菲特的投资遗产、黄仁勋复职与加密争论 - 中文播客可视化笔记</title>
+  <style>
+    :root {
+      --bg: oklch(0.974 0.006 238);
+      --paper: oklch(0.991 0.003 238);
+      --paper-soft: oklch(0.955 0.007 238);
+      --ink: oklch(0.205 0.018 246);
+      --muted: oklch(0.49 0.018 246);
+      --faint: oklch(0.63 0.014 246);
+      --line: oklch(0.875 0.009 238);
+      --line-strong: oklch(0.74 0.014 238);
+      --accent: oklch(0.43 0.064 164);
+      --accent-soft: oklch(0.94 0.024 164);
+      --accent-wash: oklch(0.973 0.012 164);
+      --quote: oklch(0.965 0.010 92);
+      --shadow: 0 24px 54px color-mix(in oklch, var(--ink) 8%, transparent);
+      --radius: 8px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, color-mix(in oklch, var(--line) 28%, transparent) 1px, transparent 1px) 0 0 / 92px 92px,
+        var(--bg);
+      font-family: "Geist", "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color .22s var(--ease), background-color .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
+    }
+    [hidden] { display: none !important; }
+    .progress {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+    }
+    .quick-actions {
+      position: fixed;
+      right: max(18px, calc((100vw - 1200px) / 2));
+      bottom: 24px;
+      z-index: 3;
+      display: grid;
+      gap: 7px;
+    }
+    .quick-action {
+      display: inline-grid;
+      grid-template-columns: 16px auto;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 74px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 92%, transparent);
+      box-shadow: 0 12px 28px color-mix(in oklch, var(--ink) 7%, transparent);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .quick-action:hover, .quick-action:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent);
+      transform: translate3d(0, -1px, 0);
+    }
+    .quick-action:active { transform: translate3d(0, 1px, 0) scale(.99); }
+    .page {
+      width: min(1760px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 0 0 104px;
+    }
+    .article { min-width: 0; }
+    .hero {
+      max-width: none;
+      margin-left: min(7vw, 140px);
+      padding: 72px 0 58px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: none;
+      margin: 0 0 28px;
+      font-size: clamp(38px, 3vw, 52px);
+      font-weight: 760;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meta a { font-weight: 650; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 720px;
+      margin: 34px 0 28px;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 16px;
+    }
+    .meta-pill {
+      display: grid;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .meta-pill b {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 680;
+      line-height: 1;
+    }
+    .summary {
+      width: 100%;
+      max-width: 760px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 88%, var(--accent-soft));
+      box-shadow: var(--shadow);
+    }
+    .summary p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.72;
+    }
+    h1, .summary, .takeaway p, .timeline-card h3, .section-content, .speaker-card, .panel {
+      overflow-wrap: anywhere;
+    }
+    .content-shell {
+      display: grid;
+      grid-template-columns: minmax(170px, 212px) minmax(0, 820px);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 40px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+      padding-top: 4px;
+    }
+    .toc {
+      border-top: 1px solid var(--ink);
+      padding-top: 16px;
+    }
+    .toc-title {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: grid; gap: 2px; }
+    .nav-links a {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid color-mix(in oklch, var(--line) 72%, transparent);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      outline: none;
+      color: var(--accent);
+      transform: translate3d(2px, 0, 0);
+    }
+    .search {
+      display: grid;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .search span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+    }
+    .search input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
+    }
+    .search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 14%, transparent);
+    }
+    .content-flow { min-width: 0; }
+    section { margin: 0 0 78px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 740;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .takeaway-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+    .takeaway {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .takeaway span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 720;
+      line-height: 1.65;
+    }
+    .takeaway p {
+      margin: 0;
+      max-width: 70ch;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .timeline {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 32px;
+      padding: 34px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-heading {
+      position: sticky;
+      top: 30px;
+      align-self: start;
+      display: grid;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .timeline-index {
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1;
+    }
+    .timeline-meta {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 720;
+      line-height: 1.45;
+    }
+    .timeline-card h3 {
+      max-width: 24ch;
+      margin: 0 0 18px;
+      font-size: 27px;
+      font-weight: 730;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    .section-content {
+      color: color-mix(in oklch, var(--ink) 88%, var(--muted));
+      font-size: 16px;
+    }
+    .section-content p {
+      max-width: 72ch;
+      margin: 0 0 1.05em;
+    }
+    .section-content p strong:first-child {
+      color: var(--ink);
+      font-weight: 760;
+    }
+    .section-content h4 {
+      margin: 26px 0 10px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 760;
+      line-height: 1.35;
+    }
+    .section-content ul, .section-content ol, .panel ul, .panel ol, .speaker-card ul, .speaker-card ol {
+      margin: .75em 0 1em;
+      padding-left: 1.25em;
+    }
+    .section-content li, .panel li, .speaker-card li { margin: 6px 0; }
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+      gap: 26px 42px;
+      border-top: 1px solid var(--line);
+    }
+    .speaker-card {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .speaker-card:nth-child(even) { margin-top: 22px; }
+    .speaker-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .speaker-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 730;
+      line-height: 1.25;
+    }
+    .speaker-card p, .panel p {
+      max-width: 68ch;
+      margin-top: 0;
+    }
+    .panel {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--quote);
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: color-mix(in oklch, var(--accent) 10%, var(--paper));
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: .92em;
+    }
+    hr {
+      height: 1px;
+      margin: 26px 0;
+      border: 0;
+      background: var(--line);
+    }
+    .empty {
+      margin: 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: color-mix(in oklch, var(--paper-soft) 70%, transparent);
+    }
+    .search-empty { margin-top: 16px; }
+    .muted { color: var(--muted); }
+    @keyframes rise-in {
+      from { opacity: 1; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero > *, .takeaway, .timeline-card, .speaker-card, .panel {
+      animation: rise-in .55s var(--ease) both;
+    }
+    .hero > *:nth-child(2) { animation-delay: .04s; }
+    .hero > *:nth-child(3) { animation-delay: .08s; }
+    .hero > *:nth-child(4) { animation-delay: .12s; }
+    .hero > *:nth-child(5) { animation-delay: .16s; }
+    .takeaway, .timeline-card, .speaker-card {
+      animation-delay: calc(var(--index, 1) * 38ms);
+    }
+    @media (max-width: 1120px) {
+      .hero { margin-left: 0; }
+      .content-shell {
+        grid-template-columns: minmax(154px, 190px) minmax(0, 1fr);
+        gap: 36px;
+      }
+      h1 { font-size: 44px; }
+    }
+    @media (min-width: 1500px) {
+      h1 {
+        width: max-content;
+        max-width: 100%;
+        white-space: nowrap;
+        font-size: clamp(36px, 2.05vw, 42px);
+      }
+    }
+    @media (max-width: 780px) {
+      body { background: var(--bg); }
+      .page { width: min(1180px, calc(100% - 28px)); padding-bottom: 86px; }
+      .hero { padding: 46px 0 36px; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 {
+        max-width: none;
+        font-size: 30px;
+        line-height: 1.14;
+        word-break: normal;
+      }
+      .summary, .summary p, .takeaway p, .section-content, .speaker-card, .panel {
+        max-width: 100%;
+        word-break: break-word;
+      }
+      .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+      .summary { padding: 20px; }
+      .summary p { font-size: 17px; }
+      .content-shell { display: block; padding-top: 28px; }
+      .sidebar { position: static; padding-top: 0; margin-bottom: 42px; }
+      .toc { border-top-color: var(--line-strong); }
+      .nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+      section { margin-bottom: 58px; }
+      .section-head { display: block; margin-bottom: 16px; }
+      .section-head h2 { font-size: 24px; }
+      .section-head p { margin-top: 6px; text-align: left; }
+      .takeaway { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+      .timeline-card { display: block; padding: 28px 0 32px; }
+      .timeline-heading { position: static; display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+      .timeline-card h3 { max-width: none; font-size: 23px; }
+      .speaker-grid { display: block; }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+      .quick-actions {
+        right: 12px;
+        bottom: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .quick-action {
+        min-width: 66px;
+        min-height: 38px;
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+    }
+    @media print {
+      body { background: var(--paper); }
+      .sidebar, .progress, .quick-actions { display: none; }
+      .page { display: block; width: auto; padding-bottom: 0; }
+      .hero { margin-left: 0; padding: 0 0 28px; }
+      .content-shell { display: block; border-top: 0; padding-top: 0; }
+      .summary { box-shadow: none; }
+      .timeline-card, .speaker-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" data-progress></div>
+  <div class="quick-actions" aria-label="快捷操作">
+    <a class="quick-action" href="./transcript.zh.md" aria-label="打开中文逐段转写">
+      <span aria-hidden="true">←</span>
+      <span>转写</span>
+    </a>
+    <button class="quick-action" type="button" data-scroll-top aria-label="回到顶部">
+      <span aria-hidden="true">↑</span>
+      <span>顶部</span>
+    </button>
+  </div>
+  <div class="page">
+    <main class="article">
+      <header class="hero">
+        <p class="eyebrow">All-In Podcast 中文精读</p>
+        <h1>All-In 第 299 期｜巴菲特的投资遗产、黄仁勋复职与加密争论</h1>
+        <div class="meta">
+          <span>生成时间：2026-12-07 10:47</span>
+          <span>来源：<a href="https://www.youtube.com/watch?v=JxMjFeuXS3w" target="_blank" rel="noopener">YouTube</a></span>
+        </div>
+        <div class="meta-strip"><span class="meta-pill"><b>8 分钟</b>阅读时长</span>
+<span class="meta-pill"><b>10</b>核心要点</span>
+<span class="meta-pill"><b>10</b>时间线</span>
+<span class="meta-pill"><b>4</b>人物</span></div>
+        <div class="summary" aria-label="一句话摘要"><p>四位主持人从巴菲特的能力圈谈到黄仁勋复职后的英伟达，随后争论芯片出口、AI 算力竞争，以及如果算法进展削弱了今天的加密系统，隐私和数字资产会发生什么。</p></div>
+      </header>
+
+      <div class="content-shell">
+        <aside class="sidebar">
+          <nav class="toc" aria-label="页面导航">
+            <p class="toc-title">阅读导航</p>
+            <div class="nav-links">
+              <a href="#takeaways">核心要点</a>
+              <a href="#timeline">分段整理</a>
+              <a href="#speakers">人物观点</a>
+              <a href="#quotes">双语引语</a>
+              <a href="#sources">资料来源</a>
+            </div>
+            <label class="search">
+              <span>搜索时间线</span>
+              <input data-search-box type="search" placeholder="关键词" aria-label="搜索时间线">
+            </label>
+          </nav>
+        </aside>
+
+        <div class="content-flow">
+          <section id="takeaways">
+            <div class="section-head">
+              <h2>核心要点</h2>
+              <p>快速扫读本集主线</p>
+            </div>
+            <ol class="takeaway-list"><li class="takeaway" style="--index: 1"><span>01</span><p>萨克斯用生意的耐久性解释巴菲特为什么长期避开大多数科技股。查马斯从与巴菲特的午餐里记下的是守住自己真正懂、也愿意深耕的领域。</p></li>
+<li class="takeaway" style="--index: 2"><span>02</span><p>他们对照了两种投资方式。巴菲特在合理价格买入能长期复利的企业，风险投资则愿意接受一批项目归零，靠少数大赢家获得回报。</p></li>
+<li class="takeaway" style="--index: 3"><span>03</span><p>黄仁勋复职后，节目分别讨论了国会听证、涉嫌芯片走私的调查，以及媒体关于中国情报机构介入私人关系的报道。嘉宾对后两者的证据作了区分。</p></li>
+<li class="takeaway" style="--index: 4"><span>04</span><p>弗里德伯格认为，美国的 AI 产业来自市场驱动的长期积累。他担忧把这场竞争比作曼哈顿计划，会让政府更容易扩大对模型、芯片和数据中心的控制。</p></li>
+<li class="takeaway" style="--index: 5"><span>05</span><p>查马斯把股价反弹与信用利差上行放在一起看。他认为供应商和客户已经有理由为英伟达之外的备选方案做准备。</p></li>
+<li class="takeaway" style="--index: 6"><span>06</span><p>嘉宾回顾了先进芯片、旧一代芯片和境外云算力三种不同的管制对象，并讨论华为供给、稀土贸易和美国数据中心审批如何影响政策选择。</p></li>
+<li class="takeaway" style="--index: 7"><span>07</span><p>查马斯认为部分系统早已有后门。节目接着讨论的是另一类风险，即更快的算法是否可能削弱现有密码标准。</p></li>
+<li class="takeaway" style="--index: 8"><span>08</span><p>节目列举 AI 辅助的数学与算法研究，包括 3-SAT、黎曼猜想和矩阵乘法。有嘉宾明确提到，当时公开材料尚未展示 AI 已能攻破互联网正在使用的主流加密。</p></li>
+<li class="takeaway" style="--index: 9"><span>09</span><p>四位主持人讨论加密大幅削弱后的应对，包括持续更新软件、保留人工确认流程，以及透明度提升对隐私和产权的影响。</p></li>
+<li class="takeaway" style="--index: 10"><span>10</span><p>节目用比特币收尾。嘉宾讨论了自己对风险的判断和对价格走势的解读，随后预告第 300 期。</p></li></ol>
+          </section>
+
+          <section id="timeline">
+            <div class="section-head">
+              <h2>分段详细整理</h2>
+              <p>按时间线阅读上下文</p>
+            </div>
+            <div class="timeline" data-timeline><article class="timeline-card" data-timeline-card data-search="00:00:00–00:06:05 巴菲特买的是什么 本段要点 主持人用投资回报、选股标准和一次午餐回忆巴菲特。 jason calacanis： 第 299 期开场，他请见过巴菲特的查马斯和萨克斯谈谈这位投资人的离世，并把话题引到巴菲特所说的「能力圈」。 david sacks： 他把巴菲特的长期表现归因于耐久性。理想的企业有足够强的生意基础，管理层换人也能继续运转。科技公司的胜负变化快，巴菲特多数时候避开它们。萨克斯回忆，巴菲特有一种把单项技艺钻研到极致、同时满足于平常生活的态度，让他想到《寿司之神》里的小野二郎。 chamath palihapitiya： 他在节目里给出 64 年、年化 19.9% 的数字。他说，和偶像见面前担心真人让自己失望，最后记得最牢的却是很简单的建议：找到愿意长期做、也确实懂的事，再抵抗别人正在做什么带来的诱惑。" style="--index: 1">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">01</span>
+                    <span class="timeline-meta">00:00:00–00:06:05</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>巴菲特买的是什么</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　主持人用投资回报、选股标准和一次午餐回忆巴菲特。</p>
+<p><strong>Jason Calacanis：</strong> 第 299 期开场，他请见过巴菲特的查马斯和萨克斯谈谈这位投资人的离世，并把话题引到巴菲特所说的「能力圈」。</p>
+<p><strong>David Sacks：</strong> 他把巴菲特的长期表现归因于耐久性。理想的企业有足够强的生意基础，管理层换人也能继续运转。科技公司的胜负变化快，巴菲特多数时候避开它们。萨克斯回忆，巴菲特有一种把单项技艺钻研到极致、同时满足于平常生活的态度，让他想到《寿司之神》里的小野二郎。</p>
+<p><strong>Chamath Palihapitiya：</strong> 他在节目里给出 64 年、年化 19.9% 的数字。他说，和偶像见面前担心真人让自己失望，最后记得最牢的却是很简单的建议：找到愿意长期做、也确实懂的事，再抵抗别人正在做什么带来的诱惑。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:06:05–00:14:07 从伯克希尔的八分之一美元想到热爱 本段要点 从芒格如何影响巴菲特，聊到风投的回报、对工作的热爱和巴菲特的政治立场。 david sacks： 他认为芒格帮助巴菲特从寻找低价套利机会，转向以合理价格买入能持有几十年的好企业。自己更喜欢创业投资的玩法：一家公司会不会成为大赢家，比它某季每股多赚两美分更重要。 chamath palihapitiya： 他讲起伯克希尔还是纺织厂时的收购故事。对方先口头同意每股 11.50 美元，书面报价却少了八分之一美元，巴菲特于是继续买入，最终拿到控制权。查马斯说，对巴菲特而言积累财富本身可能就有乐趣，他自己更享受参与创造新事物。巴菲特在股东信里回忆的书面报价是每股 11.375 美元。 jason calacanis： 他读了查马斯分享的股东信引语。几个人后来又聊到当年午餐与希拉里竞选捐款的关系，以及今天媒体会如何对待持不同政治立场的企业家。这里是嘉宾的回忆和判断。" style="--index: 2">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">02</span>
+                    <span class="timeline-meta">00:06:05–00:14:07</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>从伯克希尔的八分之一美元想到热爱</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　从芒格如何影响巴菲特，聊到风投的回报、对工作的热爱和巴菲特的政治立场。</p>
+<p><strong>David Sacks：</strong> 他认为芒格帮助巴菲特从寻找低价套利机会，转向以合理价格买入能持有几十年的好企业。自己更喜欢创业投资的玩法：一家公司会不会成为大赢家，比它某季每股多赚两美分更重要。</p>
+<p><strong>Chamath Palihapitiya：</strong> 他讲起伯克希尔还是纺织厂时的收购故事。对方先口头同意每股 11.50 美元，书面报价却少了八分之一美元，巴菲特于是继续买入，最终拿到控制权。查马斯说，对巴菲特而言积累财富本身可能就有乐趣，他自己更享受参与创造新事物。巴菲特在股东信里回忆的书面报价是每股 11.375 美元。</p>
+<p><strong>Jason Calacanis：</strong> 他读了查马斯分享的股东信引语。几个人后来又聊到当年午餐与希拉里竞选捐款的关系，以及今天媒体会如何对待持不同政治立场的企业家。这里是嘉宾的回忆和判断。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:14:07–00:22:59 黄仁勋复职，两条调查线索 本段要点 节目讨论总统和副总统介入后黄仁勋复职，以及闭门和公开听证所涉的不同问题。 jason calacanis： 他转述报道称，在特朗普和万斯推动下，英伟达董事会让黄仁勋重新担任 ceo。节目提到两场听证，一场是众议院两个委员会参加的 11 小时以上闭门会议，另一场由参议院银行委员会公开进行。他问萨克斯，白宫介入对美国在 ai 竞争中的利益有何意义。 david sacks： 他支持在没有证据证明黄仁勋参与违法行为的情况下让这位创始人继续掌舵，也要求查清 megaspeed 涉嫌走私芯片的调查。他把这条线与媒体关于中国情报机构策划私人关系的指控分开，援引《华尔街日报》后续报道，认为后一项指控的证据已经发生变化。 jason calacanis： 他讨论了公开报道里「间谍」和「可能提供信息的线人」的差别，并追问这种叙事从何而来。设备曾被接触、设备是否遭入侵、当事人是否受情报机构指挥，分别需要各自的证据。" style="--index: 3">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">03</span>
+                    <span class="timeline-meta">00:14:07–00:22:59</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>黄仁勋复职，两条调查线索</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　节目讨论总统和副总统介入后黄仁勋复职，以及闭门和公开听证所涉的不同问题。</p>
+<p><strong>Jason Calacanis：</strong> 他转述报道称，在特朗普和万斯推动下，英伟达董事会让黄仁勋重新担任 CEO。节目提到两场听证，一场是众议院两个委员会参加的 11 小时以上闭门会议，另一场由参议院银行委员会公开进行。他问萨克斯，白宫介入对美国在 AI 竞争中的利益有何意义。</p>
+<p><strong>David Sacks：</strong> 他支持在没有证据证明黄仁勋参与违法行为的情况下让这位创始人继续掌舵，也要求查清 MegaSpeed 涉嫌走私芯片的调查。他把这条线与媒体关于中国情报机构策划私人关系的指控分开，援引《华尔街日报》后续报道，认为后一项指控的证据已经发生变化。</p>
+<p><strong>Jason Calacanis：</strong> 他讨论了公开报道里「间谍」和「可能提供信息的线人」的差别，并追问这种叙事从何而来。设备曾被接触、设备是否遭入侵、当事人是否受情报机构指挥，分别需要各自的证据。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:22:59–00:28:49 国家该在 ai 竞争中扮演什么角色 本段要点 杰森用曼哈顿计划类比超级智能竞争，弗里德伯格质疑这一类比。 jason calacanis： 如果美国正处于一场关系重大的技术竞争，黄仁勋可能是少数很难替代的人之一。杰森问，在这种前提下，总统介入一家私人公司的决定能否成立。 david friedberg： 曼哈顿计划和阿波罗计划有政府定义的单一任务，商业 ai 则是许多企业几十年积累的结果。他认为 ai 让个人获得过去集中在大机构手里的能力，并担心「赢得竞赛」会被用来扩大政府对产业的控制。节目插播参议院听证的一段交锋后，他把这个担忧具体落在模型、芯片和数据中心上。" style="--index: 4">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">04</span>
+                    <span class="timeline-meta">00:22:59–00:28:49</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>国家该在 AI 竞争中扮演什么角色</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　杰森用曼哈顿计划类比超级智能竞争，弗里德伯格质疑这一类比。</p>
+<p><strong>Jason Calacanis：</strong> 如果美国正处于一场关系重大的技术竞争，黄仁勋可能是少数很难替代的人之一。杰森问，在这种前提下，总统介入一家私人公司的决定能否成立。</p>
+<p><strong>David Friedberg：</strong> 曼哈顿计划和阿波罗计划有政府定义的单一任务，商业 AI 则是许多企业几十年积累的结果。他认为 AI 让个人获得过去集中在大机构手里的能力，并担心「赢得竞赛」会被用来扩大政府对产业的控制。节目插播参议院听证的一段交锋后，他把这个担忧具体落在模型、芯片和数据中心上。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:28:49–00:37:43 信用利差和「黄仁勋银行」 本段要点 股价反弹之后，查马斯关注的风险信号和供应链的预案还在。 chamath palihapitiya： 他不认为一项技术的竞争结果足以决定民主制度存亡。他把注意力放在两个问题上：从离任消息到复职，信用利差为什么反而上行？英伟达出现领导风险后，戴尔、sk 海力士、三星和其他供应商做出的备选计划，又有多少会在黄仁勋回来后作废？他预计市场会要求更多供应选择，承受更少的单一来源风险。 jason calacanis： 他认为复职减少了依赖创始人关系和口头承诺的交易不确定性。他展示 alphasense 的图表，称英伟达在 224 轮融资中投资了 187 家公司，其中 38 轮领投或共同领投。随后他问，英伟达对开放模型生态的支持，是否也使它成了政策争论的焦点。涉及企业合谋打压的说法在节目里是未经证实的网络猜测。" style="--index: 5">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">05</span>
+                    <span class="timeline-meta">00:28:49–00:37:43</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>信用利差和「黄仁勋银行」</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　股价反弹之后，查马斯关注的风险信号和供应链的预案还在。</p>
+<p><strong>Chamath Palihapitiya：</strong> 他不认为一项技术的竞争结果足以决定民主制度存亡。他把注意力放在两个问题上：从离任消息到复职，信用利差为什么反而上行？英伟达出现领导风险后，戴尔、SK 海力士、三星和其他供应商做出的备选计划，又有多少会在黄仁勋回来后作废？他预计市场会要求更多供应选择，承受更少的单一来源风险。</p>
+<p><strong>Jason Calacanis：</strong> 他认为复职减少了依赖创始人关系和口头承诺的交易不确定性。他展示 AlphaSense 的图表，称英伟达在 224 轮融资中投资了 187 家公司，其中 38 轮领投或共同领投。随后他问，英伟达对开放模型生态的支持，是否也使它成了政策争论的焦点。涉及企业合谋打压的说法在节目里是未经证实的网络猜测。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:37:43–00:51:00 面向中国的芯片管制与美国算力 本段要点 讨论分别涉及芯片实物出口、境外数据中心算力，以及美国自身的供给能力。 参与讨论的嘉宾： 他支持美国维持技术领先，并认为政策要同时考虑三件事：限制最先进的芯片、衡量向商业客户销售旧一代芯片的得失、处理远程租用境外算力的问题。他用稀土上的贸易依赖和国内替代供给解释，为什么政策曾允许一定的商业往来。 jason calacanis： 他认为黄仁勋对于行业仍很难替代，并把电力和数据中心审批放进同一张算力竞争的图里。若国内项目遇到阻力，即使领先的芯片留在美国，也未必能尽快变成实际可用的算力。 参与讨论的嘉宾： 他提到中国买家对 h20、h200 的采购遇阻，并认为扶持华为是一个解释。他把限制先进芯片、进一步收紧旧芯片交易和堵上云端访问放在一起讨论。这里记录的是节目中的政策回顾与主张，转写在这段使用了自动编号。" style="--index: 6">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">06</span>
+                    <span class="timeline-meta">00:37:43–00:51:00</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>面向中国的芯片管制与美国算力</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　讨论分别涉及芯片实物出口、境外数据中心算力，以及美国自身的供给能力。</p>
+<p><strong>参与讨论的嘉宾：</strong> 他支持美国维持技术领先，并认为政策要同时考虑三件事：限制最先进的芯片、衡量向商业客户销售旧一代芯片的得失、处理远程租用境外算力的问题。他用稀土上的贸易依赖和国内替代供给解释，为什么政策曾允许一定的商业往来。</p>
+<p><strong>Jason Calacanis：</strong> 他认为黄仁勋对于行业仍很难替代，并把电力和数据中心审批放进同一张算力竞争的图里。若国内项目遇到阻力，即使领先的芯片留在美国，也未必能尽快变成实际可用的算力。</p>
+<p><strong>参与讨论的嘉宾：</strong> 他提到中国买家对 H20、H200 的采购遇阻，并认为扶持华为是一个解释。他把限制先进芯片、进一步收紧旧芯片交易和堵上云端访问放在一起讨论。这里记录的是节目中的政策回顾与主张，转写在这段使用了自动编号。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:51:00–00:56:52 后门、密码标准与市场救助 本段要点 几个话题交错出现，包括 ai 竞争的紧迫感、长期存在的软件后门，以及白宫介入时市场是否濒临停摆。 chamath palihapitiya： 他反对把技术进步直接等同于某国必然领先，举了必须有领域知识、还要在现实里做验证的问题。录到加密话题时，他判断有些依赖密码学的系统早就存在后门，并认为市场正逐渐意识到风险。 jason calacanis： 他追问靠后门取得信息与攻破密码标准是否是同一种事情。谈回复职时，几个人用雷曼式周末、信用额度被收回以及金融危机期间的政府干预，说明他们为什么认为当时的股市反弹包含解除恐慌的成分。" style="--index: 7">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">07</span>
+                    <span class="timeline-meta">00:51:00–00:56:52</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>后门、密码标准与市场救助</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　几个话题交错出现，包括 AI 竞争的紧迫感、长期存在的软件后门，以及白宫介入时市场是否濒临停摆。</p>
+<p><strong>Chamath Palihapitiya：</strong> 他反对把技术进步直接等同于某国必然领先，举了必须有领域知识、还要在现实里做验证的问题。录到加密话题时，他判断有些依赖密码学的系统早就存在后门，并认为市场正逐渐意识到风险。</p>
+<p><strong>Jason Calacanis：</strong> 他追问靠后门取得信息与攻破密码标准是否是同一种事情。谈回复职时，几个人用雷曼式周末、信用额度被收回以及金融危机期间的政府干预，说明他们为什么认为当时的股市反弹包含解除恐慌的成分。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:56:52–01:06:43 ai 数学进展与加密风险之间有多远 本段要点 节目从算法复杂度讲起，随后把公开研究与未发表的破解传闻放在一起讨论。 david friedberg： 杰森点名请他解释。数学命题和算法可以在计算机里反复尝试、检查，省去等待物理实验的环节。如果找到步骤随规模增长更慢的算法，原本需要天量算力的问题就可能变得可做。接下来的发言举了 3-sat、黎曼猜想、矩阵乘法和快速傅里叶变换等例子。 节目讨论： 嘉宾提到黎曼猜想证明的篇幅和理解难度，也说到矩阵乘法指数 9/4。随后话题转向快速因数分解传闻和针对后量子方案的理论研究。发言者强调，节目当时没有看到公开结果表明 ai 已经攻破互联网在用的现代密码标准。「星系规模」指讨论里的资源需求，实际能否用来破解是另一个问题。" style="--index: 8">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">08</span>
+                    <span class="timeline-meta">00:56:52–01:06:43</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>AI 数学进展与加密风险之间有多远</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　节目从算法复杂度讲起，随后把公开研究与未发表的破解传闻放在一起讨论。</p>
+<p><strong>David Friedberg：</strong> 杰森点名请他解释。数学命题和算法可以在计算机里反复尝试、检查，省去等待物理实验的环节。如果找到步骤随规模增长更慢的算法，原本需要天量算力的问题就可能变得可做。接下来的发言举了 3-SAT、黎曼猜想、矩阵乘法和快速傅里叶变换等例子。</p>
+<p><strong>节目讨论：</strong> 嘉宾提到黎曼猜想证明的篇幅和理解难度，也说到矩阵乘法指数 9/4。随后话题转向快速因数分解传闻和针对后量子方案的理论研究。发言者强调，节目当时没有看到公开结果表明 AI 已经攻破互联网在用的现代密码标准。「星系规模」指讨论里的资源需求，实际能否用来破解是另一个问题。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:06:43–01:18:40 透明度、隐私与 p 是否等于 np 本段要点 主持人设想持续更新的软件，以及加密能力变弱后会失去什么。 节目讨论： 一种设想是由 ai 持续更新软件、存储和网络基础设施，让安全成为软件日常运作的一部分。话题随后转向韩炳哲的《透明社会》：信息更容易流通可以削弱少数人的信息优势，也可能让个人更难保有独处、试错和思考的空间。有人认为普通人不需要掩藏太多东西，也有人把隐私空间本身看作有价值。 jason calacanis： 嘉宾用「给出一个答案后我能很快核对」来解释 p 与 np 的直观区别。节目提到复杂度理论学者 scott aaronson 对近期研究的评论。克雷数学研究所的正式定义中，np 指非确定性多项式时间，经典的 p 与 np 问题问的是，能在多项式时间验证答案的判定问题，是否都能在多项式时间求解。" style="--index: 9">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">09</span>
+                    <span class="timeline-meta">01:06:43–01:18:40</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>透明度、隐私与 P 是否等于 NP</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　主持人设想持续更新的软件，以及加密能力变弱后会失去什么。</p>
+<p><strong>节目讨论：</strong> 一种设想是由 AI 持续更新软件、存储和网络基础设施，让安全成为软件日常运作的一部分。话题随后转向韩炳哲的《透明社会》：信息更容易流通可以削弱少数人的信息优势，也可能让个人更难保有独处、试错和思考的空间。有人认为普通人不需要掩藏太多东西，也有人把隐私空间本身看作有价值。</p>
+<p><strong>Jason Calacanis：</strong> 嘉宾用「给出一个答案后我能很快核对」来解释 P 与 NP 的直观区别。节目提到复杂度理论学者 Scott Aaronson 对近期研究的评论。克雷数学研究所的正式定义中，NP 指非确定性多项式时间，经典的 P 与 NP 问题问的是，能在多项式时间验证答案的判定问题，是否都能在多项式时间求解。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:18:40–01:26:40 从确权说到比特币 本段要点 讨论从账户和产权落到算力成本，最后用比特币举例。 节目讨论： 主持人用 atm、银行转账和房产登记举例。若数字系统的可信性下降，如何证明一笔钱是自己的，或者一份产权记录没有被动过？讨论中的两种路径是依靠更强的自动修复守住数字系统，或重新引入更多线下和人工流程。 节目讨论： 他们也谈到廉价软件和自动化带来的供给增长。杰森拿免费公开课举例，认为资源变多也解决不了学习动机的问题。随后嘉宾谈到人类亲手提供的服务、彼此陪伴和现场体验可能得到更高溢价。 jason calacanis： 节目用一张计算成本长期下降的图谈安全风险，随后他问比特币会不会归零。嘉宾对比特币密码机制遭到挑战的概率给出个人判断，并把近期价格行为解读为投资者正在计入风险。01:25:29 处为正式告别，其后是片尾剪辑。" style="--index: 10">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">10</span>
+                    <span class="timeline-meta">01:18:40–01:26:40</span>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>从确权说到比特币</h3>
+                    <div class="section-content"><p><strong>本段要点</strong>　讨论从账户和产权落到算力成本，最后用比特币举例。</p>
+<p><strong>节目讨论：</strong> 主持人用 ATM、银行转账和房产登记举例。若数字系统的可信性下降，如何证明一笔钱是自己的，或者一份产权记录没有被动过？讨论中的两种路径是依靠更强的自动修复守住数字系统，或重新引入更多线下和人工流程。</p>
+<p><strong>节目讨论：</strong> 他们也谈到廉价软件和自动化带来的供给增长。杰森拿免费公开课举例，认为资源变多也解决不了学习动机的问题。随后嘉宾谈到人类亲手提供的服务、彼此陪伴和现场体验可能得到更高溢价。</p>
+<p><strong>Jason Calacanis：</strong> 节目用一张计算成本长期下降的图谈安全风险，随后他问比特币会不会归零。嘉宾对比特币密码机制遭到挑战的概率给出个人判断，并把近期价格行为解读为投资者正在计入风险。01:25:29 处为正式告别，其后是片尾剪辑。</p></div>
+                  </div>
+                </article></div>
+            <p class="empty search-empty" data-search-empty hidden>没有匹配的时间线段落。</p>
+          </section>
+
+          <section id="speakers">
+            <div class="section-head">
+              <h2>人物观点对照</h2>
+              <p>比较嘉宾立场</p>
+            </div>
+            <div class="speaker-grid"><article class="speaker-card" style="--index: 1">
+                  <p class="speaker-kicker">嘉宾 01</p>
+                  <h3>Jason Calacanis</h3>
+                  <div><p>以产业竞争、投资和市场影响为主线提问。他关注黄仁勋在英伟达生态中的作用、美国的数据中心供给和加密受到冲击后产权如何确认。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 2">
+                  <p class="speaker-kicker">嘉宾 02</p>
+                  <h3>Chamath Palihapitiya</h3>
+                  <div><p>从巴菲特身上看到能力圈与热爱的价值。在英伟达议题中，他重视信用利差和供应链备选计划。谈到加密，他倾向于提前把系统已有弱点纳入风险判断。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 3">
+                  <p class="speaker-kicker">嘉宾 03</p>
+                  <h3>David Sacks</h3>
+                  <div><p>强调巴菲特投资的耐久性和与芒格合作带来的转变。谈黄仁勋时，他主张把芯片走私调查和针对私人关系的情报指控分别核实，并认为英伟达的稳定关系到美国的产业优势。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 4">
+                  <p class="speaker-kicker">嘉宾 04</p>
+                  <h3>David Friedberg</h3>
+                  <div><p>关注 AI 产业与国家权力的关系。他以商业创新的分散性回应曼哈顿计划类比，并从算法复杂度解释为什么 AI 辅助研究会引发对密码学的关注。</p></div>
+                </article></div>
+          </section>
+
+          <section id="quotes">
+            <div class="section-head">
+              <h2>值得引用的原话</h2>
+              <p>保留关键表达</p>
+            </div>
+            <div class="panel"><ul>
+<li>00:04:24 · Jason Calacanis · “This is what he referred to as the circle of competence, right?” / 「这就是他说的能力圈，对吧？」</li>
+<li>00:09:56 · Jason Calacanis 转述股东信 · “Our favorite holding period is forever.” / 「我们最喜欢的持有期限是永远。」</li>
+<li>00:51:58–00:52:16 · Chamath Palihapitiya · “I think cryptography is already broken.” / 「我认为密码学已经被破解了。」这是他随后以长期存在的后门解释的判断。</li>
+<li>01:14:11 · Jason Calacanis · “The flip side of the coin, however, is that you lose privacy.” / 「然而，这枚硬币的另一面是，你失去了隐私。」</li>
+<li>01:23:01 · Jason Calacanis · “What&#x27;s truly human becomes more valuable.” / 「真正属于人的东西会变得更有价值。」</li>
+</ul></div>
+          </section>
+        <section id="sources">
+  <div class="section-head"><h2>资料来源</h2></div>
+  <div class="panel"><ul><li><a href="https://www.youtube.com/watch?v=JxMjFeuXS3w" target="_blank" rel="noopener">All-In 第 299 期视频</a> · <a href="https://podcasts.happyscribe.com/all-in-with-chamath-jason-sacks-friedberg/jensen-grilled-nvidia-under-fire-encryption-panic-warren-buffett-s-legacy" target="_blank" rel="noopener">HappyScribe 时间戳转写</a> · <a href="https://podcasts.whipscribe.com/all-in-with-chamath-jason-sacks-friedberg/jensen-grilled-nvidia-under-fire-encryption-panic-warren-buffetts-legacy" target="_blank" rel="noopener">WhipScribe 转写</a></li>
+<li><a href="https://www.berkshirehathaway.com/letters/2014ltr.pdf#page=23" target="_blank" rel="noopener">伯克希尔·哈撒韦 2014 年股东信</a></li>
+<li><a href="https://www.wsj.com/politics/national-security/no-evidence-china-orchestrated-jensen-huangs-affair-officials-brief-congress-00228bb7" target="_blank" rel="noopener">《华尔街日报》关于情报官员向国会简报的报道</a></li>
+<li><a href="https://www.claymath.org/millennium/p-vs-np/" target="_blank" rel="noopener">克雷数学研究所 P 与 NP 问题</a> · <a href="https://scottaaronson.blog/?p=10379" target="_blank" rel="noopener">Scott Aaronson 对相关数学研究的评论</a></li></ul></div>
+</section>
+
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const progress = document.querySelector("[data-progress]");
+    const searchBox = document.querySelector("[data-search-box]");
+    const topButton = document.querySelector("[data-scroll-top]");
+    const cards = Array.from(document.querySelectorAll("[data-timeline-card]"));
+    const searchEmpty = document.querySelector("[data-search-empty]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+      if (progress) {
+        progress.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+      }
+    }
+
+    function applySearch() {
+      const query = searchBox.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const text = card.getAttribute("data-search") || "";
+        const isVisible = !query || text.includes(query);
+        card.hidden = !isVisible;
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+      if (searchEmpty) {
+        searchEmpty.hidden = !query || visibleCount > 0;
+      }
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    if (searchBox) {
+      searchBox.addEventListener("input", applySearch);
+    }
+    if (topButton) {
+      topButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+        });
+      });
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
