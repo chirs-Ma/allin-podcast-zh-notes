@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All-In 第 300 期｜谁能决定你用什么 AI？从开源模型之争到加息与衰退风险 - 中文播客可视化笔记</title>
+  <style>
+    :root {
+      --bg: oklch(0.974 0.006 238);
+      --paper: oklch(0.991 0.003 238);
+      --paper-soft: oklch(0.955 0.007 238);
+      --ink: oklch(0.205 0.018 246);
+      --muted: oklch(0.49 0.018 246);
+      --faint: oklch(0.63 0.014 246);
+      --line: oklch(0.875 0.009 238);
+      --line-strong: oklch(0.74 0.014 238);
+      --accent: oklch(0.43 0.064 164);
+      --accent-soft: oklch(0.94 0.024 164);
+      --accent-wash: oklch(0.973 0.012 164);
+      --quote: oklch(0.965 0.010 92);
+      --shadow: 0 24px 54px color-mix(in oklch, var(--ink) 8%, transparent);
+      --radius: 8px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 0;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, color-mix(in oklch, var(--line) 28%, transparent) 1px, transparent 1px) 0 0 / 92px 92px,
+        var(--bg);
+      font-family: "Geist", "Satoshi", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.78;
+      text-rendering: optimizeLegibility;
+    }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: color .22s var(--ease), background-color .22s var(--ease), border-color .22s var(--ease), transform .22s var(--ease);
+    }
+    [hidden] { display: none !important; }
+    .progress {
+      position: fixed;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+    }
+    .quick-actions {
+      position: fixed;
+      right: max(18px, calc((100vw - 1200px) / 2));
+      bottom: 24px;
+      z-index: 3;
+      display: grid;
+      gap: 7px;
+    }
+    .quick-action {
+      display: inline-grid;
+      grid-template-columns: 16px auto;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-width: 74px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 92%, transparent);
+      box-shadow: 0 12px 28px color-mix(in oklch, var(--ink) 7%, transparent);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1.2;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .quick-action:hover, .quick-action:focus-visible {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--accent-wash);
+      color: var(--accent);
+      transform: translate3d(0, -1px, 0);
+    }
+    .quick-action:active { transform: translate3d(0, 1px, 0) scale(.99); }
+    .page {
+      width: min(1760px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: 0 0 104px;
+    }
+    .article { min-width: 0; }
+    .hero {
+      max-width: none;
+      margin-left: min(7vw, 140px);
+      padding: 72px 0 58px;
+    }
+    .eyebrow {
+      margin: 0 0 18px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: none;
+      margin: 0 0 28px;
+      font-size: clamp(38px, 3vw, 52px);
+      font-weight: 760;
+      line-height: 1.08;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .meta a { font-weight: 650; }
+    .meta-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 720px;
+      margin: 34px 0 28px;
+      border-top: 1px solid var(--line-strong);
+      padding-top: 16px;
+    }
+    .meta-pill {
+      display: grid;
+      gap: 2px;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .meta-pill b {
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 18px;
+      font-weight: 680;
+      line-height: 1;
+    }
+    .summary {
+      width: 100%;
+      max-width: 760px;
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: color-mix(in oklch, var(--paper) 88%, var(--accent-soft));
+      box-shadow: var(--shadow);
+    }
+    .summary p {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.72;
+    }
+    h1, .summary, .takeaway p, .timeline-card h3, .section-content, .speaker-card, .panel {
+      overflow-wrap: anywhere;
+    }
+    .content-shell {
+      display: grid;
+      grid-template-columns: minmax(170px, 212px) minmax(0, 820px);
+      gap: clamp(36px, 7vw, 88px);
+      align-items: start;
+      border-top: 1px solid var(--line);
+      padding-top: 40px;
+    }
+    .sidebar {
+      position: sticky;
+      top: 28px;
+      align-self: start;
+      padding-top: 4px;
+    }
+    .toc {
+      border-top: 1px solid var(--ink);
+      padding-top: 16px;
+    }
+    .toc-title {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: grid; gap: 2px; }
+    .nav-links a {
+      display: block;
+      padding: 8px 0;
+      border-bottom: 1px solid color-mix(in oklch, var(--line) 72%, transparent);
+      color: var(--ink);
+      font-size: 14px;
+      line-height: 1.35;
+      text-decoration: none;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible {
+      outline: none;
+      color: var(--accent);
+      transform: translate3d(2px, 0, 0);
+    }
+    .search {
+      display: grid;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .search span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 720;
+    }
+    .search input {
+      width: 100%;
+      min-height: 40px;
+      padding: 8px 10px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      font: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color .22s var(--ease), box-shadow .22s var(--ease), transform .22s var(--ease);
+    }
+    .search input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in oklch, var(--accent) 14%, transparent);
+    }
+    .content-flow { min-width: 0; }
+    section { margin: 0 0 78px; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--ink);
+      padding-top: 18px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 740;
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-align: right;
+    }
+    .takeaway-list {
+      display: grid;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      list-style: none;
+    }
+    .takeaway {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .takeaway span {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 720;
+      line-height: 1.65;
+    }
+    .takeaway p {
+      margin: 0;
+      max-width: 70ch;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .timeline {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line-strong);
+    }
+    .timeline-card {
+      display: grid;
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: 32px;
+      padding: 34px 0 40px;
+      border-bottom: 1px solid var(--line);
+    }
+    .timeline-heading {
+      position: sticky;
+      top: 30px;
+      align-self: start;
+      display: grid;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .timeline-index {
+      color: var(--faint);
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 720;
+      line-height: 1;
+    }
+    .timeline-meta {
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 720;
+      line-height: 1.45;
+    }
+    .timeline-card h3 {
+      max-width: 24ch;
+      margin: 0 0 18px;
+      font-size: 27px;
+      font-weight: 730;
+      line-height: 1.22;
+      letter-spacing: 0;
+    }
+    .section-content {
+      color: color-mix(in oklch, var(--ink) 88%, var(--muted));
+      font-size: 16px;
+    }
+    .section-content p {
+      max-width: 72ch;
+      margin: 0 0 1.05em;
+    }
+    .section-content p strong:first-child {
+      color: var(--ink);
+      font-weight: 760;
+    }
+    .section-content h4 {
+      margin: 26px 0 10px;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 760;
+      line-height: 1.35;
+    }
+    .section-content ul, .section-content ol, .panel ul, .panel ol, .speaker-card ul, .speaker-card ol {
+      margin: .75em 0 1em;
+      padding-left: 1.25em;
+    }
+    .section-content li, .panel li, .speaker-card li { margin: 6px 0; }
+    .speaker-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .88fr);
+      gap: 26px 42px;
+      border-top: 1px solid var(--line);
+    }
+    .speaker-card {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--line);
+    }
+    .speaker-card:nth-child(even) { margin-top: 22px; }
+    .speaker-kicker {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 720;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .speaker-card h3 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      font-weight: 730;
+      line-height: 1.25;
+    }
+    .speaker-card p, .panel p {
+      max-width: 68ch;
+      margin-top: 0;
+    }
+    .panel {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    blockquote {
+      margin: 18px 0;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--quote);
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: color-mix(in oklch, var(--accent) 10%, var(--paper));
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: .92em;
+    }
+    hr {
+      height: 1px;
+      margin: 26px 0;
+      border: 0;
+      background: var(--line);
+    }
+    .empty {
+      margin: 0;
+      padding: 16px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: color-mix(in oklch, var(--paper-soft) 70%, transparent);
+    }
+    .search-empty { margin-top: 16px; }
+    .muted { color: var(--muted); }
+    @keyframes rise-in {
+      from { opacity: 1; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    .hero > *, .takeaway, .timeline-card, .speaker-card, .panel {
+      animation: rise-in .55s var(--ease) both;
+    }
+    .hero > *:nth-child(2) { animation-delay: .04s; }
+    .hero > *:nth-child(3) { animation-delay: .08s; }
+    .hero > *:nth-child(4) { animation-delay: .12s; }
+    .hero > *:nth-child(5) { animation-delay: .16s; }
+    .takeaway, .timeline-card, .speaker-card {
+      animation-delay: calc(var(--index, 1) * 38ms);
+    }
+    @media (max-width: 1120px) {
+      .hero { margin-left: 0; }
+      .content-shell {
+        grid-template-columns: minmax(154px, 190px) minmax(0, 1fr);
+        gap: 36px;
+      }
+      h1 { font-size: 44px; }
+    }
+    @media (min-width: 1500px) {
+      h1 {
+        width: max-content;
+        max-width: 100%;
+        white-space: nowrap;
+        font-size: clamp(36px, 2.05vw, 42px);
+      }
+    }
+    @media (max-width: 780px) {
+      body { background: var(--bg); }
+      .page { width: min(1180px, calc(100% - 28px)); padding-bottom: 86px; }
+      .hero { padding: 46px 0 36px; }
+      .eyebrow { margin-bottom: 14px; }
+      h1 {
+        max-width: none;
+        font-size: 30px;
+        line-height: 1.14;
+        word-break: normal;
+      }
+      .summary, .summary p, .takeaway p, .section-content, .speaker-card, .panel {
+        max-width: 100%;
+        word-break: break-word;
+      }
+      .meta-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+      .summary { padding: 20px; }
+      .summary p { font-size: 17px; }
+      .content-shell { display: block; padding-top: 28px; }
+      .sidebar { position: static; padding-top: 0; margin-bottom: 42px; }
+      .toc { border-top-color: var(--line-strong); }
+      .nav-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; }
+      section { margin-bottom: 58px; }
+      .section-head { display: block; margin-bottom: 16px; }
+      .section-head h2 { font-size: 24px; }
+      .section-head p { margin-top: 6px; text-align: left; }
+      .takeaway { grid-template-columns: 42px minmax(0, 1fr); gap: 12px; }
+      .timeline-card { display: block; padding: 28px 0 32px; }
+      .timeline-heading { position: static; display: flex; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+      .timeline-card h3 { max-width: none; font-size: 23px; }
+      .speaker-grid { display: block; }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+      .quick-actions {
+        right: 12px;
+        bottom: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .quick-action {
+        min-width: 66px;
+        min-height: 38px;
+        padding: 7px 9px;
+        font-size: 13px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 1ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 1ms !important;
+      }
+      .speaker-card:nth-child(even) { margin-top: 0; }
+    }
+    @media print {
+      body { background: var(--paper); }
+      .sidebar, .progress, .quick-actions { display: none; }
+      .page { display: block; width: auto; padding-bottom: 0; }
+      .hero { margin-left: 0; padding: 0 0 28px; }
+      .content-shell { display: block; border-top: 0; padding-top: 0; }
+      .summary { box-shadow: none; }
+      .timeline-card, .speaker-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress" data-progress></div>
+  <div class="quick-actions" aria-label="快捷操作">
+    <a class="quick-action" href="transcript.visual.html" aria-label="查看中英逐段稿">
+      <span aria-hidden="true">←</span>
+      <span>全文</span>
+    </a>
+    <button class="quick-action" type="button" data-scroll-top aria-label="回到顶部">
+      <span aria-hidden="true">↑</span>
+      <span>顶部</span>
+    </button>
+  </div>
+  <div class="page">
+    <main class="article">
+      <header class="hero">
+        <p class="eyebrow">All-In Podcast 中文精读</p>
+        <h1>All-In 第 300 期｜谁能决定你用什么 AI？从开源模型之争到加息与衰退风险</h1>
+        <div class="meta">
+          <span>生成时间：2026-12-14 10:55</span>
+          <span>来源：<a href="https://www.youtube.com/watch?v=6wnC6cTiHW0" target="_blank" rel="noopener">YouTube</a> · <a href="transcript.visual.html">逐段全文</a></span>
+        </div>
+        <div class="meta-strip"><span class="meta-pill"><b>12 分钟</b>阅读时长</span>
+<span class="meta-pill"><b>10</b>核心要点</span>
+<span class="meta-pill"><b>15</b>时间线</span>
+<span class="meta-pill"><b>4</b>人物</span></div>
+        <div class="summary" aria-label="一句话摘要"><p>一家公司能不能在自己的机器上跑自己选的模型？四位主持人从一张用量图聊到华盛顿的监管提案，最后把问题落在两笔账上，企业能省下多少推理成本，又要付多高的利息才能建成数据中心。</p></div>
+      </header>
+
+      <div class="content-shell">
+        <aside class="sidebar">
+          <nav class="toc" aria-label="页面导航">
+            <p class="toc-title">阅读导航</p>
+            <div class="nav-links">
+              <a href="#takeaways">核心要点</a>
+              <a href="#timeline">分段整理</a>
+              <a href="#speakers">人物观点</a>
+              <a href="#quotes">双语引语</a>
+            </div>
+            <label class="search">
+              <span>搜索时间线</span>
+              <input data-search-box type="search" placeholder="关键词" aria-label="搜索时间线">
+            </label>
+          </nav>
+        </aside>
+
+        <div class="content-flow">
+          <section id="takeaways">
+            <div class="section-head">
+              <h2>核心要点</h2>
+              <p>快速扫读本集主线</p>
+            </div>
+            <ol class="takeaway-list"><li class="takeaway" style="--index: 1"><span>01</span><p>据杰森介绍，OpenRouter 上开放权重模型的 token 用量占比从约 20% 升到约 80%，支出占比则从约 8% 增至 29%。自建机器上的调用通常不经过这家平台。</p></li>
+<li class="takeaway" style="--index: 2"><span>02</span><p>杰森把约 1.5 万名申请者的资料放在本地分析。弗里德伯格的团队把代码生成和前沿任务交给不同的模型，称当月在 Anthropic 的开支比上月少了三四成。</p></li>
+<li class="takeaway" style="--index: 3"><span>03</span><p>查马斯说，企业软件迁移常常难在改流程。用客户自己的代码做评测后，他的团队能在已优化的通用路由方案上再省 70% 至 80% 的成本。</p></li>
+<li class="takeaway" style="--index: 4"><span>04</span><p>萨克斯看重在本地运行模型的自由。供应商若悄悄降低服务能力，用户很难知道究竟是模型答不好，还是自己拿不到完整能力。</p></li>
+<li class="takeaway" style="--index: 5"><span>05</span><p>查马斯接受轻量身份核验和事后审计。杰森和萨克斯担心，登记可能逐渐变成审批，最终让企业难以使用开放模型。</p></li>
+<li class="takeaway" style="--index: 6"><span>06</span><p>杰森介绍的 SAFE AI 法案和萨克斯批评的 Anthropic 方案采用不同的训练计算量和资金门槛。争议焦点是哪些开发者需要承担合规成本。</p></li>
+<li class="takeaway" style="--index: 7"><span>07</span><p>萨克斯指控 Anthropic 影响监管规则以巩固市场地位。他也读出了达里奥的反驳，后者称所支持的规定主要约束前沿公司。</p></li>
+<li class="takeaway" style="--index: 8"><span>08</span><p>如果闭源服务拒绝处理紧急安全任务，企业还有什么选择？查马斯认为，单是保留替代方案，就足以让银行等大客户为开放模型游说。</p></li>
+<li class="takeaway" style="--index: 9"><span>09</span><p>据查马斯读出的证词，英伟达拟为区域云服务商提供整套系统，并在使用期内保留所有权。主持人讨论了能否由设备供应商承担追踪责任。</p></li>
+<li class="takeaway" style="--index: 10"><span>10</span><p>节目最后讨论两条可能拖慢投资的路径。利率上升会抬高 AI 项目的融资成本，芯片贸易摩擦则可能波及美国制造业所需的稀土供应。</p></li></ol>
+          </section>
+
+          <section id="timeline">
+            <div class="section-head">
+              <h2>分段详细整理</h2>
+              <p>按时间线阅读上下文</p>
+            </div>
+            <div class="timeline" data-timeline><article class="timeline-card" data-timeline-card data-search="00:00:00–00:04:07 第 300 期，谁该上《时代》封面 本段核心内容： 达里奥·阿莫代伊当选年度人物，几位主持人争论谁对这一年的科技行业影响最大。 详细中文整理： 杰森： 第 300 期了，我们终于走到了这儿。把封面打出来。恭喜达里奥，也恭喜萨克斯，你只花了五年就把他送上了《时代》封面。 嘉宾： 评年度人物，关键在于谁对这一年的影响最大。就算你不认同达里奥，也得承认他在 ai 行业和华盛顿的影响力。 杰森： 我也可以替黄仁勋争一争。不过，查马斯的答案我已经知道了，他会选自己。" style="--index: 1">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">01</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=0s">00:00:00–00:04:07</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>第 300 期，谁该上《时代》封面</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>达里奥·阿莫代伊当选年度人物，几位主持人争论谁对这一年的科技行业影响最大。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>杰森：</strong> 第 300 期了，我们终于走到了这儿。把封面打出来。恭喜达里奥，也恭喜萨克斯，你只花了五年就把他送上了《时代》封面。</p>
+<p><strong>嘉宾：</strong> 评年度人物，关键在于谁对这一年的影响最大。就算你不认同达里奥，也得承认他在 AI 行业和华盛顿的影响力。</p>
+<p><strong>杰森：</strong> 我也可以替黄仁勋争一争。不过，查马斯的答案我已经知道了，他会选自己。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:04:07–00:08:27 用了八成的 token，为什么只花了不到三成的钱 本段核心内容： 杰森用 openrouter 观察开发者的选型变化。平台之外，还有无法从这张图里直接看见的本地调用。 背景解释与关键术语： 开放权重指用户可以取得模型参数，在许可范围内部署和运行。节目里几位主持人经常把这类模型统称为开源。权重可下载，并不保证训练代码和训练数据也全部公开。 详细中文整理： 杰森： openrouter 能把请求分给不同厂商。2025 年初，平台每消耗 100 个 token，大约 80 个流向 claude、chatgpt 这样的闭源模型，20 个流向开放模型。现在比例倒过来了。deepseek、kimi、qwen、minimax、glm 都在其中。按花出去的钱看，开放模型的份额在过去一年从约 8% 升到 29%。 杰森： 还有一批我叫作“暗 token”的用量。比如今年我们把大约 1.5 万名融资申请者的资料从 claude 搬到了自己的 mac studio 上，用本地模型分析。平台怎么知道我们跑了多少？ 弗里德伯格： 我们这周刚复盘，付给 anthropic 的钱环比少了三四成。办公室里放了一台机器，能处理不少代码生成任务，也会用 google cloud。前沿工作还在用 anthropic，越来越多地用 gemini。团队想再买一整柜设备，预算会上我已经说不行了。 弗里德伯格： 我猜很多企业最后会自己搭一套工具，按工作类型挑模型。我们现在的限制之一是本地机器的算力。" style="--index: 2">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">02</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=247s">00:04:07–00:08:27</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>用了八成的 token，为什么只花了不到三成的钱</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>杰森用 OpenRouter 观察开发者的选型变化。平台之外，还有无法从这张图里直接看见的本地调用。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<p>开放权重指用户可以取得模型参数，在许可范围内部署和运行。节目里几位主持人经常把这类模型统称为开源。权重可下载，并不保证训练代码和训练数据也全部公开。</p>
+<h4>详细中文整理</h4>
+<p><strong>杰森：</strong> OpenRouter 能把请求分给不同厂商。2025 年初，平台每消耗 100 个 token，大约 80 个流向 Claude、ChatGPT 这样的闭源模型，20 个流向开放模型。现在比例倒过来了。DeepSeek、Kimi、Qwen、MiniMax、GLM 都在其中。按花出去的钱看，开放模型的份额在过去一年从约 8% 升到 29%。</p>
+<p><strong>杰森：</strong> 还有一批我叫作“暗 token”的用量。比如今年我们把大约 1.5 万名融资申请者的资料从 Claude 搬到了自己的 Mac Studio 上，用本地模型分析。平台怎么知道我们跑了多少？</p>
+<p><strong>弗里德伯格：</strong> 我们这周刚复盘，付给 Anthropic 的钱环比少了三四成。办公室里放了一台机器，能处理不少代码生成任务，也会用 Google Cloud。前沿工作还在用 Anthropic，越来越多地用 Gemini。团队想再买一整柜设备，预算会上我已经说不行了。</p>
+<p><strong>弗里德伯格：</strong> 我猜很多企业最后会自己搭一套工具，按工作类型挑模型。我们现在的限制之一是本地机器的算力。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:08:27–00:12:21 给一家电信公司改系统，要用最贵的模型吗 本段核心内容： 查马斯把模型选择拆成两步，先用公司自己的代码测效果，再把任务交给能胜任且更便宜的模型。 详细中文整理： 杰森： 你们帮企业把老软件迁到现代系统上。那些之前对开源感兴趣的客户，现在用起来了吗？ 查马斯： 合作的很多《财富》500 强企业已经用得很积极。证明黎曼猜想或探索蛋白质折叠，用最好的前沿模型有道理。改造电信公司的整套系统也很复杂，可难点往往在流程、变更管理和具体执行。很多任务用价格只有十分之一的模型就能做。 查马斯： 我们让智能体读遍客户的代码仓库。每家公司的写法和运行方式不同，所以要为它单独设计评测。用评测结果动态分配任务，即便客户原本用的通用路由已经优化过，我们观察到还能省 70% 至 80%。我更想看图里花在开放模型上的钱占多少，明年我猜会过半。 杰森： 对，涨到了原来的三倍半，大概两成左右。 杰森在这里口头说了“两成左右”，前面读图时报的是 29%。两处说法均保留，统计范围限于他引用的平台。" style="--index: 3">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">03</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=507s">00:08:27–00:12:21</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>给一家电信公司改系统，要用最贵的模型吗</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>查马斯把模型选择拆成两步，先用公司自己的代码测效果，再把任务交给能胜任且更便宜的模型。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>杰森：</strong> 你们帮企业把老软件迁到现代系统上。那些之前对开源感兴趣的客户，现在用起来了吗？</p>
+<p><strong>查马斯：</strong> 合作的很多《财富》500 强企业已经用得很积极。证明黎曼猜想或探索蛋白质折叠，用最好的前沿模型有道理。改造电信公司的整套系统也很复杂，可难点往往在流程、变更管理和具体执行。很多任务用价格只有十分之一的模型就能做。</p>
+<p><strong>查马斯：</strong> 我们让智能体读遍客户的代码仓库。每家公司的写法和运行方式不同，所以要为它单独设计评测。用评测结果动态分配任务，即便客户原本用的通用路由已经优化过，我们观察到还能省 70% 至 80%。我更想看图里花在开放模型上的钱占多少，明年我猜会过半。</p>
+<p><strong>杰森：</strong> 对，涨到了原来的三倍半，大概两成左右。</p>
+<p>杰森在这里口头说了“两成左右”，前面读图时报的是 29%。两处说法均保留，统计范围限于他引用的平台。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:12:21–00:16:45 萨克斯更担心的风险叫 p-orwell 本段核心内容： 同一个问题得到质量很差的回答，用户能不能知道供应商有没有限制模型的能力？ 详细中文整理： 萨克斯： 成本、控制权、定制都有好处。我支持开源最根本的理由是软件自由。我可以在自己的硬件上运行模型，把数据留在自己手里。否则几家公司就能决定我能用哪些能力，甚至能在不告诉我的情况下把能力调低。 杰森： 科技圈爱谈 p-doom，也就是 ai 带来毁灭性后果的概率。你说的是 p-orwell？ 萨克斯： 对，我担心的是权力集中以后，监控、审查和信息偏向变得无处不在。我自己给这个风险估到九成。每个模型都带着一套价值判断，如果最后只剩一两家，用户就没得选了。 杰森： 用户希望软件按要求工作。早期 gemini 的图像生成、早期 chatgpt 过分迎合人的表现，都说明开发者未必能事先想到后果。好在收到反馈后，厂商还改得动。" style="--index: 4">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">04</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=741s">00:12:21–00:16:45</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>萨克斯更担心的风险叫 P-Orwell</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>同一个问题得到质量很差的回答，用户能不能知道供应商有没有限制模型的能力？</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 成本、控制权、定制都有好处。我支持开源最根本的理由是软件自由。我可以在自己的硬件上运行模型，把数据留在自己手里。否则几家公司就能决定我能用哪些能力，甚至能在不告诉我的情况下把能力调低。</p>
+<p><strong>杰森：</strong> 科技圈爱谈 P-Doom，也就是 AI 带来毁灭性后果的概率。你说的是 P-Orwell？</p>
+<p><strong>萨克斯：</strong> 对，我担心的是权力集中以后，监控、审查和信息偏向变得无处不在。我自己给这个风险估到九成。每个模型都带着一套价值判断，如果最后只剩一两家，用户就没得选了。</p>
+<p><strong>杰森：</strong> 用户希望软件按要求工作。早期 Gemini 的图像生成、早期 ChatGPT 过分迎合人的表现，都说明开发者未必能事先想到后果。好在收到反馈后，厂商还改得动。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:16:45–00:22:10 登记下载者，还是约束开发者 本段核心内容： trace 讨论谁在获取某些工具，safe ai 涉及模型开发的计算量、资金、监督和处罚。以下门槛均为节目对提案的转述。 详细中文整理： 杰森： 达里奥在《pacing the frontier》第二篇中提出政府测试、限制前沿研究的算力投入，以及让 ai 参与改进自身前等待 60 或 90 天。微软总裁布拉德·史密斯也提出了五点主张。 杰森： 按我读到的 trace 提案，hugging face、github 等平台要登记上传或下载特定模型、智能体或工具的人。我担心这会压缩开放模型的空间。 查马斯： 为什么核验客户身份就会扼杀开源？我不这么看。 杰森： 再看 safe ai。模型的训练计算量达到 10²⁶ 次浮点运算，或通过政府将制定的能力测试，再看过去一年训练支出是否达到 1 亿美元，或修改现有前沿模型的支出是否达到 1000 万美元。按违规程度，每天的罚款可能从 10 万到 1000 万美元。连逾期交文件和故意隐瞒信息，都有对应责任。 查马斯： 银行开户也要核验身份。我可以接受轻量的 kyc，也就是了解客户身份，再配合审计记录，出事后像查飞机黑匣子那样还原经过。真正让我担心的是写规则的人能不能说清，什么算自动化研发，怎样判断递归自我改进已经发生？" style="--index: 5">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">05</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=1005s">00:16:45–00:22:10</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>登记下载者，还是约束开发者</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>TRACE 讨论谁在获取某些工具，SAFE AI 涉及模型开发的计算量、资金、监督和处罚。以下门槛均为节目对提案的转述。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>杰森：</strong> 达里奥在《Pacing the Frontier》第二篇中提出政府测试、限制前沿研究的算力投入，以及让 AI 参与改进自身前等待 60 或 90 天。微软总裁布拉德·史密斯也提出了五点主张。</p>
+<p><strong>杰森：</strong> 按我读到的 TRACE 提案，Hugging Face、GitHub 等平台要登记上传或下载特定模型、智能体或工具的人。我担心这会压缩开放模型的空间。</p>
+<p><strong>查马斯：</strong> 为什么核验客户身份就会扼杀开源？我不这么看。</p>
+<p><strong>杰森：</strong> 再看 SAFE AI。模型的训练计算量达到 10²⁶ 次浮点运算，或通过政府将制定的能力测试，再看过去一年训练支出是否达到 1 亿美元，或修改现有前沿模型的支出是否达到 1000 万美元。按违规程度，每天的罚款可能从 10 万到 1000 万美元。连逾期交文件和故意隐瞒信息，都有对应责任。</p>
+<p><strong>查马斯：</strong> 银行开户也要核验身份。我可以接受轻量的 KYC，也就是了解客户身份，再配合审计记录，出事后像查飞机黑匣子那样还原经过。真正让我担心的是写规则的人能不能说清，什么算自动化研发，怎样判断递归自我改进已经发生？</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:22:10–00:31:02 如果一家美国银行在马德里用模型 本段核心内容： 弗里德伯格用印刷术解释传播问题。查马斯把问题带到海外经营，萨克斯则区分模型来自哪里、数据去了哪里。 详细中文整理： 弗里德伯格： 模型的规模、架构和用途变化得太快。我最近看到一个只有约 300 万个参数的模型，在特定表现上能接近千亿参数级别的模型。今天写下的限制，很快就可能过时。 弗里德伯格： 古腾堡印刷术出现后，有人想规定谁能有印刷机、印什么、印之前找谁批准。模型权重也是可以反复复制的一串数字。你想把已经流传出去的文件收回来，会遇到同样的麻烦。 杰森： 我担心这只是第一步，之后可能直接禁止使用来自中国的模型。按我的估计，它们离前沿只差半年到一年。 查马斯： 假设西班牙允许使用。摩根大通在当地的业务怎么办？一个美国人飞到马德里，跟西班牙人一起用便宜的模型开一家新银行，又怎么算？ 杰森： 取决于法律怎样写。它可能约束公民，也可能要看企业所有权。去一家西班牙公司工作和自己持有那家公司，处理起来可能不同。 萨克斯： 数据发到中国的服务器上处理，和把一份权重文件下载到自己的设备上运行，是两件事。限制前一种情况我能接受。我担心登记启动之后，规则逐步加码，连美国自己的开放模型也会受到牵连。" style="--index: 6">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">06</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=1330s">00:22:10–00:31:02</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>如果一家美国银行在马德里用模型</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>弗里德伯格用印刷术解释传播问题。查马斯把问题带到海外经营，萨克斯则区分模型来自哪里、数据去了哪里。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>弗里德伯格：</strong> 模型的规模、架构和用途变化得太快。我最近看到一个只有约 300 万个参数的模型，在特定表现上能接近千亿参数级别的模型。今天写下的限制，很快就可能过时。</p>
+<p><strong>弗里德伯格：</strong> 古腾堡印刷术出现后，有人想规定谁能有印刷机、印什么、印之前找谁批准。模型权重也是可以反复复制的一串数字。你想把已经流传出去的文件收回来，会遇到同样的麻烦。</p>
+<p><strong>杰森：</strong> 我担心这只是第一步，之后可能直接禁止使用来自中国的模型。按我的估计，它们离前沿只差半年到一年。</p>
+<p><strong>查马斯：</strong> 假设西班牙允许使用。摩根大通在当地的业务怎么办？一个美国人飞到马德里，跟西班牙人一起用便宜的模型开一家新银行，又怎么算？</p>
+<p><strong>杰森：</strong> 取决于法律怎样写。它可能约束公民，也可能要看企业所有权。去一家西班牙公司工作和自己持有那家公司，处理起来可能不同。</p>
+<p><strong>萨克斯：</strong> 数据发到中国的服务器上处理，和把一份权重文件下载到自己的设备上运行，是两件事。限制前一种情况我能接受。我担心登记启动之后，规则逐步加码，连美国自己的开放模型也会受到牵连。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:31:02–00:39:24 谁在影响华盛顿的 ai 规则 本段核心内容： 萨克斯提出“监管俘获”的指控，认为行业龙头可能借规则限制竞争。节目也在后面读出了达里奥对这项指控的否认。 详细中文整理： 萨克斯： 按我对微软提案的理解，最后可能仍然能跑开放模型，但只能在获批的云上运行，比如 azure。 杰森： 那对微软可真方便。 萨克斯： 我在政府任职时就观察到 ai 政策人员从政府流向企业。我担心的是一整套关系，包括捐助、智库、奖学金和人员流动。我认为 anthropic 和相关捐助者已经对政策产生了过大影响。 萨克斯： 一些我常常意见相左的 ai 安全研究者也签了《misanthropic statement》。他们质疑 anthropic 弱化自身安全承诺，又游说制定有利于自己的规则。马克斯·泰格马克还说，有人怕失去资助而不愿签名。 杰森： 我不认为达里奥亲自给媒体泄了密。我关心的是，假如一家企业可以买一柜设备，直接装上开放模型，对闭源供应商意味着什么？如果网络安全是最紧迫的问题，我也想看他们推出什么防御产品，实际修复了多少问题。 该段关于资金影响、游说动机及媒体关系的说法来自嘉宾的指控与转述，节目没有逐项举证。" style="--index: 7">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">07</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=1862s">00:31:02–00:39:24</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>谁在影响华盛顿的 AI 规则</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>萨克斯提出“监管俘获”的指控，认为行业龙头可能借规则限制竞争。节目也在后面读出了达里奥对这项指控的否认。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 按我对微软提案的理解，最后可能仍然能跑开放模型，但只能在获批的云上运行，比如 Azure。</p>
+<p><strong>杰森：</strong> 那对微软可真方便。</p>
+<p><strong>萨克斯：</strong> 我在政府任职时就观察到 AI 政策人员从政府流向企业。我担心的是一整套关系，包括捐助、智库、奖学金和人员流动。我认为 Anthropic 和相关捐助者已经对政策产生了过大影响。</p>
+<p><strong>萨克斯：</strong> 一些我常常意见相左的 AI 安全研究者也签了《Misanthropic Statement》。他们质疑 Anthropic 弱化自身安全承诺，又游说制定有利于自己的规则。马克斯·泰格马克还说，有人怕失去资助而不愿签名。</p>
+<p><strong>杰森：</strong> 我不认为达里奥亲自给媒体泄了密。我关心的是，假如一家企业可以买一柜设备，直接装上开放模型，对闭源供应商意味着什么？如果网络安全是最紧迫的问题，我也想看他们推出什么防御产品，实际修复了多少问题。</p>
+<p>该段关于资金影响、游说动机及媒体关系的说法来自嘉宾的指控与转述，节目没有逐项举证。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:39:24–00:44:13 遭遇攻击时，谁还能用上防御工具 本段核心内容： 几位主持人用 hugging face 的经历讨论，服务商对模型能力的限制会不会同时挡住防守方。 详细中文整理： 萨克斯： 几个月前我们就同意网络威胁是真实的。大量旧代码里原本就有问题。企业需要在攻击者利用之前把它们修好，而且要能在事发时立即行动。 杰森： 我记得 hugging face 当时想用闭源模型来保护自己，却被拒绝了，最后换了 deepseek？ 萨克斯： 我记得是 glm 5.2。他们尝试使用的闭源产品有限制，最后转向了当时能拿到的开放模型。 杰森： 如果当时没有这个选项，他们还得去求供应商开通权限吗？ 查马斯： 如果一家公司的现金明明足够自救，偏偏只能排队等少数供应商给许可，你还愿意持有它的股票吗？" style="--index: 8">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">08</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=2364s">00:39:24–00:44:13</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>遭遇攻击时，谁还能用上防御工具</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>几位主持人用 Hugging Face 的经历讨论，服务商对模型能力的限制会不会同时挡住防守方。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 几个月前我们就同意网络威胁是真实的。大量旧代码里原本就有问题。企业需要在攻击者利用之前把它们修好，而且要能在事发时立即行动。</p>
+<p><strong>杰森：</strong> 我记得 Hugging Face 当时想用闭源模型来保护自己，却被拒绝了，最后换了 DeepSeek？</p>
+<p><strong>萨克斯：</strong> 我记得是 GLM 5.2。他们尝试使用的闭源产品有限制，最后转向了当时能拿到的开放模型。</p>
+<p><strong>杰森：</strong> 如果当时没有这个选项，他们还得去求供应商开通权限吗？</p>
+<p><strong>查马斯：</strong> 如果一家公司的现金明明足够自救，偏偏只能排队等少数供应商给许可，你还愿意持有它的股票吗？</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:44:13–00:50:42 银行会为开源游说吗 本段核心内容： 查马斯认为大客户会争取保留替代方案。弗里德伯格则预测，监管者最终会把注意力移到数据中心。 详细中文整理： 查马斯： 如果国会把制定细则的权力交给监管机构，银行、医疗企业这些很会游说的行业就会介入。银行平常未必关心模型开放不开放，但只要一次攻击可能让它利润受损，它就得算这笔账。 萨克斯： 你是说，摩根大通的杰米·戴蒙会动员游说团队，反对限制开放模型？ 嘉宾： 对。只要把风险研究明白，那些原本没立场的企业也会想，为什么要把决定权交给别人？ 弗里德伯格： 如果只有美国限制开放模型，别国的企业仍然可以用更便宜的算力和软件。就业、工资和资本投入都可能受影响。可怎么查我家里的 mac studio 在跑哪个模型？如果一家闭源服务恰好宕机，我还有没有权利用自己的软件保护企业？ 杰森： 那就改成开数据中心要先拿许可证？ 弗里德伯格： 这才是我觉得更可能的方向。像管水电一样管数据中心，决定算力如何分配。要控制一个实体设施，比追踪每台个人电脑上的文件容易。" style="--index: 9">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">09</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=2653s">00:44:13–00:50:42</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>银行会为开源游说吗</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>查马斯认为大客户会争取保留替代方案。弗里德伯格则预测，监管者最终会把注意力移到数据中心。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>查马斯：</strong> 如果国会把制定细则的权力交给监管机构，银行、医疗企业这些很会游说的行业就会介入。银行平常未必关心模型开放不开放，但只要一次攻击可能让它利润受损，它就得算这笔账。</p>
+<p><strong>萨克斯：</strong> 你是说，摩根大通的杰米·戴蒙会动员游说团队，反对限制开放模型？</p>
+<p><strong>嘉宾：</strong> 对。只要把风险研究明白，那些原本没立场的企业也会想，为什么要把决定权交给别人？</p>
+<p><strong>弗里德伯格：</strong> 如果只有美国限制开放模型，别国的企业仍然可以用更便宜的算力和软件。就业、工资和资本投入都可能受影响。可怎么查我家里的 Mac Studio 在跑哪个模型？如果一家闭源服务恰好宕机，我还有没有权利用自己的软件保护企业？</p>
+<p><strong>杰森：</strong> 那就改成开数据中心要先拿许可证？</p>
+<p><strong>弗里德伯格：</strong> 这才是我觉得更可能的方向。像管水电一样管数据中心，决定算力如何分配。要控制一个实体设施，比追踪每台个人电脑上的文件容易。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:50:42–00:55:11 一道门槛能把多少创业公司圈进来 本段核心内容： 萨克斯担心巨头能承担的合规开销会挡住新进入者。他在这里讨论的是另一套提议。 详细中文整理： 萨克斯： 我判断关键窗口就在未来三个月。大公司和游说团队都会进场，最后很可能谈出一个妥协。我最关心的是，创业公司到那时处在什么位置？ 杰森： 训练和修改模型的开支门槛太低了。要判断企业有没有能力负担这些要求，为什么不直接看营收？ 萨克斯： 我说的另一份方案来自 anthropic。按我看到的版本，模型训练计算量达到 10²⁵ 次浮点运算，公司营收达到 5 亿美元，就会被归为前沿模型公司。10²⁵ 是 2023 年的尺度。加州和纽约用的是 10²⁶，我认为现在最前沿的模型已经到了 10²⁷。每跨一级都是十倍。 萨克斯： 我原以为对方会同意把标准往上调，结果达里奥主张把加州 sb 53 的门槛从 10²⁶ 降到 10²⁵。在我看来，头部企业怎么定义都得受监管，它们有动力把竞争对手也纳入。 杰森： 打个比方，一年多花 10 亿美元合规，对某家巨头可能只占营收的 1%。创业公司却可能负担不起，转到阿联酋、沙特或新加坡去经营。" style="--index: 10">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">10</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=3042s">00:50:42–00:55:11</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>一道门槛能把多少创业公司圈进来</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>萨克斯担心巨头能承担的合规开销会挡住新进入者。他在这里讨论的是另一套提议。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 我判断关键窗口就在未来三个月。大公司和游说团队都会进场，最后很可能谈出一个妥协。我最关心的是，创业公司到那时处在什么位置？</p>
+<p><strong>杰森：</strong> 训练和修改模型的开支门槛太低了。要判断企业有没有能力负担这些要求，为什么不直接看营收？</p>
+<p><strong>萨克斯：</strong> 我说的另一份方案来自 Anthropic。按我看到的版本，模型训练计算量达到 10²⁵ 次浮点运算，公司营收达到 5 亿美元，就会被归为前沿模型公司。10²⁵ 是 2023 年的尺度。加州和纽约用的是 10²⁶，我认为现在最前沿的模型已经到了 10²⁷。每跨一级都是十倍。</p>
+<p><strong>萨克斯：</strong> 我原以为对方会同意把标准往上调，结果达里奥主张把加州 SB 53 的门槛从 10²⁶ 降到 10²⁵。在我看来，头部企业怎么定义都得受监管，它们有动力把竞争对手也纳入。</p>
+<p><strong>杰森：</strong> 打个比方，一年多花 10 亿美元合规，对某家巨头可能只占营收的 1%。创业公司却可能负担不起，转到阿联酋、沙特或新加坡去经营。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="00:55:11–01:00:08 英伟达保留设备所有权，能解决哪一半问题 本段核心内容： 识别算力的使用者和约束模型开发者是两套制度。即使第一套可行，第二套的适用范围仍有争议。 详细中文整理： 查马斯： 黄仁勋向众议院情报委员会提交的证词里有一段，针对区域云服务商，英伟达计划提供完整的集成计算系统，并在设备整个使用期内持有所有权，以便知道每套设备在哪里、谁在用。 杰森： 关键就是所有权留在英伟达手上。客户相当于租设备。 查马斯： 如果大型数据中心的设备可以追踪，供应商又愿意承担责任，监管者还需要逐个干预上面跑什么模型吗？另外，大企业就算从来不用开放模型，也需要它作为备选。我猜到明年夏天之前，总统就会面对签署还是否决的选择。 萨克斯： 有些场景确实有理由识别最终用户。我更担心针对开发者的那套要求。按我的判断，在美国真正处在前沿的就是 anthropic、openai、google，再把做 grok 的团队和 meta 算上，也就五家。 萨克斯： 达里奥在文章里否认有意俘获监管。他写道，他们支持的 ai 监管全部或主要适用于前沿公司，这次也一样。我的异议恰恰在“前沿”这个词上。用几年前的定义，会多算进多少实验室和普通企业？" style="--index: 11">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">11</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=3311s">00:55:11–01:00:08</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>英伟达保留设备所有权，能解决哪一半问题</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>识别算力的使用者和约束模型开发者是两套制度。即使第一套可行，第二套的适用范围仍有争议。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>查马斯：</strong> 黄仁勋向众议院情报委员会提交的证词里有一段，针对区域云服务商，英伟达计划提供完整的集成计算系统，并在设备整个使用期内持有所有权，以便知道每套设备在哪里、谁在用。</p>
+<p><strong>杰森：</strong> 关键就是所有权留在英伟达手上。客户相当于租设备。</p>
+<p><strong>查马斯：</strong> 如果大型数据中心的设备可以追踪，供应商又愿意承担责任，监管者还需要逐个干预上面跑什么模型吗？另外，大企业就算从来不用开放模型，也需要它作为备选。我猜到明年夏天之前，总统就会面对签署还是否决的选择。</p>
+<p><strong>萨克斯：</strong> 有些场景确实有理由识别最终用户。我更担心针对开发者的那套要求。按我的判断，在美国真正处在前沿的就是 Anthropic、OpenAI、Google，再把做 Grok 的团队和 Meta 算上，也就五家。</p>
+<p><strong>萨克斯：</strong> 达里奥在文章里否认有意俘获监管。他写道，他们支持的 AI 监管全部或主要适用于前沿公司，这次也一样。我的异议恰恰在“前沿”这个词上。用几年前的定义，会多算进多少实验室和普通企业？</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:00:08–01:05:31 如果算力关乎国家安全，为什么要暂停建设 本段核心内容： 同一场争论里出现了全国暂停建设的主张，以及亚利桑那州两个刚刚通过地方审批的项目。 详细中文整理： 杰森： 他们放了一段国会听证会的片段。听完这些讨论，我对制定行业规则的人到底了解多少，实在没信心。我们录节目时纳斯达克已经跌了约 2.5%，资产下跌最终也会影响普通人的退休账户。 萨克斯： 如果我们和中国在先进算力上的差距关乎国家安全，那为什么还要在美国暂停新建数据中心？ 查马斯： 昨天亚利桑那州有两个项目做用地审批。spacex 团队坐了九个小时，最后以 7 票对 2 票通过，规模大约三四吉瓦。我们那个小一些，全票通过。当地负责土地用途的机构还在往前推。 萨克斯： 这正说明地方还有决定权。如果全国统一暂停，赞成建设的社区也没法自己决定了。" style="--index: 12">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">12</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=3608s">01:00:08–01:05:31</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>如果算力关乎国家安全，为什么要暂停建设</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>同一场争论里出现了全国暂停建设的主张，以及亚利桑那州两个刚刚通过地方审批的项目。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>杰森：</strong> 他们放了一段国会听证会的片段。听完这些讨论，我对制定行业规则的人到底了解多少，实在没信心。我们录节目时纳斯达克已经跌了约 2.5%，资产下跌最终也会影响普通人的退休账户。</p>
+<p><strong>萨克斯：</strong> 如果我们和中国在先进算力上的差距关乎国家安全，那为什么还要在美国暂停新建数据中心？</p>
+<p><strong>查马斯：</strong> 昨天亚利桑那州有两个项目做用地审批。SpaceX 团队坐了九个小时，最后以 7 票对 2 票通过，规模大约三四吉瓦。我们那个小一些，全票通过。当地负责土地用途的机构还在往前推。</p>
+<p><strong>萨克斯：</strong> 这正说明地方还有决定权。如果全国统一暂停，赞成建设的社区也没法自己决定了。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:05:31–01:11:51 软银的违约保护为什么变贵了 本段核心内容： 查马斯担心，融资成本上升会让依赖借款的 ai 基建项目先缩减投资，随后拖慢增长。 背景解释与关键术语： 信用违约互换（cds）可以用来对冲债务违约风险。购买保护的价格上升，说明市场要求更高的风险补偿，单凭这张图无法断定软银会违约。 详细中文整理： 查马斯： 杰森，我觉得我们正在走向衰退。 杰森： 你是说可能连续两个季度负增长？通胀迟迟降不下来，美联储又加息，借钱更贵，未来现金流折算到今天也更不值钱。看软银那张图，cds 曲线突然变陡了。 萨克斯： 他们借钱买了资产。如果资产大幅减值，用来支撑还款的价值就缩水了。那会不会像长期资本管理公司当年那样，把风险传给其他机构？ 查马斯： 黄仁勋回来之后市场也没反弹。我认为投资者开始担心，美国经济过于依靠 ai，ai 又太依靠现金流不够的借款人。假如联邦基金利率升到 5% 或更高，房贷可能到 8% 或 9%，一些 ai 项目的融资利率可能到 11% 至 15%。那样的成本难以维持。 萨克斯： 孙正义和 openai 关系密切。软银的情况和 openai 这轮融资规模、估值的变化有关吗？我还看到换 ceo 的传闻。 杰森： 我没看到那个传闻。为什么又要换掉萨姆·奥尔特曼？ 查马斯： 我听到的另一个例子是，nscale 给 anthropic 在西弗吉尼亚州建的项目因为资金问题暂停。新兴 gpu 云服务商碰到困难时，google 和英伟达会接走一些算力，但它们能承接的规模也有上限。" style="--index: 13">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">13</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=3931s">01:05:31–01:11:51</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>软银的违约保护为什么变贵了</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>查马斯担心，融资成本上升会让依赖借款的 AI 基建项目先缩减投资，随后拖慢增长。</li>
+</ul>
+<h4>背景解释与关键术语</h4>
+<p>信用违约互换（CDS）可以用来对冲债务违约风险。购买保护的价格上升，说明市场要求更高的风险补偿，单凭这张图无法断定软银会违约。</p>
+<h4>详细中文整理</h4>
+<p><strong>查马斯：</strong> 杰森，我觉得我们正在走向衰退。</p>
+<p><strong>杰森：</strong> 你是说可能连续两个季度负增长？通胀迟迟降不下来，美联储又加息，借钱更贵，未来现金流折算到今天也更不值钱。看软银那张图，CDS 曲线突然变陡了。</p>
+<p><strong>萨克斯：</strong> 他们借钱买了资产。如果资产大幅减值，用来支撑还款的价值就缩水了。那会不会像长期资本管理公司当年那样，把风险传给其他机构？</p>
+<p><strong>查马斯：</strong> 黄仁勋回来之后市场也没反弹。我认为投资者开始担心，美国经济过于依靠 AI，AI 又太依靠现金流不够的借款人。假如联邦基金利率升到 5% 或更高，房贷可能到 8% 或 9%，一些 AI 项目的融资利率可能到 11% 至 15%。那样的成本难以维持。</p>
+<p><strong>萨克斯：</strong> 孙正义和 OpenAI 关系密切。软银的情况和 OpenAI 这轮融资规模、估值的变化有关吗？我还看到换 CEO 的传闻。</p>
+<p><strong>杰森：</strong> 我没看到那个传闻。为什么又要换掉萨姆·奥尔特曼？</p>
+<p><strong>查马斯：</strong> 我听到的另一个例子是，Nscale 给 Anthropic 在西弗吉尼亚州建的项目因为资金问题暂停。新兴 GPU 云服务商碰到困难时，Google 和英伟达会接走一些算力，但它们能承接的规模也有上限。</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:11:51–01:15:49 通胀略降，美联储还会加几次息 本段核心内容： 同一组数据，查马斯读出了更强的紧缩信号，萨克斯认为美联储的基准情景仍是就业稳健。 详细中文整理： 萨克斯： 同比通胀从 3.8% 到 3.7%，可以说很顽固、降得不够快，但它没在上升。 杰森： 可这个水平仍接近目标的两倍，足够让他们继续加息。 查马斯： 让我不安的是表决结果和点阵图。为什么 12 个人全投了赞成票？如果明年还要加三次，他们究竟看到了什么？ 萨克斯： 我的解读是，2027 年的基准情景是再加两次，每次 0.25 个百分点。沃什提到的失业率预期是 4.2%。至少在他们的预测里，就业仍然强劲。 杰森： 战争、关税、限制投资，这些决定叠加起来，出了问题两党都有份。普通人需要的是经济增长。 查马斯： 可如果衰退对反对党争取 2028 年选票有利，他们现在有什么动力帮执政党？" style="--index: 14">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">14</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=4311s">01:11:51–01:15:49</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>通胀略降，美联储还会加几次息</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>同一组数据，查马斯读出了更强的紧缩信号，萨克斯认为美联储的基准情景仍是就业稳健。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 同比通胀从 3.8% 到 3.7%，可以说很顽固、降得不够快，但它没在上升。</p>
+<p><strong>杰森：</strong> 可这个水平仍接近目标的两倍，足够让他们继续加息。</p>
+<p><strong>查马斯：</strong> 让我不安的是表决结果和点阵图。为什么 12 个人全投了赞成票？如果明年还要加三次，他们究竟看到了什么？</p>
+<p><strong>萨克斯：</strong> 我的解读是，2027 年的基准情景是再加两次，每次 0.25 个百分点。沃什提到的失业率预期是 4.2%。至少在他们的预测里，就业仍然强劲。</p>
+<p><strong>杰森：</strong> 战争、关税、限制投资，这些决定叠加起来，出了问题两党都有份。普通人需要的是经济增长。</p>
+<p><strong>查马斯：</strong> 可如果衰退对反对党争取 2028 年选票有利，他们现在有什么动力帮执政党？</p></div>
+                  </div>
+                </article>
+<article class="timeline-card" data-timeline-card data-search="01:15:49–01:24:27 从芯片限制到稀土供应 本段核心内容： 萨克斯把 2027 年 1 月 10 日列为他关注的谈判节点。最后的技术讨论涉及芯片检测和中国本土制造能力。 详细中文整理： 萨克斯： 我本来想留到预测特辑再讲。市场可能低估了明年发生贸易战的风险。美国如果继续追加芯片限制，中国可能采取反制。 杰森： 企业一旦没有增长，就会靠削减开支保利润。人们先感受到通胀，接下来可能是失业。两党应该坐下来谈。 萨克斯： 据我了解，美国商务部的关联企业规则想把实体清单限制延伸到相关企业，防止借空壳公司绕开限制。中国拿稀土供应回应。后来两国领导人在釜山谈妥，双方把相关措施往后推。我关注的到期时间是 2027 年 1 月 10 日。 萨克斯： 有些半导体制造设备的出口限制，单独看我是赞成的。但美国汽车和制造企业还依赖中国的稀土和磁体。国会如果把更多限制写进《国防授权法案》，也应该给总统留出再谈一份协议的余地。 嘉宾： 我看到中科院上海高等研究院一项 x 射线检测研究，谈到约一埃、也就是 0.1 纳米量级的细节。我担心，出口限制会促使中国加快自主研发，而美国同时放慢模型和数据中心建设，结果可能适得其反。 嘉宾由检测研究推测未来制造能力。检测分辨率与芯片量产工艺是不同指标。01:23:15 四位主持人告别，随后是片尾混剪。" style="--index: 15">
+                  <header class="timeline-heading">
+                    <span class="timeline-index">15</span>
+                    <a class="timeline-meta" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6wnC6cTiHW0&amp;t=4549s">01:15:49–01:24:27</a>
+                  </header>
+                  <div class="timeline-body">
+                    <h3>从芯片限制到稀土供应</h3>
+                    <div class="section-content"><h4>本段核心内容</h4>
+<ul>
+<li>萨克斯把 2027 年 1 月 10 日列为他关注的谈判节点。最后的技术讨论涉及芯片检测和中国本土制造能力。</li>
+</ul>
+<h4>详细中文整理</h4>
+<p><strong>萨克斯：</strong> 我本来想留到预测特辑再讲。市场可能低估了明年发生贸易战的风险。美国如果继续追加芯片限制，中国可能采取反制。</p>
+<p><strong>杰森：</strong> 企业一旦没有增长，就会靠削减开支保利润。人们先感受到通胀，接下来可能是失业。两党应该坐下来谈。</p>
+<p><strong>萨克斯：</strong> 据我了解，美国商务部的关联企业规则想把实体清单限制延伸到相关企业，防止借空壳公司绕开限制。中国拿稀土供应回应。后来两国领导人在釜山谈妥，双方把相关措施往后推。我关注的到期时间是 2027 年 1 月 10 日。</p>
+<p><strong>萨克斯：</strong> 有些半导体制造设备的出口限制，单独看我是赞成的。但美国汽车和制造企业还依赖中国的稀土和磁体。国会如果把更多限制写进《国防授权法案》，也应该给总统留出再谈一份协议的余地。</p>
+<p><strong>嘉宾：</strong> 我看到中科院上海高等研究院一项 X 射线检测研究，谈到约一埃、也就是 0.1 纳米量级的细节。我担心，出口限制会促使中国加快自主研发，而美国同时放慢模型和数据中心建设，结果可能适得其反。</p>
+<p>嘉宾由检测研究推测未来制造能力。检测分辨率与芯片量产工艺是不同指标。01:23:15 四位主持人告别，随后是片尾混剪。</p></div>
+                  </div>
+                </article></div>
+            <p class="empty search-empty" data-search-empty hidden>没有匹配的时间线段落。</p>
+          </section>
+
+          <section id="speakers">
+            <div class="section-head">
+              <h2>人物观点对照</h2>
+              <p>比较嘉宾立场</p>
+            </div>
+            <div class="speaker-grid"><article class="speaker-card" style="--index: 1">
+                  <p class="speaker-kicker">嘉宾 01</p>
+                  <h3>杰森·卡拉卡尼斯</h3>
+                  <div><p>从本地处理融资申请的经验出发，关心谁有权决定个人电脑上运行什么软件。他还追问，强调网络风险的公司做了多少能直接交给防守方使用的产品。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 2">
+                  <p class="speaker-kicker">嘉宾 02</p>
+                  <h3>查马斯·帕里哈皮蒂亚</h3>
+                  <div><p>支持按任务挑选模型，接受轻量身份核验。他押注银行等行业会争取保留开放模型，同时担心利率走高会令部分 AI 项目的融资难以为继。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 3">
+                  <p class="speaker-kicker">嘉宾 03</p>
+                  <h3>戴维·萨克斯</h3>
+                  <div><p>担心少数公司掌握模型使用权和政策影响力。他最在意开发者规则的适用范围，也主张在对华贸易限制中给谈判保留空间。</p></div>
+                </article>
+<article class="speaker-card" style="--index: 4">
+                  <p class="speaker-kicker">嘉宾 04</p>
+                  <h3>戴维·弗里德伯格</h3>
+                  <div><p>从技术迭代和文件可复制性出发，质疑按参数规模或本地文件进行监管是否可行。他认为数据中心更可能成为监管对象。</p></div>
+                </article></div>
+          </section>
+
+          <section id="quotes">
+            <div class="section-head">
+              <h2>值得引用的原话</h2>
+              <p>保留关键表达</p>
+            </div>
+            <div class="panel"><h4>00:12:21 萨克斯</h4>
+<blockquote>I support open source because open source is software freedom.</blockquote>
+<p>我支持开源，因为开源意味着软件自由。</p>
+<h4>00:17:56 查马斯</h4>
+<blockquote>Why do you say that KYC kills open source? I don&#x27;t think it does at all.</blockquote>
+<p>你为什么说核验客户身份会扼杀开源？我完全不这么看。</p>
+<h4>00:51:19 萨克斯</h4>
+<blockquote>The real question is, where does that leave the startup ecosystem?</blockquote>
+<p>真正的问题是，这样一来，创业公司还有多少生存空间？</p>
+<h4>01:05:35 查马斯</h4>
+<blockquote>We&#x27;re entering a recession, Jason.</blockquote>
+<p>杰森，我们正在走向衰退。</p></div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+    const progress = document.querySelector("[data-progress]");
+    const searchBox = document.querySelector("[data-search-box]");
+    const topButton = document.querySelector("[data-scroll-top]");
+    const cards = Array.from(document.querySelectorAll("[data-timeline-card]"));
+    const searchEmpty = document.querySelector("[data-search-empty]");
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = scrollable > 0 ? window.scrollY / scrollable : 0;
+      if (progress) {
+        progress.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+      }
+    }
+
+    function applySearch() {
+      const query = searchBox.value.trim().toLowerCase();
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const text = card.getAttribute("data-search") || "";
+        const isVisible = !query || text.includes(query);
+        card.hidden = !isVisible;
+        if (isVisible) {
+          visibleCount += 1;
+        }
+      });
+      if (searchEmpty) {
+        searchEmpty.hidden = !query || visibleCount > 0;
+      }
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    if (searchBox) {
+      searchBox.addEventListener("input", applySearch);
+    }
+    if (topButton) {
+      topButton.addEventListener("click", () => {
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth"
+        });
+      });
+    }
+    updateProgress();
+  </script>
+</body>
+</html>
